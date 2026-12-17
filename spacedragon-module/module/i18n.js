@@ -28,10 +28,15 @@ import { LANG_PADRAO } from "./lang-padrao.js";
 
 export function t(chave, dados) {
   const i18n = globalThis.game?.i18n;
-  if (i18n?.localize) return dados ? i18n.format(chave, dados) : i18n.localize(chave);
-  // Fora do Foundry (os testes em Node): o pt-BR gerado em lang-padrao.js, com
-  // o mesmo `{marcador}` do `format`. Assim o teste lê o texto que o jogador
-  // lê, e não a chave.
+  // No Foundry, só quando o idioma ativo tem a chave. Um cliente em English
+  // (ou outro idioma que o módulo não traz) não carrega o pt-BR.json, e o
+  // `localize` devolveria a chave crua ("spacedragon.auto.acertou") no
+  // cartão. Aí cai no pt-BR embutido, como nos testes.
+  if (i18n?.localize && (!i18n.has || i18n.has(chave, false))) {
+    return dados ? i18n.format(chave, dados) : i18n.localize(chave);
+  }
+  // Fora do Foundry (os testes em Node), ou chave ausente no idioma ativo: o
+  // pt-BR gerado em lang-padrao.js, com o mesmo `{marcador}` do `format`.
   const texto = LANG_PADRAO[chave] ?? chave;
   return dados ? texto.replace(/\{(\w+)\}/g, (_, c) => String(dados[c] ?? `{${c}}`)) : texto;
 }
