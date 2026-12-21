@@ -6,11 +6,11 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.44.1 — os onze capítulos portados.** 463 documentos em dez
+> **Estado: 1.45.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
-> rolagem, 24 macros e 11 journals de regra, um por capítulo.
+> rolagem, 24 macros, 40 efeitos do QdV e 11 journals de regra, um por capítulo.
 
 ## O que ele é
 

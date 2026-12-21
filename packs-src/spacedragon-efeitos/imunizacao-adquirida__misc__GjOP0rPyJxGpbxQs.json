@@ -1,0 +1,60 @@
+{
+  "folder": "exxfpcdf3ChAb8GP",
+  "name": "Imunização adquirida",
+  "type": "misc",
+  "_id": "GjOP0rPyJxGpbxQs",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "odo_id": "imunizacao-adquirida",
+    "description": "Registre na descrição a doença específica após a cura. A imunidade não vale para outras doenças.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {
+    "old-dragon-2-qualidade-de-vida": {
+      "effectTemplate": {
+        "id": "GjOP0rPyJxGpbxQs",
+        "name": "Imunização adquirida",
+        "description": "Registre na descrição a doença específica após a cura. A imunidade não vale para outras doenças.",
+        "origin": "Space Dragon · Feitos científicos",
+        "icon": "icons/svg/aura.svg",
+        "enabled": true,
+        "deleteOnExpire": false,
+        "association": {
+          "type": "",
+          "id": "",
+          "name": "",
+          "effectId": ""
+        },
+        "duration": {
+          "type": "permanent",
+          "value": 0,
+          "remaining": 0,
+          "expiresAt": 0
+        },
+        "modifiers": []
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01",
+    "exportSource": null
+  },
+  "sort": 29000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!GjOP0rPyJxGpbxQs"
+}

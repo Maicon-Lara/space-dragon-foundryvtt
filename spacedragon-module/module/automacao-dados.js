@@ -33,7 +33,32 @@ export const emTodasAsRolagens = (valor) =>
 
 const IMOBILIZADO = "Não pode agir nem se mover.";
 
+// Os modificadores de atributo do sistema usam Sabedoria para Intelecto.
+const atributosQdv = [["forca","Força"],["destreza","Destreza"],["constituicao","Constituição"],
+  ["sabedoria","Intelecto"],["inteligencia","Ciência"],["carisma","Comunicação"]];
+export function opcoesQdv(tratamento){
+  const modos=[];
+  for(const [i,[key,nome]] of atributosQdv.entries()){
+    const rotulo=nome+" +2";
+    if(!tratamento){
+      modos.push({rotulo,efeito:{nome:"Pílula de aprimoramento",descricao:rotulo,mods:[{key,value:2}],horas:1,unico:true},
+        nota:"Aplique um minuto depois da ingestão. Não acumule doses."});
+      continue;
+    }
+    for(const [j,[outra,rotuloOutro]] of atributosQdv.entries()){
+      if(i===j || !(i===5 || (i<3 && j<3) || (i>=3 && i<=4 && j>=3 && j<=4))) continue;
+      const troca=rotulo+" / "+rotuloOutro+" −2";
+      modos.push({rotulo:troca,efeito:{nome:"Aprimoramento permanente · "+troca,descricao:troca,mods:[{key,value:2},{key:outra,value:-2}]},
+        nota:"Aplique após concluir o tratamento de 5º NT."});
+    }
+  }
+  return modos;
+}
 export const AUTOMACAO_DE_ITENS = {
+  "pilula de aprimoramento": {modos:opcoesQdv(false)},
+  "aprimoramento permanente": {modos:opcoesQdv(true)},
+  "hibernacao criogenica": {efeito:{nome:"Hibernação criogênica",descricao:"Sono induzido até a retirada da câmara.",unico:true}},
+  "reparos roboticos": {cura:"{n}d10",pedir:{rotulo:"NT aplicado ao corpo robótico",padrao:1,min:1,max:10},nota:"Somente para corpos robóticos. Cada NT custa $10.000 e exige 1d10 minutos."},
   /* ── Aparatos ─────────────────────────────────────────────────────────── */
   "cortador laser": { ataque: "bac", dano: "1d4+{des}" },
   "luvas de inducao eletrica": {
@@ -189,3 +214,25 @@ export const danoRolavel = (dano) => String(dano ?? "").match(/^\s*(\d*d\d+(?:\s
 /** O nome sem acento, em minúsculas: o jeito de achar um item na tabela. */
 export const chaveDoNome = (nome) => String(nome ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().trim();
+export function habilidadeQdv(item,ator) {
+  const nivel=Number(ator?.system?.level)||1;
+  const chave=chaveDoNome(item.name);
+  if(item.type==="race_ability" && ["em ascensao","diversidade e adaptabilidade"].includes(chave) && nivel>=4){
+    const modos=[];
+    for(let n=4;n<=Math.min(nivel,20);n+=4){
+      for(const [key,nome] of atributosQdv){
+        const rotulo=n+"º · "+nome+" +1";
+        modos.push({rotulo,efeito:{nome:"Evolução racial · "+n+"º",descricao:rotulo,unico:true,mods:[{key,value:1}]},
+          nota:"A escolha substitui a anterior para este nível. Não use se o ponto já estiver na ficha."});
+      }
+    }
+    return {proprio:true,modos};
+  }
+  if(item.type!=="class_ability") return null;
+  if(chave==="desarmar e subjugar") return {modos:["Desarmado","Subjugado"].map(nome=>({
+    rotulo:nome,efeito:{nome,descricao:"Remova quando o alvo se recuperar.",unico:true},
+    nota:"Aplique apenas após vencer a manobra."}))};
+  if(chave==="ataques multiplos" && nivel>=7) return {proprio:true,efeito:{
+    nome:"Ataque adicional disponível",segundos:10,unico:true,descricao:"Use a segunda base de ataque. O marcador não faz a rolagem."}};
+  return null;
+}

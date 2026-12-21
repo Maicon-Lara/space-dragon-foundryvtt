@@ -1,0 +1,67 @@
+{
+  "folder": "9AqBE1RFCG7fPWEJ",
+  "name": "Óculos de Visão Térmica",
+  "type": "misc",
+  "_id": "8bJFrcA0doJMAkkJ",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "odo_id": "oculos-de-visao-termica",
+    "description": "−4 nos ataques enquanto utiliza a visão térmica.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {
+    "old-dragon-2-qualidade-de-vida": {
+      "effectTemplate": {
+        "id": "8bJFrcA0doJMAkkJ",
+        "name": "Óculos de Visão Térmica",
+        "description": "−4 nos ataques enquanto utiliza a visão térmica.",
+        "origin": "Space Dragon · Aparatos tecnológicos",
+        "icon": "icons/svg/aura.svg",
+        "enabled": true,
+        "deleteOnExpire": false,
+        "association": {
+          "type": "",
+          "id": "",
+          "name": "",
+          "effectId": ""
+        },
+        "duration": {
+          "type": "permanent",
+          "value": 0,
+          "remaining": 0,
+          "expiresAt": 0
+        },
+        "modifiers": [
+          {
+            "key": "attack",
+            "mode": "add",
+            "value": "-4",
+            "resolvedValue": null
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01",
+    "exportSource": null
+  },
+  "sort": 39000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!8bJFrcA0doJMAkkJ"
+}

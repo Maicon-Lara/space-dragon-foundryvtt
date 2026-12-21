@@ -22,6 +22,39 @@
         "nt": 1,
         "feito": false
       }
+    },
+    "old-dragon-2-qualidade-de-vida": {
+      "effects": [
+        {
+          "id": "8bJFrcA0doJMAkkJ",
+          "name": "Óculos de Visão Térmica",
+          "description": "−4 nos ataques enquanto utiliza a visão térmica.",
+          "origin": "Space Dragon · Aparatos tecnológicos",
+          "icon": "icons/svg/aura.svg",
+          "enabled": true,
+          "deleteOnExpire": false,
+          "association": {
+            "type": "",
+            "id": "",
+            "name": "",
+            "effectId": ""
+          },
+          "duration": {
+            "type": "permanent",
+            "value": 0,
+            "remaining": 0,
+            "expiresAt": 0
+          },
+          "modifiers": [
+            {
+              "key": "attack",
+              "mode": "add",
+              "value": "-4",
+              "resolvedValue": null
+            }
+          ]
+        }
+      ]
     }
   },
   "_stats": {

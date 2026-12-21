@@ -1,0 +1,73 @@
+{
+  "folder": "exxfpcdf3ChAb8GP",
+  "name": "Aprimoramento · +2 Comunicação / −2 Ciência",
+  "type": "misc",
+  "_id": "jjIJOVScbGEqMA3p",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "odo_id": "aprimoramento-2-comunicacao-2-ciencia",
+    "description": "Aprimoramento permanente de 5º NT. Aplique uma vez após concluir o tratamento.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {
+    "old-dragon-2-qualidade-de-vida": {
+      "effectTemplate": {
+        "id": "jjIJOVScbGEqMA3p",
+        "name": "Aprimoramento · +2 Comunicação / −2 Ciência",
+        "description": "Aprimoramento permanente de 5º NT. Aplique uma vez após concluir o tratamento.",
+        "origin": "Space Dragon · Feitos científicos",
+        "icon": "icons/svg/aura.svg",
+        "enabled": true,
+        "deleteOnExpire": false,
+        "association": {
+          "type": "",
+          "id": "",
+          "name": "",
+          "effectId": ""
+        },
+        "duration": {
+          "type": "permanent",
+          "value": 0,
+          "remaining": 0,
+          "expiresAt": 0
+        },
+        "modifiers": [
+          {
+            "key": "carisma",
+            "mode": "add",
+            "value": "2",
+            "resolvedValue": null
+          },
+          {
+            "key": "inteligencia",
+            "mode": "add",
+            "value": "-2",
+            "resolvedValue": null
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01",
+    "exportSource": null
+  },
+  "sort": 27000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!jjIJOVScbGEqMA3p"
+}

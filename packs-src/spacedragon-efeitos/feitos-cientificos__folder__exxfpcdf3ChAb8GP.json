@@ -1,0 +1,22 @@
+{
+  "name": "Feitos científicos",
+  "sorting": "m",
+  "folder": null,
+  "type": "Item",
+  "_id": "exxfpcdf3ChAb8GP",
+  "description": "",
+  "sort": 3,
+  "color": "#5a3d7c",
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01"
+  },
+  "_key": "!folders!exxfpcdf3ChAb8GP"
+}

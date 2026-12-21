@@ -22,6 +22,39 @@
         "nt": 4,
         "feito": false
       }
+    },
+    "old-dragon-2-qualidade-de-vida": {
+      "effects": [
+        {
+          "id": "BczdZP2pTVUHbhs8",
+          "name": "Óculos de Raio X",
+          "description": "−2 nos ataques enquanto utiliza o visor.",
+          "origin": "Space Dragon · Aparatos tecnológicos",
+          "icon": "icons/svg/aura.svg",
+          "enabled": true,
+          "deleteOnExpire": false,
+          "association": {
+            "type": "",
+            "id": "",
+            "name": "",
+            "effectId": ""
+          },
+          "duration": {
+            "type": "permanent",
+            "value": 0,
+            "remaining": 0,
+            "expiresAt": 0
+          },
+          "modifiers": [
+            {
+              "key": "attack",
+              "mode": "add",
+              "value": "-2",
+              "resolvedValue": null
+            }
+          ]
+        }
+      ]
     }
   },
   "_stats": {

@@ -2,7 +2,7 @@
   "id": "spacedragon",
   "title": "Space Dragon — Livro Básico",
   "description": "O conteudo do Livro Basico Aprimorado de Space Dragon como compendios para o Foundry VTT, no sistema Old Dragon 2. As regras sao as do livro base, sem conversao.",
-  "version": "1.44.1",
+  "version": "1.45.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13"
@@ -155,6 +155,17 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "spacedragon-efeitos",
+      "label": "Space Dragon — Efeitos (QdV)",
+      "path": "packs/spacedragon-efeitos",
+      "type": "Item",
+      "system": "olddragon2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -179,7 +190,8 @@
           "packs": [
             "spacedragon-equipamento",
             "spacedragon-aparatos",
-            "spacedragon-naves"
+            "spacedragon-naves",
+            "spacedragon-efeitos"
           ]
         },
         {

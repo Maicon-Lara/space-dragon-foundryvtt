@@ -77,6 +77,7 @@ const NAVES_PACK = P_NAVES;
 const P_MACROS = "spacedragon-macros";
 const P_EQUIPAMENTO = "spacedragon-equipamento";
 const P_PODERES = "spacedragon-poderes";
+import { biblioteca, vincularVisores } from "./efeitos-qdv.mjs";
 const P_APARATOS = "spacedragon-aparatos";
 const P_BESTIARIO = "spacedragon-bestiario";
 
@@ -712,7 +713,8 @@ async function main() {
 
   let ap = aninhaPastas(montaAparatos());
   pintaPastas(ap, PALETA);
-  await compila(P_APARATOS, ap);
+  await compila(P_APARATOS, vincularVisores(ap));
+  await compila("spacedragon-efeitos", biblioteca());
 
   let pod = aninhaPastas(montaPoderes());
   pintaPastas(pod, PALETA);

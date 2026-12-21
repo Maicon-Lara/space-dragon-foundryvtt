@@ -1,0 +1,60 @@
+{
+  "folder": "jCLrKx8wACRxKg4U",
+  "name": "Paralisado",
+  "type": "misc",
+  "_id": "AnI44mcvz0bHOWnd",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "odo_id": "paralisado",
+    "description": "Não pode agir nem se mover. Não reaplique se já usou o cartão de ataque.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {
+    "old-dragon-2-qualidade-de-vida": {
+      "effectTemplate": {
+        "id": "AnI44mcvz0bHOWnd",
+        "name": "Paralisado",
+        "description": "Não pode agir nem se mover. Não reaplique se já usou o cartão de ataque.",
+        "origin": "Space Dragon · Armas e condições",
+        "icon": "icons/svg/aura.svg",
+        "enabled": true,
+        "deleteOnExpire": true,
+        "association": {
+          "type": "",
+          "id": "",
+          "name": "",
+          "effectId": ""
+        },
+        "duration": {
+          "type": "rounds",
+          "value": 3,
+          "remaining": 3,
+          "expiresAt": 0
+        },
+        "modifiers": []
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01",
+    "exportSource": null
+  },
+  "sort": 36000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!AnI44mcvz0bHOWnd"
+}

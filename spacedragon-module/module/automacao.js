@@ -8,7 +8,7 @@
  */
 
 import {
-  AUTOMACAO_DE_ITENS, ESPECIAIS_DE_CRIATURAS, chaveDoNome, danoRolavel,
+  AUTOMACAO_DE_ITENS, ESPECIAIS_DE_CRIATURAS, habilidadeQdv, chaveDoNome, danoRolavel,
 } from "./automacao-dados.js";
 import { aplicarEmAtor } from "./dano-no-alvo.js";
 import { automacaoDeItensLigada, automacaoDeArmasLigada } from "./opcoes.js";
@@ -76,6 +76,7 @@ export function automacaoDeArma(item, ator) {
 
 /** O que este item faz, ou null. */
 export function automacaoDe(item, ator) {
+  if (["race_ability","class_ability"].includes(item?.type)) return habilidadeQdv(item,ator);
   if (item?.type === "monster_attack") {
     const ataque = String(item.system?.description ?? "").replace(/<[^>]+>/g, " ");
     return ESPECIAIS_DE_CRIATURAS[`${chaveDoNome(ator?.name)}|${chaveDoNome(ataque)}`] ?? null;
@@ -119,6 +120,10 @@ export function efeitoPronto(efeito, { segundos = null, origem = "Space Dragon",
     const value = rodadasDe(segundos);
     pronto.duration = { type: "rounds", value, remaining: value };
     pronto.deleteOnExpire = true;
+  }
+  if (efeito.horas) {
+    pronto.duration={type:"hours",value:efeito.horas,remaining:efeito.horas,expiresAt:(globalThis.game?.time?.worldTime??0)+efeito.horas*3600};
+    pronto.deleteOnExpire=true;
   }
   return pronto;
 }
@@ -372,13 +377,15 @@ async function jpDoAlvo(ator, jp) {
 
 const novaId = () => (globalThis.foundry?.utils?.randomID?.() ?? `sd${Date.now()}`);
 
-async function acrescentarEfeito(ator, efeito) {
+async function acrescentarEfeito(ator, efeito, unico=false) {
   const api = globalThis.game?.od2Qdv?.effects;
   if (!api?.get || !api?.set) {
     globalThis.ui?.notifications?.warn?.(txt("spacedragon.auto.semQdv", { efeito: esc(efeito.name) }));
     return false;
   }
-  await api.set(ator, [...(api.get(ator) ?? []), efeito]);
+  const lista=api.get(ator)??[];
+  const outros=unico?lista.filter(e=>e.name!==efeito.name || e.origin!==efeito.origin):lista;
+  await api.set(ator,[...outros,efeito]);
   return true;
 }
 
@@ -423,7 +430,7 @@ export async function aplicarNoAlvo(idMensagem, i, dados) {
   // o efeito e o dreno são da falha: quem passa em "metade" só leva o dano
   if (resultado === "cheio") {
     if (dados.dreno) await acrescentarEfeito(ator, efeitoPronto(efeitoDoDreno(dados.chaveDreno, dados.dreno, dados.nomeItem), { id: novaId() }));
-    if (dados.efeito) await acrescentarEfeito(ator, efeitoPronto(dados.efeito, { segundos: dados.segundos, id: novaId() }));
+    if (dados.efeito) await acrescentarEfeito(ator, efeitoPronto(dados.efeito, { segundos: dados.segundos, id: novaId() }), dados.efeito.unico);
   }
   await marcar();
   return { resultado };

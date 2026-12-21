@@ -1,0 +1,67 @@
+{
+  "folder": "jCLrKx8wACRxKg4U",
+  "name": "Visor de Precisão",
+  "type": "misc",
+  "_id": "V2WDTIm4fvRBoUG3",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "odo_id": "visor-de-precisao",
+    "description": "+2 em ataques à distância. Ative apenas ao disparar a arma com o visor.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {
+    "old-dragon-2-qualidade-de-vida": {
+      "effectTemplate": {
+        "id": "V2WDTIm4fvRBoUG3",
+        "name": "Visor de Precisão",
+        "description": "+2 em ataques à distância. Ative apenas ao disparar a arma com o visor.",
+        "origin": "Space Dragon · Armas e condições",
+        "icon": "icons/svg/aura.svg",
+        "enabled": true,
+        "deleteOnExpire": false,
+        "association": {
+          "type": "",
+          "id": "",
+          "name": "",
+          "effectId": ""
+        },
+        "duration": {
+          "type": "permanent",
+          "value": 0,
+          "remaining": 0,
+          "expiresAt": 0
+        },
+        "modifiers": [
+          {
+            "key": "bad",
+            "mode": "add",
+            "value": "2",
+            "resolvedValue": null
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "spacedragonbld01",
+    "exportSource": null
+  },
+  "sort": 40000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!V2WDTIm4fvRBoUG3"
+}
