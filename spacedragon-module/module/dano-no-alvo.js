@@ -44,6 +44,12 @@ export function danoDoCartao(conteudo) {
 
 /** O dano de uma mensagem: o cartão dos módulos ou o cartão de dano do sistema. */
 export function danoDaMensagem(mensagem) {
+  // A marca descreve a rolagem. O valor vem sempre do dado da própria mensagem.
+  const tipo = mensagem?.flags?.spacedragon?.rolagem ?? mensagem?.getFlag?.(ID,"rolagem");
+  if (tipo === "danoIntegrado") {
+    const valor = mensagem?.rolls?.[0]?.total;
+    return Number.isFinite(valor) ? valor : null;
+  }
   const doCartao = danoDoCartao(mensagem?.content);
   if (doCartao !== null) return doCartao;
   const titulo = globalThis.game?.i18n?.localize?.("olddragon2e.chat.damage_with");
@@ -53,16 +59,34 @@ export function danoDaMensagem(mensagem) {
 }
 
 /** Um dos dois módulos já aplica o dano? Então o botão descontaria em dobro. */
-function danoAutomaticoLigado() {
-  const liga = (modulo, opcao) => {
-    if (!globalThis.game?.modules?.get?.(modulo)?.active) return false;
-    try {
-      return globalThis.game.settings.get(modulo, opcao) === true;
-    } catch {
-      return false;
-    }
-  };
-  return liga(QDV, "combatAutoDamage") || liga(OCA, "autoDamage");
+function estadoExterno(modulo,opcao){
+  if(!globalThis.game?.modules?.get?.(modulo)?.active) return "inativo";
+  try {
+    const valor=game.settings.get(modulo,opcao);
+    return valor===true?"automático":valor===false?"manual":"indisponível";
+  } catch { return "indisponível"; }
+}
+export function diagnosticoDano(){
+  const qdv=estadoExterno(QDV,"combatAutoDamage");
+  const oca=estadoExterno(OCA,"autoDamage");
+  const automaticos=[qdv,oca].filter(v=>v==="automático").length;
+  return {qdv,oca,automaticos,manual:aplicarDanoNoAlvoLigado(),
+    alvos:globalThis.game?.user?.targets?.size??0};
+}
+function danoAutomaticoLigado(){return diagnosticoDano().automaticos>0;}
+
+export function mostrarDiagnostico(){
+  const d=diagnosticoDano();
+  const linhas=["QDV · dano "+d.qdv,"OD2 Combat Automation · dano "+d.oca,
+    "Space Dragon · botão manual "+(d.manual?"habilitado":"desligado"),
+    "Alvos marcados por você · "+d.alvos];
+  if(d.automaticos>1) linhas.push("Dois módulos estão configurados para aplicar dano. Mantenha apenas um em modo automático.");
+  if(d.automaticos) linhas.push("O botão do Space Dragon fica oculto para evitar desconto em dobro. Confira se a extensão reconhece a arma usada.");
+  else if(d.manual) linhas.push("Marque um único alvo antes de rolar. Somente o mestre ou o proprietário do alvo pode aplicar o dano de um cartão compatível.");
+  else linhas.push("O botão manual está desligado. Confira a opção de aplicar dano no alvo em Space Dragon.");
+  if([d.qdv,d.oca].includes("indisponível")) linhas.push("Opção externa indisponível. Verifique a versão e as configurações antes de descontar PV.");
+  return foundry.applications.api.DialogV2.prompt({window:{title:"Space Dragon · Diagnóstico de dano"},
+    content:linhas.map(l=>"<p>"+l+"</p>").join(""),ok:{label:"Fechar"},rejectClose:false});
 }
 
 /** Antes de criar o cartão: guarda nele o alvo marcado por quem atacou. */
@@ -70,7 +94,12 @@ export function marcarCartao(mensagem) {
   if (!aplicarDanoNoAlvoLigado() || danoAutomaticoLigado()) return false;
   const dano = danoDaMensagem(mensagem);
   if (!(dano > 0)) return false;
-  const alvo = [...(globalThis.game?.user?.targets ?? [])][0] ?? null;
+  const alvos = [...(globalThis.game?.user?.targets ?? [])];
+  if (alvos.length > 1) {
+    globalThis.ui?.notifications?.warn?.(txt("spacedragon.danoNoAlvo.varios"));
+    return false;
+  }
+  const [alvo] = alvos;
   const uuid = alvo?.document?.uuid ?? null;
   if (!uuid) return false;
   const atacante = chaveDoAtacante(globalThis.ChatMessage?.getSpeakerActor?.(mensagem.speaker));
@@ -128,6 +157,16 @@ export async function aplicarDanoNoAlvo(idDaMensagem, dados) {
 /** Liga a marcação do cartão e o botão no chat. Uma vez, no `ready`. */
 export function ligarDanoNoAlvo() {
   const H = globalThis.Hooks;
+  H?.on?.("renderSettings",(_,html)=>{
+    const raiz=html?.querySelector?html:html?.[0];
+    if(!globalThis.game?.user?.isGM || !raiz || raiz.querySelector(".sd-diagnostico")) return;
+    const b=raiz.ownerDocument.createElement("button");
+    b.type="button";
+    b.className="sd-diagnostico";
+    b.textContent="Space Dragon · Diagnóstico de dano e QDV";
+    b.addEventListener("click",mostrarDiagnostico);
+    (raiz.querySelector("#settings-game, .settings-game, section")??raiz).appendChild(b);
+  });
   H?.on?.("preCreateChatMessage", (mensagem) => {
     try { marcarCartao(mensagem); } catch (e) { console.warn(`${ID} | cartão de dano`, e); }
   });

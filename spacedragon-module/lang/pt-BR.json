@@ -417,6 +417,7 @@
   "spacedragon.opcao.naveGolpesComoEfeitos.nome": "Golpes fortes na aba Efeitos",
   "spacedragon.opcao.naveGolpesComoEfeitos.dica": "Com o Combate de Convés e o Qualidade de Vida, os sistemas atingidos aparecem como efeitos da nave, só como aviso, e somem ao reparar.",
   "spacedragon.danoNoAlvo.botao": "Aplicar em {alvo}",
+  "spacedragon.danoNoAlvo.varios": "Há vários alvos. A rolagem foi mantida sem vincular o dano. Marque apenas um alvo antes de rolar.",
   "spacedragon.danoNoAlvo.semAlvo": "O alvo deste dano não existe mais.",
   "spacedragon.danoNoAlvo.aplicado": "{alvo}: {dano} de dano aplicado. PV agora em {pv}.",
   "spacedragon.meuPosto.titulo": "{posto} — {nave}:",

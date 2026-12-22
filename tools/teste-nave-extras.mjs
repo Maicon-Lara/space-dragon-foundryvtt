@@ -65,6 +65,12 @@ opcoes = { "qdv.combatAutoDamage": false };
 const desligado = msg(cartaoQdv(7));
 confere(marcarCartao(desligado) === true, "[DANO-MARCA] dano automático desligado: marca");
 confere(desligado.flags.spacedragon.danoNoAlvo.alvo === "Scene.a.Token.b" && desligado.flags.spacedragon.danoNoAlvo.dano === 7, "[DANO-MARCA] guarda alvo e dano");
+for (const ordem of [["A","B"],["B","A"]]) {
+  game.user.targets = new Set(ordem.map(uuid=>({document:{uuid}})));
+  const duplo=msg(cartaoQdv(7));
+  confere(!marcarCartao(duplo) && duplo.flags===null,"Dois alvos, sem destino automático");
+  confere(desligado.flags.spacedragon.danoNoAlvo.alvo==="Scene.a.Token.b","Destino original preservado");
+}
 game.user.targets = new Set();
 confere(marcarCartao(msg(cartaoQdv(7))) === false, "[DANO-MARCA] sem alvo marcado, nada");
 opcoes = { "qdv.combatAutoDamage": false, aplicarDanoNoAlvo: false };
@@ -145,3 +151,6 @@ if (problemas.length) {
   process.exit(1);
 }
 console.log("✔ Integrações da 1.37: conferem.");
+
+const integrado={flags:{spacedragon:{rolagem:"danoIntegrado"}},rolls:[{total:4}]};
+if(danoDaMensagem(integrado)!==4 || danoDaMensagem({...integrado,rolls:[]})!==null) throw Error("Dano integrado");

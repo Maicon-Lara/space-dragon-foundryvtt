@@ -1,3 +1,4 @@
+import { abrirPainelMestre, ligarPainelMestre } from "./painel-mestre.js";
 /**
  * Space Dragon — módulo de conteúdo para o sistema Old Dragon 2.
  *
@@ -151,7 +152,7 @@ Hooks.once("ready", () => {
   if (mod) {
     mod.api = {
       ...(mod.api ?? {}),
-      criarNave, dialogoDeNovaNave,
+      abrirPainelMestre, criarNave, dialogoDeNovaNave,
       navesAntigas, converterNave, converterTodas,
       // `porMigrar` é a lista completa: a nave sem a flag nova MAIS a nave cujos
       // itens ficaram atrás. `navesPorMigrar` é só a primeira metade, e foi por ela
@@ -204,6 +205,7 @@ Hooks.once("ready", () => {
   // o botão "Aplicar" dos cartões de disparo, para o Mestre (nave-pc-ficha.js)
   passo("aplicar disparo no alvo", () => ligarAplicarImpacto());
   passo("JPR da tripulação na câmara atingida", () => ligarJprDaTripulacao());
+  passo("painel do mestre", () => ligarPainelMestre());
   passo("aplicar dano pessoal no alvo", () => ligarDanoNoAlvo());
   // inconsciente, morrendo, morto pelo PV; a JPF de quem está abaixo de 0 (estados-de-dano.js)
   passo("estados de dano", () => ligarEstadosDeDano());

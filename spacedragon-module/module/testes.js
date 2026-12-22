@@ -284,7 +284,7 @@ function atributosDe(teste) {
  * Abre o diálogo do teste. Sem `chave`, o menu começa pela classe da ficha.
  * É isto que a macro do compêndio chama.
  */
-export async function abrirTeste(chave = null, alvo = null) {
+export async function abrirTeste(chave = null, alvo = null, { secreto = false } = {}) {
   const ator = atorDe(alvo);
   const teste = chave ? porChave(chave) : null;
   if (chave && !teste) {
@@ -337,7 +337,7 @@ ${espec}
 </form>`;
 
   const r = await pergunta({
-    titulo: "Teste de porcentagem — Space Dragon",
+    titulo: secreto ? "Teste secreto — Space Dragon" : "Teste de porcentagem — Space Dragon",
     conteudo,
     rotuloOk: "Rolar",
   });
@@ -357,7 +357,7 @@ ${espec}
   return rolar(
     escolhido.chave,
     { nivel: Number(r.nivel) || 1, valores, situacional: Number(r.situacional) || 0, progressao: progressaoDe(ator) },
-    { ator, publico: !escolhido.segredo }
+    { ator, publico: !secreto && !escolhido.segredo }
   );
 }
 
