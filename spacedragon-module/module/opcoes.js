@@ -170,6 +170,10 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
     name: "spacedragon.opcao.automacaoDeItens.nome",
     hint: "spacedragon.opcao.automacaoDeItens.dica",
   });
+  reg("revisarAtaques", false, {
+    name: "spacedragon.opcao.revisarAtaques.nome",
+    hint: "spacedragon.opcao.revisarAtaques.dica",
+  });
   reg("automacaoDeArmas", true, {
     name: "spacedragon.opcao.automacaoDeArmas.nome",
     hint: "spacedragon.opcao.automacaoDeArmas.dica",

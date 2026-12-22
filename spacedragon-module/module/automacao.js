@@ -179,7 +179,7 @@ async function escolher(def, extras = {}) {
     (pede.sacrificio ? marca("sacrificar", txt("spacedragon.auto.sacrificar", { chance: pede.sacrificio })) : "");
   const r = await V2.wait({
     window: { title: txt("spacedragon.auto.usar") },
-    content: campos,
+    content: (pede.previa ?? "") + campos,
     buttons: [
       { action: "ok", label: txt("spacedragon.botao.rolar"), default: true, callback: (_e, b) => Object.fromEntries(new FormData(b.form)) },
       { action: "cancelar", label: txt("spacedragon.botao.cancelar") },
@@ -202,18 +202,66 @@ export const numeroDe = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
-const alvoDoToken = (t) => {
+// Prévia informativa. A régua da cena e o alcance cadastrado podem ter unidades distintas.
+export function distanciaDoTiro(ator, alvo) {
+  const canvas = globalThis.canvas;
+  try {
+    const tokens = ator.getActiveTokens?.() ?? [];
+    const selecionados = tokens.filter(t => t.controlled);
+    const origem = selecionados.length === 1 ? selecionados[0] : tokens.length === 1 ? tokens[0] : null;
+    if (!origem?.center || !alvo?.center) return "";
+    const n = canvas?.grid?.measurePath?.([origem.center, alvo.center])?.distance;
+    if (!Number.isFinite(n)) return "";
+    const unidade = canvas.scene?.grid?.units || "unid.";
+    return n.toLocaleString("pt-BR",{maximumFractionDigits:1})+" "+unidade;
+  } catch { return ""; }
+}
+function previa(item, alvos) {
+  const alcance = Number(item.system?.shoot_range) || Number(item.system?.throw_range);
+  const nomes = alvos.map(a=>esc(a.nome)+" · CP "+(a.cp??"?")+(a.distancia?" · "+esc(a.distancia):""));
+  return "<fieldset><legend>"+esc(item.name)+"</legend>"+nomes.join("<br>")+
+    (alcance>0?"<p>Alcance da ficha · "+alcance+" m</p>":"")+
+    "<small>Considere a cobertura e o alcance ao escolher a dificuldade. A distância usa a régua da cena.</small></fieldset>";
+}
+async function selecionarAlvos(def, alvos) {
+  if (!def.ataque) return alvos;
+  const disparos = def.ataques ?? 1;
+  let escolhidos = alvos;
+  if (alvos.length > disparos) {
+    if (disparos !== 1 || !globalThis.foundry?.applications?.api?.DialogV2?.wait) {
+      globalThis.ui?.notifications?.warn?.("Marque no máximo "+disparos+" alvo(s) para este ataque.");
+      return null;
+    }
+    const indice = await globalThis.foundry.applications.api.DialogV2.wait({
+      window:{title:"Escolha o alvo do disparo"},
+      content:'<label>Alvo <select name="destino" required><option value="">Selecione um alvo</option>'+
+        alvos.map((a,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(a.nome)+' · CP '+(a.cp??"?")+(a.distancia?' · '+esc(a.distancia):'')+'</option>').join("")+'</select></label>',
+      buttons:[{action:"atacar",label:"Atacar",callback:(_,b)=>b.form.elements.destino.value},
+        {action:"cancelar",label:"Cancelar",callback:()=>null}],rejectClose:false
+    });
+    if(typeof indice!=="string" || !/^\d+$/.test(indice) || !alvos[Number(indice)]) return null;
+    escolhidos=[alvos[Number(indice)]];
+  }
+  const invalido=escolhidos.find(a=>a.cp===null || !a.uuid);
+  if(invalido){
+    globalThis.ui?.notifications?.warn?.("Confira a ficha e a CP de "+esc(invalido.nome)+". Ataque cancelado antes da rolagem.");
+    return null;
+  }
+  return escolhidos;
+}
+
+const alvoDoToken = (t, ator) => {
   const s = t.actor?.system ?? {};
   // A mesma chave de quem feriu: o ator se o token é ligado, senão o token.
   const chave = t.document?.actorLink ? t.actor?.id : t.document?.id ?? null;
-  return { uuid: t.document?.uuid ?? t.actor?.uuid, nome: t.name ?? t.actor?.name ?? "?", cp: s.ac_total ?? s.ac ?? numeroDe(s.ca), chave, atorId: t.actor?.id ?? null };
+  return { uuid: t.document?.uuid ?? t.actor?.uuid, nome: t.name ?? t.actor?.name ?? "?", distancia: distanciaDoTiro(ator,t), cp: numeroDe(s.ac_total) ?? numeroDe(s.ac) ?? numeroDe(s.ca), chave, atorId: t.actor?.id ?? null };
 };
 
 /** Usa o item: rola, e manda o cartão com um botão por alvo. */
 export async function usarItem(ator, item, definicao, opcoes = {}) {
-  const marcados = definicao.proprio
+  let marcados = definicao.proprio
     ? [{ uuid: ator.uuid, nome: ator.name, cp: null }]
-    : [...(globalThis.game?.user?.targets ?? [])].map(alvoDoToken);
+    : [...(globalThis.game?.user?.targets ?? [])].map(t=>alvoDoToken(t,ator));
   if (!marcados.length) {
     globalThis.ui?.notifications?.warn?.(txt("spacedragon.cine.aviso.semAlvo"));
     return null;
@@ -224,9 +272,11 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
   }
   const multFurtivo = multiplicadorFurtivo(ator);
   const merc = regraDoMercenario(ator, item);
-  const escolha = await escolher(definicao, { furtivo: multFurtivo, ajuste: opcoes.ajuste, primeiro: merc?.preferida, sacrificio: merc?.chance });
+  const escolha = await escolher(definicao, { furtivo: multFurtivo, ajuste: opcoes.ajuste, previa: opcoes.ajuste ? previa(item,marcados) : "", primeiro: merc?.preferida, sacrificio: merc?.chance });
   if (!escolha) return null;
   const { def, n } = escolha;
+  marcados = await selecionarAlvos(def, marcados);
+  if (!marcados) return null;
   const furtivo = escolha.furtivo && def.ataque ? multFurtivo : null;
   // O Mentálico paga o alcance e rola o desconhecido pela regra do Cap. 9 antes
   // do efeito; sem isto o botão seria um jeito de usar o poder de graça.
@@ -275,7 +325,7 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
       const somas = parcelasDe(partes);
       const total = a.total;
       linhas.push(txt("spacedragon.auto.contaAtaque", { natural, somas, total }));
-      const acertou = natural === 20 || (natural !== 1 && (alvo.cp === null || a.total >= Number(alvo.cp)));
+      const acertou = natural === 20 || (natural !== 1 && a.total >= alvo.cp);
       linhas.push(acertou
         ? txt("spacedragon.auto.acertou", { nome: esc(alvo.nome), total: a.total, cp: alvo.cp ?? "?" })
         : txt("spacedragon.auto.errou", { nome: esc(alvo.nome), total: a.total, cp: alvo.cp ?? "?" }));
@@ -390,7 +440,15 @@ async function acrescentarEfeito(ator, efeito, unico=false) {
 }
 
 /** Aplica o resultado em um alvo do cartão, uma vez. */
+const resolvendo = new Set();
 export async function aplicarNoAlvo(idMensagem, i, dados) {
+  const chave = idMensagem+":"+i;
+  if(resolvendo.has(chave)) return null;
+  resolvendo.add(chave);
+  try { return await resolverAlvo(idMensagem,i,dados); }
+  finally { resolvendo.delete(chave); }
+}
+async function resolverAlvo(idMensagem, i, dados) {
   const info = dados.alvos?.[i];
   const doc = await globalThis.fromUuid?.(info?.uuid);
   const ator = doc?.actor ?? doc;
@@ -448,12 +506,15 @@ export async function ataqueDaFicha(ficha, item, ba, { shift = false } = {}) {
   let def = automacaoDe(item, ator);
   if (!def) return false;
   if (def.modos?.every((m) => m.ataque)) {
-    const modo = def.modos.find((m) => m.ataque === ba);
-    if (modo) def = { ...def, ...modo, modos: undefined };
+    const modos = def.modos.filter(m=>m.ataque===ba);
+    if (modos.length===1) def = { ...def, ...modos[0], modos: undefined };
+    else if (modos.length>1) def = { ...def, modos };
   } else if (def.ataque && ba) {
     def = { ...def, ataque: ba };
   }
-  await usarItem(ator, item, def, { ajuste: shift });
+  let revisar=false;
+  try { revisar=globalThis.game?.settings?.get?.(ID,"revisarAtaques")===true; } catch {}
+  await usarItem(ator, item, def, { ajuste: shift || revisar });
   return true;
 }
 

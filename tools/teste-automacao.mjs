@@ -118,8 +118,14 @@ const area = await usarItem(atirador, { name: "Explosivo" }, T["explosivo remota
 confere(area.dano === 17 && area.alvos.length === 2 && area.jp === "jpr", "[AUTO-USO] área: um dano para os dois alvos");
 roteiro.d20 = [15];
 roteiro["2d6"] = [8];
+dialogo = null;
+const antes = mensagens.length;
+confere(await usarItem(atirador,{name:"Pistola"},T["pistola de repeticao"])===null &&
+  mensagens.length===antes && roteiro.d20.length===1,"[ALVO] cancelar não rola nem publica");
+dialogo = "1";
 const tiro = await usarItem(atirador, { name: "Pistola" }, T["pistola de repeticao"]);
-confere(tiro.alvos.length === 1 && tiro.alvos[0].nome === "A" && tiro.alvos[0].dano === 8, "[AUTO-USO] um uso é um disparo, mesmo com dois alvos marcados");
+confere(tiro.alvos.length === 1 && tiro.alvos[0].nome === "B" && tiro.alvos[0].dano === 8, "[AUTO-USO] um uso é um disparo, mesmo com dois alvos marcados");
+dialogo = null;
 roteiro.d20 = [15, 15, 2, 15];
 roteiro["1d10"] = [4, 7, 9];
 const rajada = await usarItem(atirador, { name: "Metralhadora" }, T["metralhadora energetica"]);
@@ -127,12 +133,33 @@ confere(rajada.alvos.map((a) => `${a.nome}${a.dano}`).join() === "A4,B7,B9", `[A
 game.user.targets = new Set();
 confere(await usarItem(atirador, { name: "x" }, T["pistola de repeticao"]) === null && avisos.length === 1, "[AUTO-USO] sem alvo marcado, avisa");
 
+const semCP={name:"Sem proteção",actor:{system:{}},document:{uuid:"Token.s"}};
+game.user.targets=new Set([semCP]);
+const qtd=mensagens.length;
+confere(await usarItem(atirador,{name:"Pistola"},T["pistola de repeticao"])===null && mensagens.length===qtd,"[ALVO] sem CP não acerta automaticamente");
+const {distanciaDoTiro,ataqueDaFicha}=await import("../spacedragon-module/module/automacao.js");
+globalThis.canvas={grid:{measurePath:()=>({distance:12})},scene:{grid:{units:"m"}}};
+tokA.center={x:1,y:1};
+atirador.getActiveTokens=()=>[{center:{x:0,y:0}}];
+game.user.targets=new Set([tokA]);
+const esperar=foundry.applications.api.DialogV2.wait;
+let janela="";
+foundry.applications.api.DialogV2.wait=async d=>{janela=d.content;return null;};
+game.settings.get=()=>true;
+await ataqueDaFicha({actor:atirador},{type:"weapon",name:"Disparo",system:{damage:"1d6",shoot_range:15,type:"ranged"}},"bad");
+confere(janela.includes("12 m") && janela.includes("15 m") && janela.includes("CP 15") && mensagens.length===qtd,"[ALVO] prévia e cancelamento");
+foundry.applications.api.DialogV2.wait=esperar;
+game.settings.get=()=>undefined;
+game.user.targets.clear();
+confere(distanciaDoTiro({getActiveTokens:()=>[{},{}]},tokA)==="","[ALVO] origem ambígua sem medida");
+avisos.length=0;
 // [AUTO-ALVO]
 const alvo = novo("t");
 globalThis.fromUuid = async () => alvo;
 const base = { alvos: [{ uuid: "u", nome: "t" }], dano: 10, cura: 0, dreno: 0, jp: "jpr", aoPassar: "metade" };
 roteiro.d20 = [15];
-const r1 = await aplicarNoAlvo("m", 0, base);
+const [r1,duplo] = await Promise.all([aplicarNoAlvo("m", 0, base),aplicarNoAlvo("m", 0, base)]);
+confere(duplo===null,"[AUTO-ALVO] dois cliques simultâneos no mesmo cliente");
 confere(r1.resultado === "metade" && alvo.system.hp.value === 15, `[AUTO-ALVO] passou: metade (${alvo.system.hp.value})`);
 await aplicarNoAlvo("m", 0, base);
 confere(alvo.system.hp.value === 15, "[AUTO-ALVO] o mesmo botão não aplica duas vezes");

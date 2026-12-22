@@ -196,6 +196,14 @@ tripulação: os personagens do combate, os que estão nos postos das naves dos
 jogadores e, sem ninguém nos postos, os personagens dos donos. A nave nunca
 recebe XP. Os derrotados que contam continuam sendo escolhidos no diálogo dele.
 
+## Revisão de ataques pessoais
+
+Com uma arma automatizada e um alvo marcado, segure **Shift** ao clicar em **BAC** ou **BAD**. Para abrir a janela em todos esses ataques, o mestre pode ligar **Revisar ataques antes de rolar** nas opções do Space Dragon. O padrão é desligado.
+
+Confira CP, alcance cadastrado e distância entre centros dos tokens. A régua usa a unidade da cena. Quando houver mais de um token do atacante, selecione apenas um deles para medir. Ajuste a dificuldade e o bônus de acordo com a cobertura e as regras da mesa. O alcance é informativo.
+
+Um disparo com vários alvos pede a escolha do destinatário. Para rajadas, marque no máximo um alvo por disparo. Ações de área sem ataque continuam usando todos os expostos. Se faltar CP, confira a ficha do alvo antes de atacar. Armas com munição rastreada continuam no fluxo do OD2.
+
 ## Com o "Old Dragon 2: Qualidade de Vida"
 
 Os dois convivem. O Qualidade de Vida é feito para o Old Dragon 2, e em alguns
