@@ -237,7 +237,9 @@ export async function rolar(chave, ctx, { ator = null, publico = true } = {}) {
 // DialogV2 com queda para o Dialog antigo: o módulo declara compatibilidade
 // 13–14, e sobreviver a um mundo mais velho não custa nada.
 async function pergunta({ titulo, conteudo, rotuloOk }) {
-  const colhe = (form) => (form ? new FormDataExtended(form).object : null);
+  // O global FormDataExtended sai na v15. O caminho novo existe desde a v13.
+  const FDE = foundry.applications?.ux?.FormDataExtended ?? globalThis.FormDataExtended;
+  const colhe = (form) => (form ? new FDE(form).object : null);
   const V2 = foundry.applications?.api?.DialogV2;
   if (V2) {
     return V2.wait({
@@ -325,9 +327,15 @@ export async function abrirTeste(chave = null, alvo = null, { secreto = false } 
     ? `Lido da ficha de <strong>${ator.name}</strong>`
     : "Nenhum token selecionado";
 
+  // O texto vale para qualquer teste do menu, já que o diálogo não reage à troca.
+  const deFaixa = TESTES.filter((t) => t.dado === "1d6").map((t) => t.nome);
+  const regraFaixa = deFaixa.length
+    ? ` ${deFaixa.join(", ")} rola <strong>1d6</strong> e passa se cair dentro da faixa do nível.`
+    : "";
+
   const conteudo = `
 <form class="sd-dialogo">
-  <p class="sd-explica">Rola <strong>1d100</strong> e passa com <strong>menor ou igual</strong> ao alvo.
+  <p class="sd-explica">Rola <strong>1d100</strong> e passa com <strong>menor ou igual</strong> ao alvo.${regraFaixa}
   ${quem} — corrija o que estiver errado antes de rolar.</p>
   <div class="form-group"><label>Teste</label><select name="chave">${opcoes}</select></div>
   <div class="form-group"><label>Nível</label><input type="number" name="nivel" value="${nivel}" min="1" max="20"></div>

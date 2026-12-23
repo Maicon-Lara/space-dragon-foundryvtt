@@ -32,4 +32,14 @@ globalThis.ChatMessage={getSpeaker:o=>o,getWhisperRecipients:id=>[id],create:d=>
 await rolar(api.TESTES[0].chave,{nivel:1,valores:{}},{ator:piloto,publico:false});
 assert.deepEqual(enviado.whisper,["GM"]);
 assert.equal(enviado.speaker.actor,piloto);
+// Diálogo: o texto cobre 1d100 e a faixa em 1d6, e o formulário usa o FormDataExtended novo.
+let conteudo,colhido;
+globalThis.foundry={applications:{
+  ux:{FormDataExtended:class{constructor(f){this.object={chave:f.chave}}}},
+  api:{DialogV2:{wait:async o=>{conteudo=o.content;colhido=o.buttons[0].callback(null,{form:{chave:"percepcao"}});return null;}}}}};
+globalThis.canvas={tokens:{controlled:[]}};
+await api.abrirTeste(null,{...piloto,isOwner:true,items:[]},{secreto:true});
+assert.match(conteudo,/1d100/);
+assert.match(conteudo,/Percepção rola <strong>1d6<\/strong>/);
+assert.deepEqual(colhido,{chave:"percepcao"});
 console.log("Painel, permissões, cena, condições e sussurro OK");
