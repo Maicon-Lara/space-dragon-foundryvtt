@@ -9,12 +9,19 @@ const mestre=()=>!!globalThis.game?.user?.isGM;
 const suplemento=()=>game.modules.get("starwars-sd")?.active ? game.starwarsSD?.painel : null;
 const normalizar=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
+// Tripulação é só ficha com jogador Proprietário. PNJ, ajudante sem dono e cópia perdida ficam de fora.
+export function temJogador(a){
+  return Object.entries(a?.ownership??{}).some(([id,nivel])=>{
+    const u=id!=="default" && nivel>=3 && globalThis.game?.users?.get(id);
+    return !!u && !u.isGM;
+  });
+}
 export function resumo(atores,tokens){
   const linhas=new Map();
   function incluir(a,t){
     if(!a || a.pack || !a.uuid) return;
     const grupo=ehNave(a)?"Naves":a.type==="monster"?"Ameaças":
-      ["character","retainer"].includes(a.type)?"Tripulação":null;
+      ["character","retainer"].includes(a.type) && temJogador(a)?"Tripulação":null;
     if(!grupo) return;
     const s=a.system??{},hp=s.hp??{};
     const cp=[s.ac_total,s.ac,s.ca].find(Number.isFinite)??"–";
@@ -90,7 +97,7 @@ export async function abrirPainelMestre(){
   try{
     const D=foundry.applications.api.DialogV2;
     const app=new D({window:{title:"Space Dragon · Painel do Mestre"},position:{width:660},
-      content:'<div class="sd-central"><div class="sd-atalhos"></div><div class="sd-filtros"><input type="search" aria-label="Buscar ficha ou condição" placeholder="Buscar ficha ou condição"><select aria-label="Filtrar fichas"><option>Todos</option><option>Cena</option><option>Tripulação</option><option>Ameaças</option><option>Naves</option></select></div><div class="sd-lista"></div><small>Clique no nome para abrir a ficha. Ameaças aparecem na cena atual. Testes secretos e relíquias vão para os mestres.</small></div>',
+      content:'<div class="sd-central"><div class="sd-atalhos"></div><div class="sd-filtros"><input type="search" aria-label="Buscar ficha ou condição" placeholder="Buscar ficha ou condição"><select aria-label="Filtrar fichas"><option>Todos</option><option>Cena</option><option>Tripulação</option><option>Ameaças</option><option>Naves</option></select></div><div class="sd-lista"></div><small>Clique no nome para abrir a ficha. Tripulação mostra fichas com jogador Proprietário. Ameaças aparecem na cena atual. Testes secretos e relíquias vão para os mestres.</small></div>',
       buttons:[{action:"fechar",label:"Fechar"}]});
     await app.render({force:true});
     janela=app;
