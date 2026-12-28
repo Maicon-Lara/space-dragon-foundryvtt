@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.45.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.48.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -226,6 +226,13 @@ dele; o resto é opção do Qualidade de Vida que a mesa liga ou desliga.
   responder que foi um dia de repouso total, os personagens recuperam PV pelo
   Cap. 7 — 1 por nível, 2 com Recuperação Acelerada, 1 a cada 2 dias com
   Recuperação Lenta, nenhum para androide. Sai um cartão só no chat.
+
+**Desfazer dano (1.48).** O cartão *Dano aplicado* do Qualidade de Vida e o
+botão *Aplicar em (alvo)* ganham, só para o Mestre, o botão *Desfazer dano*:
+devolve o dano até o PV máximo, pergunta se o PV mudou depois, tira o
+Inconsciente, o Morto e o derrotado que esse dano causou e libera o *Aplicar*
+de novo. Naves no combate cinemático ficam de fora, porque o escudo também
+muda.
 
 **Os estados de dano (Cap. 7)**
 

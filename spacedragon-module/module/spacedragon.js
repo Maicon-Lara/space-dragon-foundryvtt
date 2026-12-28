@@ -39,6 +39,7 @@ import { ligarIniciativaNaFicha } from "./iniciativa-od2.js";
 import { ligarOrdemNoCombate, registrarOpcaoDeCombate } from "./ordem-combate.js";
 import { registrarFicha } from "./ficha.js";
 import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
+import { ligarDesfazer } from "./desfazer.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -207,6 +208,7 @@ Hooks.once("ready", () => {
   passo("JPR da tripulação na câmara atingida", () => ligarJprDaTripulacao());
   passo("painel do mestre", () => ligarPainelMestre());
   passo("aplicar dano pessoal no alvo", () => ligarDanoNoAlvo());
+  passo("desfazer dano pelo cartão", () => ligarDesfazer());
   // inconsciente, morrendo, morto pelo PV; a JPF de quem está abaixo de 0 (estados-de-dano.js)
   passo("estados de dano", () => ligarEstadosDeDano());
   passo("golpes como efeitos do Qualidade de Vida", () => ligarGolpesComoEfeitos());

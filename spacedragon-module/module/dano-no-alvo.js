@@ -24,6 +24,7 @@ import { aplicarDanoNoAlvoLigado, combateCinematico } from "./opcoes.js";
 import { chaveDoAtacante, marcaDeFerida } from "./racas.js";
 import { rdContra, descontarRD } from "./estados-de-dano.js";
 import { t as txt } from "./i18n.js";
+import { FLAG_DANOS } from "./desfazer.js";
 
 const ID = "spacedragon";
 const QDV = "old-dragon-2-qualidade-de-vida";
@@ -148,7 +149,13 @@ export async function aplicarDanoNoAlvo(idDaMensagem, dados) {
   if (feitos.includes(idDaMensagem)) return avisa(txt("spacedragon.nave.disparo.jaAplicado"));
 
   const dano = Number(dados.dano) || 0;
+  const antes = Number(ator.system?.hp?.value) || 0;
   const { pv, noEscudo, rd } = await aplicarEmAtor(ator, dano, { [`flags.${ID}.${FEITOS}`]: [...feitos, idDaMensagem].slice(-30), ...marcaDeFerida(ator, dados.atacante) });
+  // Registro para o Mestre desfazer (desfazer.js). Nave no cinemático fica de fora: o escudo também mudou.
+  if (pv < antes && !(combateCinematico() && ehNave(ator))) {
+    const lista = [].concat(ator.getFlag?.(ID, FLAG_DANOS) ?? []).filter((d) => d.msg !== idDaMensagem);
+    await ator.setFlag?.(ID, FLAG_DANOS, [...lista, { msg: idDaMensagem, antes, depois: pv }].slice(-30));
+  }
   globalThis.ui?.notifications?.info?.(txt("spacedragon.danoNoAlvo.aplicado", { alvo: esc(ator.name), dano: dano - noEscudo - rd, pv }));
   if (rd) globalThis.ui?.notifications?.info?.(txt("spacedragon.estados.rdDescontada", { alvo: esc(ator.name), rd }));
   return { pv, noEscudo, rd };
