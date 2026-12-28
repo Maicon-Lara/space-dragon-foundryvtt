@@ -13,6 +13,7 @@ um pack apontando para diretório ausente faz o compêndio sumir sem erro visív
 import io
 import json
 import os
+import re
 import zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,9 +28,42 @@ EXCLUIR = {".DS_Store", "Thumbs.db", "desktop.ini"}
 # o diário da compilação e não tem nada que o Foundry use.
 EXCLUIR_NOS_PACKS = {"LOCK", "LOG"}
 
+# ── CACHE DO NAVEGADOR ───────────────────────────────────────────────────────
+# O servidor da mesa (atrás do Cloudflare) manda guardar os .js por 4 horas.
+# Sem isto, quem atualiza o módulo continua rodando o código antigo, mesmo com
+# o Foundry mostrando a versão nova (ela vem do module.json, não dos .js).
+#
+# Só no zip, para o repositório e os testes seguirem com os nomes normais:
+#   - todo import relativo de module/*.js ganha "?v=<versão>";
+#   - a entrada vira module/sd-<versão>.js, que só importa spacedragon.js com
+#     a versão. A página /game não fica em cache e lista o esmodules como está
+#     no manifesto, então o nome novo obriga o navegador a buscar tudo de novo.
+# O Star Wars SD importa jp.js e reliquias.js com o mesmo "?v=" (versão lida
+# de game.modules), para cair na mesma cópia do módulo.
+ENTRADA = "module/spacedragon.js"
+IMPORT_RELATIVO = re.compile(r"""((?:\bfrom|\bimport)\s*\(?\s*)(["'])(\.{1,2}/[^"'?]+\.js)\2""")
+
+
+def entrada_versionada(versao):
+    return "module/sd-%s.js" % versao
+
+
+def versionar_imports(texto, versao):
+    return IMPORT_RELATIVO.sub(lambda m: "%s%s%s?v=%s%s" % (m.group(1), m.group(2), m.group(3), versao, m.group(2)), texto)
+
+
+def manifesto_do_zip(manifesto):
+    m = dict(manifesto)
+    nova = entrada_versionada(m["version"])
+    m["esmodules"] = [nova if e == ENTRADA else e for e in m.get("esmodules", [])]
+    return m
+
 
 def main():
     manifesto = json.load(io.open(os.path.join(ORIGEM, "module.json"), encoding="utf-8"))
+    versao = manifesto["version"]
+    do_zip = manifesto_do_zip(manifesto)
+    versionados = 0
 
     dentro = {}
     with zipfile.ZipFile(SAIDA, "w", zipfile.ZIP_DEFLATED) as z:
@@ -41,8 +75,19 @@ def main():
                     continue
                 caminho = os.path.join(pasta, nome)
                 interno = os.path.relpath(caminho, ORIGEM).replace("\\", "/")
-                z.write(caminho, interno)
+                if interno == "module.json":
+                    z.writestr(interno, json.dumps(do_zip, ensure_ascii=False, indent=2) + "\n")
+                elif interno.startswith("module/") and interno.endswith(".js"):
+                    texto = io.open(caminho, encoding="utf-8").read()
+                    novo = versionar_imports(texto, versao)
+                    versionados += novo != texto
+                    z.writestr(interno, novo)
+                else:
+                    z.write(caminho, interno)
                 dentro[interno] = True
+
+        z.writestr(entrada_versionada(versao), '// Entrada da %s: o nome muda a cada versão para furar o cache do navegador.\nimport "./spacedragon.js?v=%s";\n' % (versao, versao))
+        dentro[entrada_versionada(versao)] = True
 
         # As licenças ficam na RAIZ do repositório, e o zip é montado de dentro
         # de spacedragon-module/ — sem isto elas não seriam distribuídas. A
@@ -59,6 +104,17 @@ def main():
     problemas = []
     if "module.json" not in dentro:
         problemas.append("o zip não tem module.json na raiz")
+    for e in do_zip.get("esmodules", []):
+        if e not in dentro:
+            problemas.append("esmodules declarado e ausente: " + e)
+    if not versionados:
+        problemas.append("nenhum import ganhou ?v= — o cache do navegador voltaria a servir o código antigo")
+
+    # Na CI, o module.json anexado à release precisa bater com o do zip.
+    if os.environ.get("CI") == "true":
+        caminho = os.path.join(ORIGEM, "module.json")
+        io.open(caminho, "w", encoding="utf-8", newline="\n").write(json.dumps(do_zip, ensure_ascii=False, indent=2) + "\n")
+        print("  CI: module.json da release aponta para " + entrada_versionada(versao))
 
     for l in manifesto.get("languages", []):
         if l["path"] not in dentro:
@@ -79,6 +135,7 @@ def main():
         raise SystemExit(1)
 
     print("  module.json na raiz e os %d packs presentes" % len(manifesto.get("packs", [])))
+    print("  cache: %d arquivos .js com ?v=%s, entrada %s" % (versionados, versao, entrada_versionada(versao)))
 
 
 if __name__ == "__main__":
