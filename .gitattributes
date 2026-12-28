@@ -1,0 +1,2 @@
+# packs-src é gerado pelo build em LF. Sem isto o autocrlf do Windows marca todos como modificados.
+packs-src/** text eol=lf

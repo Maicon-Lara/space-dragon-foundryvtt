@@ -7,7 +7,17 @@ import { mostrarDiagnostico } from "./dano-no-alvo.js";
 let janela, abrindo=false;
 const mestre=()=>!!globalThis.game?.user?.isGM;
 const suplemento=()=>game.modules.get("starwars-sd")?.active ? game.starwarsSD?.painel : null;
-const normalizar=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// Busca sem acento, caixa, espaço ou pontuação: "r2 k9" acha "R2-K9".
+export const normalizar=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+// A CP do monstro no OD2 é texto, como "15" ou "15 (CORPO ROBÓTICO +4)".
+export function cpDe(s){
+  for(const v of [s?.ac_total,s?.ac,s?.ca]){
+    if(Number.isFinite(v)) return v;
+    const n=String(v??"").match(/^\s*(-?\d+)/);
+    if(n) return Number(n[1]);
+  }
+  return "–";
+}
 
 // Tripulação é só ficha com jogador Proprietário. PNJ, ajudante sem dono e cópia perdida ficam de fora.
 export function temJogador(a){
@@ -24,7 +34,7 @@ export function resumo(atores,tokens){
       ["character","retainer"].includes(a.type) && temJogador(a)?"Tripulação":null;
     if(!grupo) return;
     const s=a.system??{},hp=s.hp??{};
-    const cp=[s.ac_total,s.ac,s.ca].find(Number.isFinite)??"–";
+    const cp=cpDe(s);
     const condicoes=[...new Set(Array.from(a.appliedEffects??a.effects??[])
       .filter(e=>!e.disabled && !e.isSuppressed && (e.isTemporary || e.statuses?.size))
       .map(e=>e.name).filter(Boolean))];

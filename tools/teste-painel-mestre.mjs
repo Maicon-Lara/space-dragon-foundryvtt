@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {resumo,abrirPainelMestre,ligarPainelMestre} from "../spacedragon-module/module/painel-mestre.js";
+import {resumo,abrirPainelMestre,ligarPainelMestre,cpDe,normalizar} from "../spacedragon-module/module/painel-mestre.js";
 import {api,rolar} from "../spacedragon-module/module/testes.js";
 globalThis.game={user:{isGM:false}};
 ligarPainelMestre();
@@ -42,4 +42,14 @@ await api.abrirTeste(null,{...piloto,isOwner:true,items:[]},{secreto:true});
 assert.match(conteudo,/1d100/);
 assert.match(conteudo,/Percepção rola <strong>1d6<\/strong>/);
 assert.deepEqual(colhido,{chave:"percepcao"});
+// CP de monstro vem como texto no OD2; a ficha de personagem traz ac_total numérico.
+assert.equal(cpDe({ca:"15"}),15);
+assert.equal(cpDe({ca:"15 (CORPO ROBÓTICO +4)"}),15);
+assert.equal(cpDe({ac_total:13,ca:"9"}),13);
+assert.equal(cpDe({ca:""}),"–");
+assert.equal(cpDe({}),"–");
+assert.equal(resumo([],[{actor:{...inimigo,uuid:"M3",system:{hp:{value:5,max:5},ca:"14 (VESTES LEVES)"}}}])[0].cp,14);
+// Busca ignora espaço, hífen e acento.
+for(const q of ["r2 k9","r2-k9","R2K9"]) assert.ok(normalizar("R2-K9 Stunned").includes(normalizar(q)));
+assert.ok(normalizar("Humanoide robótico").includes(normalizar("robotico")));
 console.log("Painel, permissões, cena, condições e sussurro OK");
