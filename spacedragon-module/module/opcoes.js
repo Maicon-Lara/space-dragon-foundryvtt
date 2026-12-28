@@ -99,6 +99,7 @@ export const meuPostoLigado = () => regraDeNave("naveMeuPosto");
 export const golpesComoEfeitosLigado = () => regraDeNave("naveGolpesComoEfeitos");
 export const automacaoDeItensLigada = () => regraDeNave("automacaoDeItens");
 export const automacaoDeArmasLigada = () => regraDeNave("automacaoDeArmas");
+export const alcanceAutomaticoLigado = () => regraDeNave("alcanceAutomatico");
 
 export function multiplicadorDeDano() {
   try {
@@ -165,6 +166,10 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
   reg("aplicarDanoNoAlvo", true, {
     name: "spacedragon.opcao.aplicarDanoNoAlvo.nome",
     hint: "spacedragon.opcao.aplicarDanoNoAlvo.dica",
+  });
+  reg("alcanceAutomatico", true, {
+    name: "spacedragon.opcao.alcanceAutomatico.nome",
+    hint: "spacedragon.opcao.alcanceAutomatico.dica",
   });
   reg("automacaoDeItens", true, {
     name: "spacedragon.opcao.automacaoDeItens.nome",

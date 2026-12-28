@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.49.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.50.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -242,6 +242,13 @@ reserva desequipada mostra *Recarregar (N)*: a reserva entra, a carga usada fica
 no inventário e sai um cartão avisando que a ação do turno foi gasta. Com o QDV
 ligado, o rastreamento de munição do OD2 2.6.1 não roda e não há desconto em
 dobro.
+
+**Penalidade de alcance (1.50).** No ataque à distância pelo QDV, com um token
+de quem atira e um alvo marcado, a régua da cena dá a faixa do Cap. 7 pelo
+alcance da T5-1 (`shoot_range`): queima-roupa +2 no ataque e no dano (arma de
+fogo até 3 m), média −2 (até 2×), longa −4 (até 3×) e aviso fora de alcance.
+A cena precisa estar em metros, pés ou km; em outra unidade, ou sem token e
+alvo, nada muda. A opção de mundo *Penalidade de alcance automática* desliga.
 
 **Os estados de dano (Cap. 7)**
 

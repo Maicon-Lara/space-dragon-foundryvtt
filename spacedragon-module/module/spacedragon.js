@@ -41,6 +41,7 @@ import { registrarFicha } from "./ficha.js";
 import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
+import { ligarAlcance } from "./alcance.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -210,6 +211,7 @@ Hooks.once("ready", () => {
   passo("painel do mestre", () => ligarPainelMestre());
   passo("aplicar dano pessoal no alvo", () => ligarDanoNoAlvo());
   passo("desfazer dano pelo cartão", () => ligarDesfazer());
+  passo("penalidade de alcance no ataque do QDV", () => ligarAlcance());
   // inconsciente, morrendo, morto pelo PV; a JPF de quem está abaixo de 0 (estados-de-dano.js)
   passo("estados de dano", () => ligarEstadosDeDano());
   passo("golpes como efeitos do Qualidade de Vida", () => ligarGolpesComoEfeitos());
