@@ -40,6 +40,7 @@ import { ligarOrdemNoCombate, registrarOpcaoDeCombate } from "./ordem-combate.js
 import { registrarFicha } from "./ficha.js";
 import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
+import { ligarMunicao } from "./municao.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -278,6 +279,8 @@ Hooks.once("ready", () => {
   passo("rótulos", () => ligarRotulos());
   passo("Meu posto na ficha de personagem", () => ligarMeuPosto());
   passo("botão Usar dos aparatos e poderes", () => ligarAutomacao());
+  // Depois das outras fichas: tools/fumaca.mjs usa o primeiro renderOD2CharacterSheet.
+  passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
 
   // O Mestre fica sabendo se o Old Dragon 2 passou da versão conferida (versao.js).
   passo("aviso de versão", () => avisarVersaoDoSistema());

@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.48.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.49.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -233,6 +233,15 @@ devolve o dano até o PV máximo, pergunta se o PV mudou depois, tira o
 Inconsciente, o Morto e o derrotado que esse dano causou e libera o *Aplicar*
 de novo. Naves no combate cinemático ficam de fora, porque o escudo também
 muda.
+
+**Munição e recarga (1.49).** O QDV desconta o disparo da munição equipada.
+Os perfis de munição da mesma arma (Arsenal Galáctico do Star Wars SD, ou
+`flags.spacedragon.municaoDe`) equipados juntos dividem o mesmo saldo, e o QDV
+pergunta o modo na hora do tiro. Na aba de ataques, a arma de disparo com carga
+reserva desequipada mostra *Recarregar (N)*: a reserva entra, a carga usada fica
+no inventário e sai um cartão avisando que a ação do turno foi gasta. Com o QDV
+ligado, o rastreamento de munição do OD2 2.6.1 não roda e não há desconto em
+dobro.
 
 **Os estados de dano (Cap. 7)**
 
