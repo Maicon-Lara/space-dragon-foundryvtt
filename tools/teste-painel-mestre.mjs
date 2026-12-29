@@ -19,6 +19,9 @@ const lista=resumo([piloto,nave,inimigo,pnj,ajudante,observado,aberto,companheir
 assert.deepEqual(lista.filter(l=>l.grupo==="Tripulação").map(l=>l.ator.uuid).sort(),["A","C"]);
 assert.equal(lista.length,5);
 assert.equal(resumo([inimigo],[]).length,0);
+// O Baú da Tripulação tem jogadores como donos, mas não é tripulante.
+const bau={...piloto,uuid:"BAU",ownership:{default:3,J1:3},flags:{spacedragon:{bau:true}}};
+assert.equal(resumo([bau],[]).filter(l=>l.grupo==="Tripulação").length,0);
 assert.equal(lista.filter(l=>l.grupo==="Ameaças").length,2);
 assert.equal(lista.find(l=>l.ator===nave).grupo,"Naves");
 const l=lista.find(l=>l.ator===piloto);

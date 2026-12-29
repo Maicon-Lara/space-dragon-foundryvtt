@@ -42,6 +42,7 @@ import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarAlcance } from "./alcance.js";
+import { ligarBau } from "./bau.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -283,6 +284,7 @@ Hooks.once("ready", () => {
   passo("botão Usar dos aparatos e poderes", () => ligarAutomacao());
   // Depois das outras fichas: tools/fumaca.mjs usa o primeiro renderOD2CharacterSheet.
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
+  passo("baú da tripulação", () => ligarBau());
 
   // O Mestre fica sabendo se o Old Dragon 2 passou da versão conferida (versao.js).
   passo("aviso de versão", () => avisarVersaoDoSistema());

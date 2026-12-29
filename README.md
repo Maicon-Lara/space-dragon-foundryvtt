@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.50.4 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.51.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -259,6 +259,17 @@ guardar os scripts por 4 horas. O zip agora entra por `module/sd-<versão>.js` e
 todo import leva `?v=<versão>`, então a página nova busca os arquivos novos. Só o
 zip muda (`tools/empacotar.py`); no repositório os nomes seguem os de sempre. Desde
 a 1.50.3 os estilos também: o manifesto do zip aponta para `styles/<nome>-<versão>.css`.
+
+**Baú da Tripulação (1.51).** O saque comum, de onde cada um pega o que quiser.
+O Mestre cria pelo Painel do Mestre (*Baú da Tripulação*): é uma ficha de
+personagem marcada pelo módulo, com todos os jogadores como Proprietários, e
+fica fora do grupo Tripulação. Arrastar um item do baú para a própria ficha
+**move** o item (pergunta quantos, quando há pilha) e soma na pilha igual que
+já existir; arrastar da ficha para o baú deposita. Recipientes, e o que se
+solta sobre eles, seguem o QDV, que já move sem duplicar. O botão *Créditos do
+baú* move créditos entre o baú e uma ficha de quem clica. Cada movimento sai
+num cartão no chat. No saque do Star Wars SD, o baú é o primeiro destino do
+*Entregar*.
 
 **Os estados de dano (Cap. 7)**
 

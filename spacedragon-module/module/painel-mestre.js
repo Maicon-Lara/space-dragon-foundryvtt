@@ -3,6 +3,7 @@ import { abrirTeste } from "./testes.js";
 import { abrirReliquia, gerarDaCriatura } from "./reliquias.js";
 import { dialogoDeNovaNave } from "./nave-nova.js";
 import { mostrarDiagnostico } from "./dano-no-alvo.js";
+import { abrirBau, ehBau } from "./bau.js";
 
 let janela, abrindo=false;
 const mestre=()=>!!globalThis.game?.user?.isGM;
@@ -31,7 +32,7 @@ export function resumo(atores,tokens){
   function incluir(a,t){
     if(!a || a.pack || !a.uuid) return;
     const grupo=ehNave(a)?"Naves":a.type==="monster"?"Ameaças":
-      ["character","retainer"].includes(a.type) && temJogador(a)?"Tripulação":null;
+      ["character","retainer"].includes(a.type) && temJogador(a) && !ehBau(a)?"Tripulação":null;
     if(!grupo) return;
     const s=a.system??{},hp=s.hp??{};
     const cp=cpDe(s);
@@ -116,6 +117,7 @@ export async function abrirPainelMestre(){
     const topo=raiz.querySelector(".sd-atalhos");
     botao(topo,"Nova nave",()=>dialogoDeNovaNave());
     botao(topo,"Relíquia",()=>abrirReliquia());
+    botao(topo,"Baú da Tripulação",()=>abrirBau());
     if(suplemento()?.criar) botao(topo,"Gerar astromecânico",()=>suplemento().criar());
     botao(topo,"Diagnóstico QDV",()=>mostrarDiagnostico());
     botao(topo,"Atualizar",atualizarPainel);
