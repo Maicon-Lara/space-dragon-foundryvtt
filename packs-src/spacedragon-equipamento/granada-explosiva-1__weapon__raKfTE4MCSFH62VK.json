@@ -3,7 +3,7 @@
   "name": "Granada Explosiva (1)",
   "type": "weapon",
   "_id": "raKfTE4MCSFH62VK",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "systems/olddragon2e/assets/icons/throw.svg",
   "system": {
     "odo_id": "granada-explosiva-1",
     "description": "Tipo: arremesso. Porte pequena — uma mão, ou duas por +2 no ataque. Alcance: 10 / 20 / 30 metros — a segunda faixa dá −2 no ataque e a terceira −4. Dano em área: todos na área fazem JPR. Quem falha sofre o dano inteiro, quem passa sofre metade.",

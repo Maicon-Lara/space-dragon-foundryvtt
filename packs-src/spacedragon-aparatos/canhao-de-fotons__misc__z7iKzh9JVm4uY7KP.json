@@ -3,7 +3,7 @@
   "name": "Canhão de Fótons",
   "type": "misc",
   "_id": "z7iKzh9JVm4uY7KP",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "canhao-de-fotons",
     "description": "Aparato ofensivo de 6º nível tecnológico. Operam: Cientista. Custo $480.000. Tempo de construção 1d6 semanas. Este aparato tem o formato e funcionamento similar ao de um lança-granadas, mas dispara um feixe concentrado de fótons contra alvos em uma área de 10m² – eles podem fazer uma JPR para reduzir o dano pela metade. O dano base é de 2d10, mas o usuário pode escolher carregar o feixe por até duas rodadas, aumentando o dano para 2d12 e 4d8, respectivamente. Carregar o feixe é tratado como o uso de um aparato tecnológico para definir a ordem de ação conforme a tabela T7-2.",

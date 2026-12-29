@@ -540,7 +540,5 @@ export const LANG_PADRAO = {
   "spacedragon.bau.depositouCreditos": "<strong>{quem}</strong> depositou {n} CR no Baú da Tripulação.",
   "spacedragon.bau.semCreditos": "{nome} só tem {n} CR.",
   "spacedragon.bau.semPermissao": "Você precisa ser Proprietário das duas fichas para mover o item.",
-  "spacedragon.bau.semFicha": "Você não tem ficha de personagem para pegar ou depositar créditos.",
-  "spacedragon.opcao.interfaceNova.nome": "Interface nova (em teste)",
-  "spacedragon.opcao.interfaceNova.dica": "Só neste navegador. Liga as melhorias de tela que ainda estão em teste: poderes com Grandeza em vez de Arcana/Divina, valores em CR, cabeçalho da ficha sem texto cortado, janela de teste mais estreita, fichas de item maiores, ícone de arma de fogo e nave sem Desarmado. Desligue para voltar à ficha de sempre."
+  "spacedragon.bau.semFicha": "Você não tem ficha de personagem para pegar ou depositar créditos."
 };

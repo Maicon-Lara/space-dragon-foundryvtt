@@ -3,7 +3,7 @@
   "name": "Rifle de Projéteis",
   "type": "weapon",
   "_id": "9nx4ZnjkHrj4jE1x",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "rifle-de-projeteis",
     "description": "Tipo: arma de fogo. Porte média — duas mãos, ou uma por −2 no ataque. Alcance: 15 / 30 / 45 metros — a segunda faixa dá −2 no ataque e a terceira −4.",

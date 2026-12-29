@@ -3,7 +3,7 @@
   "name": "Pistola de Projéteis",
   "type": "weapon",
   "_id": "DfAYaJ3XzOM2MsFu",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "pistola-de-projeteis",
     "description": "Tipo: arma de fogo. Porte pequena — uma mão, ou duas por +2 no ataque. Alcance: 10 / 20 / 30 metros — a segunda faixa dá −2 no ataque e a terceira −4.",

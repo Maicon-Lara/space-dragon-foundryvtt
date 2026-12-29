@@ -3,7 +3,7 @@
   "name": "Lança-Chamas",
   "type": "misc",
   "_id": "hkSb8BAEQLKjTXnF",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "lanca-chamas",
     "description": "Aparato ofensivo de 8º nível tecnológico. Operam: Cientista. Custo $560.000. Tempo de construção 1d4 dias. O lança-chamas projeta uma rajada de fogo que atinge a todos em uma linha que estejam a até 10 metros de distância, causando dano maior ou menor dependendo da proximidade do alvo. Se ele estiver a até 2 metros o lança-chamas causa 5d10 pontos de dano. Alvos do lança-chamas têm direito a uma JPR para reduzir o dano pela metade. Um alvo à distância, entre 2 a até 4 metros sofre 5d6 pontos de dano, e um alvo mais distante do que isso sofre 5d4 pontos de dano. Também há uma certa chance de deixar o alvo em chamas, com porcentagens de 50%, 25% e 10% para as distâncias citadas acima, respectivamente. Um alvo em chamas recebe o mesmo dano que sofreu inicialmente a cada nova rodada até que consiga apagar o fogo.",

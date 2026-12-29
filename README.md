@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.55.1 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.56.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -276,9 +276,9 @@ baú* move créditos entre o baú e uma ficha de quem clica. Cada movimento sai
 num cartão no chat. No saque do Star Wars SD, o baú é o primeiro destino do
 *Entregar*.
 
-**Interface nova, em teste (1.52).** Opção *Interface nova (em teste)*, por
-navegador e desligada por padrão: quem liga vê as melhorias de tela antes de
-elas valerem para a mesa. Hoje: Grandeza no lugar de Arcana/Divina/Necromante/
+**Interface nova (1.52–1.56).** Testada da 1.52 à 1.55 atrás de uma opção do
+navegador e aprovada pelo Mestre; desde a 1.56 vale para todos e a opção saiu
+(voltar ao de antes é reinstalar a 1.55.1). Inclui: Grandeza no lugar de Arcana/Divina/Necromante/
 Ilusionista na ficha de poder (as tradições só somem quando vazias), valores em
 CR, "Veículos & Transportes", aba de Poderes sem "magias", cabeçalho da ficha
 sem texto cortado e o nome inteiro da classe. Na 1.53: janela de teste com
@@ -299,7 +299,9 @@ Troca só o caminho que nunca abriu imagem; imagem escolhida à mão fica.
 `tools/teste-imagens.mjs` confere toda imagem dos compêndios: as do módulo
 precisam existir, e as de fora precisam estar em `tools/imagens-conferidas.json`,
 abertas uma a uma no servidor da mesa. As capturas de antes estão em
-`ux-linha-de-base/2026-12-29`, fora do repositório. Desligada, nada muda.
+`ux-linha-de-base/2026-12-29`, fora do repositório. Na 1.56 os compêndios
+passam a trazer o ícone de arma de fogo (e o de arremesso nas granadas), então ele
+aparece também na barra lateral e no chat.
 
 **Os estados de dano (Cap. 7)**
 

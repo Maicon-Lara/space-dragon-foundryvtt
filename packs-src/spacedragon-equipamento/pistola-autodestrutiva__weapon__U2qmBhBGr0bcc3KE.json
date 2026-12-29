@@ -3,7 +3,7 @@
   "name": "Pistola Autodestrutiva",
   "type": "weapon",
   "_id": "U2qmBhBGr0bcc3KE",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "pistola-autodestrutiva",
     "description": "Tipo: arma de fogo e arremesso. Porte pequena — uma mão, ou duas por +2 no ataque. Alcance: 10 / 20 / 30 metros — a segunda faixa dá −2 no ataque e a terceira −4. Dano em área: todos na área fazem JPR. Quem falha sofre o dano inteiro, quem passa sofre metade.",

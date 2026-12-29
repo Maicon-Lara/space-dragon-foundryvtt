@@ -1,17 +1,16 @@
 // Teste da interface nova (em teste, 1.52).
 //
-// O que mais importa aqui é a primeira metade: com a opção DESLIGADA, nenhuma
-// ficha muda. A mesa joga com ela desligada até o Mestre aprovar.
+// Desde a 1.56 a interface nova vale para todos (a opção de teste saiu): o
+// teste confere o comportamento novo e que ele não toca no que não deve.
 //
 // Uso: node tools/teste-interface-nova.mjs
 import assert from "node:assert/strict";
 
 const ganchos = {};
 globalThis.Hooks = { on: (n, f) => (ganchos[n] ??= []).push(f), once() {} };
-let ligada = false;
-globalThis.game = { settings: { get: (m, k) => (m === "spacedragon" && k === "interfaceNova" ? ligada : undefined), register() {} } };
+globalThis.game = { settings: { get: () => undefined, register() {} } };
 const classes = new Set();
-globalThis.document = { body: { classList: { toggle: (c, v) => (v ? classes.add(c) : classes.delete(c)) } } };
+globalThis.document = { body: { classList: { add: (c) => classes.add(c) } } };
 
 const { ajustarFichaDePersonagem, ajustarFichaDePoder, ajustarTamanhoDoItem, ajustarFichaDeArma, converterLinks, ligarInterfaceNova } = await import("../spacedragon-module/module/interface-nova.js");
 
@@ -51,30 +50,10 @@ function fichaDePoder(system) {
   return { raiz, item: { type: "spell", system }, arcana, tradicoes };
 }
 
-// ── Desligada: nada muda ──
-ligarInterfaceNova();
-assert.ok(!classes.has("sd-ui-nova"), "desligada, o <body> não ganha a classe");
-assert.ok(ganchos.renderOD2CharacterSheet?.length && ganchos.renderOD2ItemSheet?.length);
-{
-  const f = fichaDePersonagem();
-  ajustarFichaDePersonagem({ actor: f.ator }, f.raiz);
-  assert.equal(ler(f.classe), "Mandaloriano...");
-  assert.equal(ler(f.vazio), "Adicione magias para que sejam listadas aqui.");
-  assert.match(ler(f.custo), /50 PO/);
-  assert.equal(ler(f.montarias), "Montarias & Transportes");
-  const p = fichaDePoder({ arcane: 4, divine: null, necromancer: null, illusionist: null });
-  ajustarFichaDePoder({ item: p.item }, p.raiz);
-  assert.equal(p.arcana.textContent, "Arcana");
-  assert.equal(p.tradicoes.divine.cls.size, 0);
-  const janela = { position: { width: 530, height: 340 }, setPosition(p) { Object.assign(this.position, p); } };
-  ajustarTamanhoDoItem(janela);
-  assert.deepEqual(janela.position, { width: 530, height: 340 }, "desligada, a ficha de item abre do tamanho de sempre");
-}
-
-// ── Ligada ──
-ligada = true;
+// ── Sempre ligada ──
 ligarInterfaceNova();
 assert.ok(classes.has("sd-ui-nova"));
+assert.ok(ganchos.renderOD2CharacterSheet?.length && ganchos.renderOD2ItemSheet?.length);
 {
   const f = fichaDePersonagem();
   ajustarFichaDePersonagem({ actor: f.ator }, f.raiz);
@@ -134,13 +113,6 @@ function fichaDeArma(system, nome = "Pistola Blaster Esportiva", src = "systems/
   return { raiz: raizCom(mapa), item: { type: "weapon", name: nome, system: { type: "ranged", ...system } }, caixas, img, attrs };
 }
 {
-  ligada = false;
-  const a = fichaDeArma({});
-  ajustarFichaDeArma({ item: a.item }, a.raiz);
-  assert.equal(a.caixas.arrow.c.cls.size, 0, "desligada, as caixas ficam");
-  assert.match(a.attrs.src, /ranged\.svg$/, "desligada, o ícone fica");
-  ligada = true;
-
   const b = fichaDeArma({ polearm: true });
   ajustarFichaDeArma({ item: b.item }, b.raiz);
   for (const n of ["arrow", "bolt", "bolt_small", "magic_item"]) assert.ok(b.caixas[n].c.cls.has("sd-oculto"), n);
@@ -165,11 +137,6 @@ function fichaDeArma(system, nome = "Pistola Blaster Esportiva", src = "systems/
   await converterLinks({ item: { isOwner: false } }, { querySelectorAll: () => [comLink, semLink] });
   assert.equal(comLink.innerHTML, '<p>Poder Mental: <a class="content-link">Criar Sonho</a></p>');
   assert.equal(chamadas.length, 1);
-  ligada = false;
-  const outro = { innerHTML: "<p>@UUID[Actor.y]{Alguém}</p>" };
-  await converterLinks({ item: {} }, { querySelectorAll: () => [outro] });
-  assert.match(outro.innerHTML, /@UUID/, "desligada, o texto fica como está");
-  ligada = true;
 }
 {
   // Nave: Desarmado, Escalar e Nadar somem; o personagem comum mantém.
@@ -194,4 +161,4 @@ function fichaDeArma(system, nome = "Pistola Blaster Esportiva", src = "systems/
   assert.equal(p.mv.climb.cls.size, 0);
 }
 
-console.log("Interface nova · desligada não muda nada; ligada troca rótulos de fantasia, CR, ícone de arma de fogo, links, nave sem Desarmado e tamanho das janelas.");
+console.log("Interface nova · troca rótulos de fantasia, CR, ícone de arma de fogo, links, nave sem Desarmado e tamanho das janelas.");

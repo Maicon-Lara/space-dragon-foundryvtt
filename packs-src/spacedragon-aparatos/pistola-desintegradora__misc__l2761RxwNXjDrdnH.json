@@ -3,7 +3,7 @@
   "name": "Pistola Desintegradora",
   "type": "misc",
   "_id": "l2761RxwNXjDrdnH",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "pistola-desintegradora",
     "description": "Aparato ofensivo de 9º nível tecnológico. Operam: Cientista. Custo $630.000. Tempo de construção 1d4 meses. Trata-se de uma pistola laser aparentemente comum, mas que tem o poder de desintegrar completamente qualquer inimigo atingido por ela, não permitindo qualquer JP para evitar seus efeitos. Ela só pode ser usada uma única vez, ficando permanentemente inutilizável após o uso.",

@@ -3,7 +3,7 @@
   "name": "Anel de Laser",
   "type": "weapon",
   "_id": "cS9AAerG0BXSNlqs",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "anel-de-laser",
     "description": "Tipo: arma de fogo. Alcance: 5 / 10 / 15 metros — a segunda faixa dá −2 no ataque e a terceira −4.",

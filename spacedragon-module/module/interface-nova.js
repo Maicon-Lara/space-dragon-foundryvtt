@@ -1,16 +1,13 @@
 /**
- * A interface nova, EM TESTE (1.52).
+ * A interface nova (1.52 a 1.56).
  *
- * ── POR QUE ATRÁS DE UMA OPÇÃO ──────────────────────────────────────────────
+ * ── DE ONDE VEIO ────────────────────────────────────────────────────────────
  *
- * A mesa joga toda semana e o pedido foi "não quebrar nada". Cada melhoria de
- * tela nasce aqui, desligada, numa opção do CLIENTE: quem liga vê a mudança só
- * no próprio navegador. O Mestre testa, compara com a linha de base
- * (ux-linha-de-base/2026-12-29) e, aprovada, a mudança passa a valer para todos
- * numa versão seguinte.
- *
- * Desligada, este arquivo não toca em nada: nem classe no <body>, nem texto.
- * Todo o CSS dela vive sob `body.sd-ui-nova`.
+ * A mesa joga toda semana e o pedido foi "não quebrar nada". Cada melhoria
+ * nasceu atrás da opção "Interface nova (em teste)", por navegador: o Mestre
+ * ligou, comparou com a linha de base (ux-linha-de-base/2026-12-29) e aprovou.
+ * Desde a 1.56 vale para todos e a opção saiu. Voltar ao de antes é reinstalar
+ * a 1.55.1. O CSS segue sob `body.sd-ui-nova`, que agora entra sempre.
  *
  * ── O QUE ELA FAZ HOJE ──────────────────────────────────────────────────────
  *
@@ -28,11 +25,12 @@
  *    da ficha)" nos rótulos: a ficha já mostra CIE, INT e COM (testes.js).
  * 5. (1.53) Ficha de item abre maior na primeira vez (640 × 600 em vez de
  *    530 × 340, onde a descrição não cabia). Se o jogador redimensionar, o
- *    tamanho dele fica: só a abertura muda. * 6. (1.54) Mais resquícios de fantasia:
+ *    tamanho dele fica: só a abertura muda.
+ * 6. (1.54) Mais resquícios de fantasia:
  *    - Arma de fogo (pistola, rifle, blaster) com o ícone de arco do sistema
  *      mostra o ícone próprio (icons/arma-de-fogo.svg). Só a EXIBIÇÃO muda:
  *      o item guarda o ícone de sempre, então vale para as fichas que já
- *      existem e desligar volta tudo.
+ *      existem. Desde a 1.56 os compêndios também trazem o ícone novo.
  *    - Ficha de arma: Flecha, Virote, Virote pequeno, Haste e Item mágico
  *      somem quando desmarcados.
  *    - Descrição com @UUID[...] vira link: a ficha do sistema não converte o
@@ -50,28 +48,7 @@ const CLASSE = "sd-ui-nova";
 export { interfaceNovaLigada };
 
 function aplicarNoCorpo() {
-  globalThis.document?.body?.classList?.toggle(CLASSE, interfaceNovaLigada());
-}
-
-function redesenharAbertas() {
-  for (const app of Object.values(globalThis.ui?.windows ?? {})) {
-    if (app?.document instanceof Actor || app?.document instanceof Item) app.render(false);
-  }
-}
-
-export function registrarInterfaceNova() {
-  globalThis.game.settings.register(ID, "interfaceNova", {
-    name: "spacedragon.opcao.interfaceNova.nome",
-    hint: "spacedragon.opcao.interfaceNova.dica",
-    scope: "client",
-    config: true,
-    type: Boolean,
-    default: false,
-    onChange: () => {
-      aplicarNoCorpo();
-      redesenharAbertas();
-    },
-  });
+  globalThis.document?.body?.classList?.add(CLASSE);
 }
 
 /** Troca só os nós de texto de um elemento, sem apagar ícones nem filhos. */
@@ -230,5 +207,5 @@ export function ligarInterfaceNova() {
   Hooks.on("renderOD2ItemSheet", ajustarTamanhoDoItem);
   Hooks.on("renderOD2ItemSheet", ajustarFichaDeArma);
   Hooks.on("renderOD2ItemSheet", converterLinks);
-  console.log(`${ID} | interface nova (teste): ${interfaceNovaLigada() ? "LIGADA neste navegador" : "desligada"}`);
+  console.log(`${ID} | interface nova ligada (rótulos, cabeçalho, ícones, janelas)`);
 }

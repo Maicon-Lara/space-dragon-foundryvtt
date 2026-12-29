@@ -101,13 +101,13 @@ export const automacaoDeItensLigada = () => regraDeNave("automacaoDeItens");
 export const automacaoDeArmasLigada = () => regraDeNave("automacaoDeArmas");
 export const alcanceAutomaticoLigado = () => regraDeNave("alcanceAutomatico");
 
-/** A interface nova em teste (interface-nova.js): opção do navegador, desligada por padrão. */
+/**
+ * A interface nova (interface-nova.js). Testada atrás de uma opção do navegador
+ * da 1.52 à 1.55 e aprovada pelo Mestre: desde a 1.56 vale para todos e a
+ * opção saiu. Fica como ponto único, caso uma opção volte a ser preciso.
+ */
 export function interfaceNovaLigada() {
-  try {
-    return globalThis.game?.settings?.get?.(ID, "interfaceNova") === true;
-  } catch {
-    return false;
-  }
+  return true;
 }
 
 export function multiplicadorDeDano() {

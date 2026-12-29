@@ -3,7 +3,7 @@
   "name": "Potencializador",
   "type": "weapon",
   "_id": "EwGAGptG7kCtIcnt",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "potencializador",
     "description": "Alcance: +10 / +5 / +2. Acoplado a outra arma: soma 1d4 ao dano e estende o alcance.",

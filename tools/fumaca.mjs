@@ -1166,7 +1166,8 @@ console.log("  ✔ suplementos: o chassi e a habilidade vêm da flag, e um nome 
     const afil = raizAm.querySelectorAll(".alignment option").map((o) => o.textContent.trim()).join("/");
     if (afil !== "Leal/Neutro/Rebelde") probRot.push(`afiliações "${afil}", esperava Leal/Neutro/Rebelde`);
     if (rotuloDe(".treasure label") !== "Relíquias") probRot.push(`Tesouros virou "${rotuloDe(".treasure label")}"`);
-    if (!/O · D · U/.test(raizAm.querySelector(".treasure-value label")?.textContent ?? "")) probRot.push("as relíquias não foram explicadas");
+    // Desde a 1.56 (interface nova para todos) a sigla vem por extenso.
+    if (!/O ofensiva · D defensiva · U utilitária/.test(raizAm.querySelector(".treasure-value label")?.textContent ?? "")) probRot.push("as relíquias não foram explicadas");
     if (!raizAm.querySelectorAll(".treasure-value")[1]?.classList.contains("sd-escondido")) probRot.push("o tesouro de covil, que o Space Dragon não tem, continuou à vista");
     if (rotuloDe(".xp label") !== "Prêmio") probRot.push(`XP virou "${rotuloDe(".xp label")}"`);
     const encs = raizAm.querySelectorAll(".encounter-value label").map((l) => l.textContent.trim()).join("/");

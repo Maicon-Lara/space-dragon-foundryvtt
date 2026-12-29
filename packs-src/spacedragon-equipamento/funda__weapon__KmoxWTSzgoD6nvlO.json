@@ -3,7 +3,7 @@
   "name": "Funda",
   "type": "weapon",
   "_id": "KmoxWTSzgoD6nvlO",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "systems/olddragon2e/assets/icons/throw.svg",
   "system": {
     "odo_id": "funda",
     "description": "Tipo: arremesso. Porte pequena — uma mão, ou duas por +2 no ataque. Alcance: 10 / 20 / 30 metros — a segunda faixa dá −2 no ataque e a terceira −4. Sem preço de tabela: é de cultura primitiva, e só se consegue com gente dessas culturas.",

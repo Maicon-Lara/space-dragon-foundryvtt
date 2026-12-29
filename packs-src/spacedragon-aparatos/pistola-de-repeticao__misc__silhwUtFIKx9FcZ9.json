@@ -3,7 +3,7 @@
   "name": "Pistola de Repetição",
   "type": "misc",
   "_id": "silhwUtFIKx9FcZ9",
-  "img": "systems/olddragon2e/assets/icons/ranged.svg",
+  "img": "modules/spacedragon/icons/arma-de-fogo.svg",
   "system": {
     "odo_id": "pistola-de-repeticao",
     "description": "Aparato ofensivo de 4º nível tecnológico. Operam: Cientista. Custo $320.000. Tempo de construção 1d10 horas. Esta pistola é quase idêntica a uma pistola laser comum, mas em uma rolagem de ataque bem-sucedida ela efetuará um novo disparo, efetivamente causando 2d6 de dano.",
