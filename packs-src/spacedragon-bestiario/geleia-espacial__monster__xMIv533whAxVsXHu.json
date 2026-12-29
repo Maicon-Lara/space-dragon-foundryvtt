@@ -2,7 +2,7 @@
   "name": "Geleia Espacial",
   "type": "monster",
   "_id": "xMIv533whAxVsXHu",
-  "img": "systems/olddragon2e/assets/concepts/gosma-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/gosma.svg",
   "system": {
     "odo_id": "geleia-espacial",
     "concept": "Gosma",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/gosma-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/gosma.svg",
       "scaleX": 1,
       "scaleY": 1
     },

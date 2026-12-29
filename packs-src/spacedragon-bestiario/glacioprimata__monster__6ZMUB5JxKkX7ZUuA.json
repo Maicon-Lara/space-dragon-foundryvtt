@@ -2,7 +2,7 @@
   "name": "Glacioprimata",
   "type": "monster",
   "_id": "6ZMUB5JxKkX7ZUuA",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-grande.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "glacioprimata",
     "concept": "Humanoide",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-grande.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

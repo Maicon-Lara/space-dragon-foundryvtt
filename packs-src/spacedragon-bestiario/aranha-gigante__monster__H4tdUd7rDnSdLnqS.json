@@ -2,7 +2,7 @@
   "name": "Aranha Gigante",
   "type": "monster",
   "_id": "H4tdUd7rDnSdLnqS",
-  "img": "systems/olddragon2e/assets/concepts/inseto-grande.webp",
+  "img": "modules/spacedragon/icons/ameacas/inseto.svg",
   "system": {
     "odo_id": "aranha-gigante",
     "concept": "Inseto",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/inseto-grande.webp",
+      "src": "modules/spacedragon/icons/ameacas/inseto.svg",
       "scaleX": 1,
       "scaleY": 1
     },

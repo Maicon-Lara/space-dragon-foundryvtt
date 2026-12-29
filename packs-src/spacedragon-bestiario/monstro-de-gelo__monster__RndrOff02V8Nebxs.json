@@ -2,7 +2,7 @@
   "name": "Monstro de Gelo",
   "type": "monster",
   "_id": "RndrOff02V8Nebxs",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-grande.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "monstro-de-gelo",
     "concept": "Humanoide",
@@ -29,7 +29,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-grande.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

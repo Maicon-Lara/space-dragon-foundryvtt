@@ -2,7 +2,7 @@
   "name": "Devorador de Mentes",
   "type": "monster",
   "_id": "9CLfQWPjXVoq5irV",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-pequeno.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "devorador-de-mentes",
     "concept": "Humanoide",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-pequeno.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

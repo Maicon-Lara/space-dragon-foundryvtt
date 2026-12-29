@@ -2,7 +2,7 @@
   "name": "Metalópode",
   "type": "monster",
   "_id": "aNVLKdS8E3MPGCnu",
-  "img": "systems/olddragon2e/assets/concepts/constructo-imenso.webp",
+  "img": "modules/spacedragon/icons/ameacas/constructo.svg",
   "system": {
     "odo_id": "metalopode",
     "concept": "Constructo",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/constructo-imenso.webp",
+      "src": "modules/spacedragon/icons/ameacas/constructo.svg",
       "scaleX": 1,
       "scaleY": 1
     },

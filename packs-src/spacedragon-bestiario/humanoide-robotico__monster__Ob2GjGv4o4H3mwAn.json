@@ -2,7 +2,7 @@
   "name": "Humanoide Robótico",
   "type": "monster",
   "_id": "Ob2GjGv4o4H3mwAn",
-  "img": "systems/olddragon2e/assets/concepts/constructo-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/constructo.svg",
   "system": {
     "odo_id": "humanoide-robotico",
     "concept": "Constructo",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/constructo-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/constructo.svg",
       "scaleX": 1,
       "scaleY": 1
     },

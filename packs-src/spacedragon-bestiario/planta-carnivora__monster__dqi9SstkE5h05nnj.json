@@ -2,7 +2,7 @@
   "name": "Planta Carnívora",
   "type": "monster",
   "_id": "dqi9SstkE5h05nnj",
-  "img": "systems/olddragon2e/assets/concepts/planta-grande.webp",
+  "img": "modules/spacedragon/icons/ameacas/planta.svg",
   "system": {
     "odo_id": "planta-carnivora",
     "concept": "Planta",
@@ -29,7 +29,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/planta-grande.webp",
+      "src": "modules/spacedragon/icons/ameacas/planta.svg",
       "scaleX": 1,
       "scaleY": 1
     },

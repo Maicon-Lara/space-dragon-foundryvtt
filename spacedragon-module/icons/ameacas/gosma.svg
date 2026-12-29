@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ameaça do Space Dragon, conceito gosma. Medalhão com fundo próprio,
+       para ler no retrato da ficha e no token sobre o mapa. Desenho próprio. -->
+  <circle cx="256" cy="256" r="240" fill="#ece6cf" stroke="#b3202f" stroke-width="22"/>
+  <g fill="#2b2620" fill-rule="evenodd">
+    <!-- massa disforme com pingos e três olhos -->
+    <path d="M110 372 C92 300 128 214 196 176 C232 112 318 116 348 176 C410 206 428 300 400 372 C392 392 372 396 366 374 C356 398 326 404 316 380 C306 412 270 414 262 384 C252 410 214 410 206 382 C196 400 168 402 160 378 C150 396 116 396 110 372 Z
+             M206 252 a26 26 0 1 0 0.1 0 Z
+             M300 232 a30 30 0 1 0 0.1 0 Z
+             M262 306 a18 18 0 1 0 0.1 0 Z"/>
+    <circle cx="210" cy="420" r="12"/>
+    <circle cx="318" cy="424" r="9"/>
+  </g>
+</svg>

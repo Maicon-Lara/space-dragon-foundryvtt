@@ -2,7 +2,7 @@
   "name": "Cosmonauta (Nível 5)",
   "type": "monster",
   "_id": "ND6tYk7rov8TdS13",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "cosmonauta-nivel-5",
     "concept": "Humanoide",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

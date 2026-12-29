@@ -2,7 +2,7 @@
   "name": "Metahumano",
   "type": "monster",
   "_id": "bgCNziGNFEfNdIMu",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "metahumano",
     "concept": "Humanoide",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

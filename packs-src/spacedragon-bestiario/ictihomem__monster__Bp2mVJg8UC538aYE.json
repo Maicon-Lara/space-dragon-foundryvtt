@@ -2,7 +2,7 @@
   "name": "Ictihomem",
   "type": "monster",
   "_id": "Bp2mVJg8UC538aYE",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "ictihomem",
     "concept": "Humanoide",
@@ -32,7 +32,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

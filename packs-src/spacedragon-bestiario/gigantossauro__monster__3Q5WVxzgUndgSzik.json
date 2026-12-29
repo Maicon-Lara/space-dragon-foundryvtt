@@ -2,7 +2,7 @@
   "name": "Gigantossauro",
   "type": "monster",
   "_id": "3Q5WVxzgUndgSzik",
-  "img": "systems/olddragon2e/assets/concepts/besta-colossal.webp",
+  "img": "modules/spacedragon/icons/ameacas/besta.svg",
   "system": {
     "odo_id": "gigantossauro",
     "concept": "Besta",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/besta-colossal.webp",
+      "src": "modules/spacedragon/icons/ameacas/besta.svg",
       "scaleX": 1,
       "scaleY": 1
     },

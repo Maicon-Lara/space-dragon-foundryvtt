@@ -2,7 +2,7 @@
   "name": "Crocossauro",
   "type": "monster",
   "_id": "VNuh67nnrTuz6Ltc",
-  "img": "systems/olddragon2e/assets/concepts/besta-imenso.webp",
+  "img": "modules/spacedragon/icons/ameacas/besta.svg",
   "system": {
     "odo_id": "crocossauro",
     "concept": "Besta",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/besta-imenso.webp",
+      "src": "modules/spacedragon/icons/ameacas/besta.svg",
       "scaleX": 1,
       "scaleY": 1
     },

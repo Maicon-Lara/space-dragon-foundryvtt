@@ -2,7 +2,7 @@
   "name": "Bolha Verde",
   "type": "monster",
   "_id": "S2aTg7unyUR9sfBC",
-  "img": "systems/olddragon2e/assets/concepts/gosma-pequeno.webp",
+  "img": "modules/spacedragon/icons/ameacas/gosma.svg",
   "system": {
     "odo_id": "bolha-verde",
     "concept": "Gosma",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/gosma-pequeno.webp",
+      "src": "modules/spacedragon/icons/ameacas/gosma.svg",
       "scaleX": 1,
       "scaleY": 1
     },

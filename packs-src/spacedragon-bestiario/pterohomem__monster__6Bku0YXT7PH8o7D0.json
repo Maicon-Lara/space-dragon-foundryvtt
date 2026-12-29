@@ -2,7 +2,7 @@
   "name": "Pterohomem",
   "type": "monster",
   "_id": "6Bku0YXT7PH8o7D0",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "pterohomem",
     "concept": "Humanoide",
@@ -32,7 +32,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

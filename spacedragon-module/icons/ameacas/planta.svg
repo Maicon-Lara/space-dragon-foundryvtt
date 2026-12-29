@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ameaça do Space Dragon, conceito planta. Medalhão com fundo próprio,
+       para ler no retrato da ficha e no token sobre o mapa. Desenho próprio. -->
+  <circle cx="256" cy="256" r="240" fill="#ece6cf" stroke="#b3202f" stroke-width="22"/>
+  <g fill="#2b2620" fill-rule="evenodd">
+    <!-- caule -->
+    <path d="M246 430 C236 360 272 310 252 250 L270 246 C292 312 256 360 266 430 Z"/>
+    <!-- folhas -->
+    <path d="M250 352 C196 360 150 332 128 290 C182 284 228 302 250 352 Z"/>
+    <path d="M262 316 C314 318 356 288 374 246 C322 244 280 266 262 316 Z"/>
+    <!-- bulbo com mandíbula e dentes -->
+    <path d="M168 168 C176 110 220 82 262 84 C312 86 350 122 352 172 L300 196 L280 172 L260 200 L240 172 L220 200 L200 172 Z"/>
+    <path d="M176 200 L198 226 L218 202 L238 230 L258 204 L278 230 L298 204 L318 222 L344 196 C334 244 296 268 258 268 C214 268 180 240 176 200 Z"/>
+  </g>
+</svg>

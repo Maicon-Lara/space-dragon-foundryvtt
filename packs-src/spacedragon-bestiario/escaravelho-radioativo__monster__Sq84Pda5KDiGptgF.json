@@ -2,7 +2,7 @@
   "name": "Escaravelho Radioativo",
   "type": "monster",
   "_id": "Sq84Pda5KDiGptgF",
-  "img": "systems/olddragon2e/assets/concepts/inseto-grande.webp",
+  "img": "modules/spacedragon/icons/ameacas/inseto.svg",
   "system": {
     "odo_id": "escaravelho-radioativo",
     "concept": "Inseto",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/inseto-grande.webp",
+      "src": "modules/spacedragon/icons/ameacas/inseto.svg",
       "scaleX": 1,
       "scaleY": 1
     },

@@ -407,6 +407,9 @@ body.sd-ui-nova a.sd-nome-inteiro {
   display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
+/* Ficha de Ameaça: a sigla das relíquias por extenso cabe em duas linhas. */
+body.sd-ui-nova .spacedragon-ameaca .treasure-value label { white-space: normal; line-height: 1.15; text-align: center; }
+
 /* Tradições de fantasia vazias na ficha de poder. */
 body.sd-ui-nova .sd-oculto { display: none !important; }
 

@@ -1095,10 +1095,13 @@ export function monsterDoc(c, folderId, seedPrefix, sort) {
   const id = makeId(`monster:${seedPrefix}:${c.seedNome ?? c.nome}`);
   const conceito = conceitoDe(c.tipo);
   const tamanho = tamanhoDe(c.tipo);
-  const img = `systems/olddragon2e/assets/concepts/${
+  // O medalhão do conceito, desenhado no módulo (1.55). Até a 1.54 isto
+  // apontava para `systems/olddragon2e/assets/concepts/<conceito>-<tamanho>.webp`,
+  // que o sistema nunca teve: as 59 ameaças saíam com retrato e token quebrados.
+  const img = `modules/spacedragon/icons/ameacas/${
     { Humanoide: "humanoide", Constructo: "constructo", Gosma: "gosma", Planta: "planta",
-      Inseto: "inseto", "Dragão": "dragao", Besta: "besta" }[conceito]
-  }-${tamanho}.webp`;
+      Inseto: "inseto", "Dragão": "dragao", Besta: "besta" }[conceito] ?? "besta"
+  }.svg`;
 
   // Os seis atributos, RM e RD não existem em monstro de OD2. Entram no topo da
   // descrição, que é onde a mesa vai procurá-los.

@@ -2,7 +2,7 @@
   "name": "Eletricobra",
   "type": "monster",
   "_id": "JJKf6tSajdH4Ia5X",
-  "img": "systems/olddragon2e/assets/concepts/dragao-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/dragao.svg",
   "system": {
     "odo_id": "eletricobra",
     "concept": "Dragão",
@@ -31,7 +31,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/dragao-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/dragao.svg",
       "scaleX": 1,
       "scaleY": 1
     },

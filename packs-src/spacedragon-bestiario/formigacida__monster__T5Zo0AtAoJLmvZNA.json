@@ -2,7 +2,7 @@
   "name": "Formigácida",
   "type": "monster",
   "_id": "T5Zo0AtAoJLmvZNA",
-  "img": "systems/olddragon2e/assets/concepts/inseto-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/inseto.svg",
   "system": {
     "odo_id": "formigacida",
     "concept": "Inseto",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/inseto-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/inseto.svg",
       "scaleX": 1,
       "scaleY": 1
     },

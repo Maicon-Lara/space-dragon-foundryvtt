@@ -2,7 +2,7 @@
   "name": "Gigante de Pedra",
   "type": "monster",
   "_id": "3Qip6rPwqXHv7diH",
-  "img": "systems/olddragon2e/assets/concepts/humanoide-imenso.webp",
+  "img": "modules/spacedragon/icons/ameacas/humanoide.svg",
   "system": {
     "odo_id": "gigante-de-pedra",
     "concept": "Humanoide",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/humanoide-imenso.webp",
+      "src": "modules/spacedragon/icons/ameacas/humanoide.svg",
       "scaleX": 1,
       "scaleY": 1
     },

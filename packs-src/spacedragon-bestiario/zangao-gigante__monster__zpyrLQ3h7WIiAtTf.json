@@ -2,7 +2,7 @@
   "name": "Zangão Gigante",
   "type": "monster",
   "_id": "zpyrLQ3h7WIiAtTf",
-  "img": "systems/olddragon2e/assets/concepts/inseto-pequeno.webp",
+  "img": "modules/spacedragon/icons/ameacas/inseto.svg",
   "system": {
     "odo_id": "zangao-gigante",
     "concept": "Inseto",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/inseto-pequeno.webp",
+      "src": "modules/spacedragon/icons/ameacas/inseto.svg",
       "scaleX": 1,
       "scaleY": 1
     },

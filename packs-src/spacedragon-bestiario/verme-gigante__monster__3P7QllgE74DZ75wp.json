@@ -2,7 +2,7 @@
   "name": "Verme Gigante",
   "type": "monster",
   "_id": "3P7QllgE74DZ75wp",
-  "img": "systems/olddragon2e/assets/concepts/inseto-imenso.webp",
+  "img": "modules/spacedragon/icons/ameacas/inseto.svg",
   "system": {
     "odo_id": "verme-gigante",
     "concept": "Inseto",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/inseto-imenso.webp",
+      "src": "modules/spacedragon/icons/ameacas/inseto.svg",
       "scaleX": 1,
       "scaleY": 1
     },

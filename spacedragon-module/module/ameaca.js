@@ -28,6 +28,7 @@
 
 import { t as txt } from "./i18n.js";
 import { rolarPVAmeaca, significadoDosZeros } from "./ameaca-regras.js";
+import { interfaceNovaLigada } from "./opcoes.js";
 
 const ID = "spacedragon";
 export const MARCA_AMEACA = "spacedragon-ameaca";
@@ -189,7 +190,11 @@ function rotular(app, elemento) {
       renomeia(tes.querySelector("label"), /^Tesouros?$/i, "Relíquias", RELIQUIAS);
       const valores = tes.querySelectorAll(".treasure-value");
       const sub = valores[0]?.querySelector("label");
-      if (sub) { sub.textContent = "O · D · U"; sub.setAttribute("title", RELIQUIAS); }
+      // Interface nova: a sigla por extenso, e um exemplo no campo vazio. "O · D · U"
+      // sozinho não dizia o que escrever ali.
+      if (sub) { sub.textContent = interfaceNovaLigada() ? "O ofensiva · D defensiva · U utilitária" : "O · D · U"; sub.setAttribute("title", RELIQUIAS); }
+      const campo = valores[0]?.querySelector("input");
+      if (campo && interfaceNovaLigada() && !campo.getAttribute("placeholder")) campo.setAttribute("placeholder", "ex.: O, D");
       valores[1]?.classList?.add("sd-escondido");
       // Gerar o que o alienígena carrega, pela T11-3. O gerador de tesouro do
       // "Qualidade de Vida" lê a notação do Old Dragon, que aqui não vale.

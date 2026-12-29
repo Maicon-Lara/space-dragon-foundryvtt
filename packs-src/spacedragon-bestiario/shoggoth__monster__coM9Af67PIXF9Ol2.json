@@ -2,7 +2,7 @@
   "name": "Shoggoth",
   "type": "monster",
   "_id": "coM9Af67PIXF9Ol2",
-  "img": "systems/olddragon2e/assets/concepts/gosma-medio.webp",
+  "img": "modules/spacedragon/icons/ameacas/gosma.svg",
   "system": {
     "odo_id": "shoggoth",
     "concept": "Gosma",
@@ -30,7 +30,7 @@
     "actorLink": false,
     "appendNumber": true,
     "texture": {
-      "src": "systems/olddragon2e/assets/concepts/gosma-medio.webp",
+      "src": "modules/spacedragon/icons/ameacas/gosma.svg",
       "scaleX": 1,
       "scaleY": 1
     },
