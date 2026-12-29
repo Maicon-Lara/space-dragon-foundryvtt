@@ -460,6 +460,7 @@ export const LANG_PADRAO = {
   "spacedragon.auto.modoCorpo": "Corpo a corpo",
   "spacedragon.auto.modoArremesso": "Arremesso",
   "spacedragon.aviso.armasMigradas": "Space Dragon: {n} arma(s) e munição(ões) nas fichas foram atualizadas para os dados atuais do compêndio.",
+  "spacedragon.aviso.ameacasMigradas": "Space Dragon: imagem corrigida em {atores} ficha(s) de ameaça e {tokens} token(s) nas cenas (o caminho antigo não abria imagem nenhuma).",
   "spacedragon.auto.ataqueFurtivo": "Ataque furtivo (+2 no ataque, dano ×{mult})",
   "spacedragon.auto.critico": "Acerto crítico! Consulte a T7-4.",
   "spacedragon.auto.danoCritico": "Crítico: {rolado} × {mult}.",

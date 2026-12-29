@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.55.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.55.1 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -293,7 +293,9 @@ U utilitária" e mostra um exemplo.
 apontavam para imagens que o Old Dragon 2 nunca teve, e saíam com retrato e
 token quebrados. Agora cada uma usa o medalhão do seu conceito
 (`icons/ameacas/`: humanoide, besta, constructo, inseto, gosma, planta,
-dragão). Vale para o que for arrastado do compêndio daqui em diante.
+dragão). Desde a 1.55.1, ao carregar o mundo o Mestre ativo também corrige as que já
+estavam nele (`migrar-ameacas.js`): ficha, token padrão e tokens das cenas.
+Troca só o caminho que nunca abriu imagem; imagem escolhida à mão fica.
 `tools/teste-imagens.mjs` confere toda imagem dos compêndios: as do módulo
 precisam existir, e as de fora precisam estar em `tools/imagens-conferidas.json`,
 abertas uma a uma no servidor da mesa. As capturas de antes estão em

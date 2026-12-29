@@ -43,6 +43,7 @@ import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
+import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
 import { ligarInterfaceNova, registrarInterfaceNova } from "./interface-nova.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
@@ -235,6 +236,7 @@ Hooks.once("ready", () => {
   // ela a nave abre VAZIA, que parece apagada
   passo("migração das naves", () => migrarNavesNoReady());
   passo("migração das armas", () => { migrarArmasNoReady().catch((e) => console.error(`${ID} | migração das armas`, e)); });
+  passo("migração das imagens das ameaças", () => { migrarAmeacasNoReady().catch((e) => console.error(`${ID} | migração das imagens das ameaças`, e)); });
   // o token no tamanho do tipo, uma vez por nave (nave-token.js); a promessa
   // não é esperada, e cada nave que falha avisa sozinha no console
   passo("tamanho do token das naves", () => { ajustarTokensNoReady(); });
