@@ -45,6 +45,7 @@ import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
 import { ligarInterfaceNova } from "./interface-nova.js";
+import { registrarTemaPdf, aplicarTemaPdf } from "./tema-pdf.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -119,6 +120,8 @@ Hooks.once("init", () => {
   // o combate de naves das Regras Compiladas, a nave modular e as três
   // camadas: opções de mundo, e a Ficha de Nave aberta se redesenha ao trocar
   registrarOpcoesDeNave(() => redesenharFichasDeNave());
+  // o tema "ficha impressa" em teste: opção do navegador, desligada (tema-pdf.js)
+  registrarTemaPdf();
   // no `init`, e não no `ready`: os ganchos de iniciativa do sistema entram no
   // `ready`, e os nossos têm de rodar antes deles (nave-iniciativa.js)
   ligarIniciativaDasNaves();
@@ -289,6 +292,7 @@ Hooks.once("ready", () => {
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
   passo("baú da tripulação", () => ligarBau());
   passo("interface nova", () => ligarInterfaceNova());
+  passo("tema ficha impressa", () => aplicarTemaPdf());
 
   // O Mestre fica sabendo se o Old Dragon 2 passou da versão conferida (versao.js).
   passo("aviso de versão", () => avisarVersaoDoSistema());

@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.56.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.57.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -288,6 +288,21 @@ largura fixa e sem a nota "(campo … da ficha)", e ficha de item que abre em
 Flecha/Virote/Haste/Item mágico escondidos quando desmarcados, `@UUID[...]` da
 descrição convertido em link, e Ficha de Nave sem Desarmado, Escalar e Nadar. Na 1.55: o campo de relíquias da Ficha de Ameaça diz "O ofensiva · D defensiva ·
 U utilitária" e mostra um exemplo.
+
+**Ficha no estilo da impressa (1.57, em teste).** Opção do navegador, desligada
+por padrão: a ficha de personagem ganha a cara da ficha impressa do Space
+Dragon 2ª ed. (fonte Barlow Condensed, caixas de borda preta, títulos em barra
+preta com canto cortado, cabeçalho verde-azulado). Só CSS, em
+`styles/tema-pdf.css`, todo sob `body.sd-tema-pdf`; nenhum campo muda de lugar,
+e a nave, a ameaça e os itens ficam como estão. A fonte vai em `fonts/` com a
+licença (SIL OFL 1.1). As cores ficam todas em variáveis `--sdp-*`: o Star Wars
+SD (1.61) troca só elas, pela paleta do livro.
+
+**Migração 1.57.** A correção das imagens das ameaças (1.55.1) passa a entrar
+também nos compêndios do mundo que não estão trancados (os de campanha), e as
+armas que já estavam no mundo perdem o ícone de arco quando são de fogo
+(ícone novo) ou de arremesso (`throw.svg`). Só o Mestre ativo grava; rodar de
+novo não muda nada.
 
 **Retrato e token das ameaças (1.55).** Até a 1.54 as 59 ameaças do bestiário
 apontavam para imagens que o Old Dragon 2 nunca teve, e saíam com retrato e
