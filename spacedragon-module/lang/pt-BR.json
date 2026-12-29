@@ -435,9 +435,7 @@
   "spacedragon.municao.recarregar": "Recarregar",
   "spacedragon.municao.semReserva": "Nenhuma carga reserva com disparos para {arma}. Arraste uma para o inventário, desequipada.",
   "spacedragon.municao.cartao": "<strong>{quem}</strong> recarrega {arma} com {municao} ({n} disparos). Gasta a ação do turno.",
-  "spacedragon.alcance.queimaRoupa": "{arma} à queima-roupa ({m} m): +2 no ataque e no dano.",
-  "spacedragon.alcance.media": "{arma} em distância média ({m} m): −2 no ataque.",
-  "spacedragon.alcance.longa": "{arma} em longa distância ({m} m): −4 no ataque.",
+  "spacedragon.alcance.aviso": "{arma}: {faixa} no ataque.",
   "spacedragon.alcance.fora": "{arma}: alvo a {m} m, fora de alcance (máximo {max} m). O Mestre decide se o disparo vale.",
   "spacedragon.alcance.rotulo.queimaRoupa": "queima-roupa",
   "spacedragon.alcance.rotulo.curta": "curta",
@@ -539,5 +537,7 @@
   "spacedragon.bau.depositouCreditos": "<strong>{quem}</strong> depositou {n} CR no Baú da Tripulação.",
   "spacedragon.bau.semCreditos": "{nome} só tem {n} CR.",
   "spacedragon.bau.semPermissao": "Você precisa ser Proprietário das duas fichas para mover o item.",
-  "spacedragon.bau.semFicha": "Você não tem ficha de personagem para pegar ou depositar créditos."
+  "spacedragon.bau.semFicha": "Você não tem ficha de personagem para pegar ou depositar créditos.",
+  "spacedragon.opcao.interfaceNova.nome": "Interface nova (em teste)",
+  "spacedragon.opcao.interfaceNova.dica": "Só neste navegador. Liga as melhorias de tela que ainda estão em teste: poderes com Grandeza em vez de Arcana/Divina, valores em CR, cabeçalho da ficha sem texto cortado. Desligue para voltar à ficha de sempre."
 }

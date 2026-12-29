@@ -8,10 +8,10 @@ globalThis.canvas = { scene: { grid: { units: "m" } }, grid: { measurePath: ([a,
 
 const ganchos = {};
 globalThis.Hooks = { on: (n, f) => (ganchos[n] ??= []).push(f) };
-const { faixa, ehFogo, emMetros, modificador, instalarNoQdv, ligarAlcance, anotarCartao } = await import("../spacedragon-module/module/alcance.js");
+const { faixa, ehFogo, emMetros, modificador, instalarNoQdv, ligarAlcance, anotarCartao, tabelaDaArma, faixaDoDisparo } = await import("../spacedragon-module/module/alcance.js");
 
 // A tabela do Cap. 7 com o alcance da T5-1.
-assert.deepEqual(faixa(2, 15, { fogo: true }), { id: "queimaRoupa", ataque: 2, dano: 2 });
+assert.deepEqual(faixa(2, 15, { fogo: true }), { id: "queimaRoupa", ataque: 2, dano: 2, max: 45 });
 assert.equal(faixa(2, 15).id, "curta");
 assert.equal(faixa(15, 15).id, "curta");
 assert.equal(faixa(16, 15).ataque, -2);
@@ -92,5 +92,31 @@ assert.equal(anotarCartao({ updateSource() {} }, cartao()), false);
 mira(25);
 modificador(atirador, "attack", ctx);
 assert.equal(anotarCartao({ updateSource() {} }, { ...cartao(), speaker: { actor: "OUTRO" } }), false);
+
+// Arma do Star Wars SD: vale a tabela escrita na descrição, não a do Space Dragon.
+const blaster = { id: "w9", name: "Pistola Blaster Esportiva", system: { type: "ranged", shoot_range: 20,
+  description: "<p>Dano 2d4, tipo Energia. Alcance — Pistolas: queima-roupa 0–20 m (+2), curto 21–40 (−2), médio 41–60 (−5), longo 61–80 (−10). Disponibilidade: Licenciada.</p>" } };
+assert.deepEqual(tabelaDaArma(blaster), { queima: 20, modQueima: 2, curto: 40, modCurto: -2, medio: 60, modMedio: -5, longo: 80, modLongo: -10 });
+const ctxB = { weapon: blaster, item: blaster, attackBasis: "bad", targetActor: alvo };
+const casos = [[10, "queimaRoupa", 2], [20, "queimaRoupa", 2], [25, "curta", -2], [60, "media", -5], [70, "longa", -10], [90, "fora", 0]];
+for (const [m, id, mod] of casos) {
+  const f = faixaDoDisparo(atirador, blaster, m);
+  assert.equal(f.id, id, `${m} m`);
+  assert.equal(f.ataque, mod, `${m} m`);
+  assert.equal(f.dano, 0);
+}
+assert.equal(faixaDoDisparo(atirador, blaster, 90).max, 80);
+mira(25);
+assert.equal(modificador(atirador, "attack", ctxB), -2);
+assert.equal(modificador(atirador, "damage", ctxB), 0);
+const cartaoB = { updateSource(d) { this.content = d.content; } };
+anotarCartao(cartaoB, cartao());
+assert.match(cartaoB.content, /curta \(25 m\) −2<\/dd>/);
+// Arremesso com tabela (Star Wars) entra; arremesso sem tabela (Space Dragon) não.
+const granada = { id: "g", name: "Granada de Fragmentação", system: { type: "throwing", throw_range: 6, description: "Alcance — Arremesso: queima-roupa 0–6 m (+2), curto 7–8 (−2), médio 9–10 (−5), longo 11–12 (−10)." } };
+assert.equal(faixaDoDisparo(atirador, granada, 9).ataque, -5);
+assert.equal(faixaDoDisparo(atirador, { name: "Faca", system: { type: "throwing", throw_range: 3 } }, 5), null);
+// Texto sem a tabela completa: volta para a tabela do Space Dragon.
+assert.equal(tabelaDaArma({ system: { description: "Alcance — Pistolas: queima-roupa 0–20 m (+2)." } }), null);
 
 console.log("Alcance · queima-roupa, média, longa e fora de alcance somados no ataque do QDV.");

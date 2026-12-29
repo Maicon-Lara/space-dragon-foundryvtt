@@ -333,7 +333,7 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
       // Cap. 7, Distância: a faixa pela régua da cena (alcance.js). O mesmo
       // modificador que o ataque pelo QDV recebe, aqui na conta do cartão.
       const faixa = def.ataque === "bad" ? faixaDoDisparo(ator, item, alvo.metros) : null;
-      if (faixa?.id === "fora") linhas.push(txt("spacedragon.alcance.foraCartao", { nome: esc(alvo.nome), m: Math.round(alvo.metros), max: 3 * Number(item.system?.shoot_range) }));
+      if (faixa?.id === "fora") linhas.push(txt("spacedragon.alcance.foraCartao", { nome: esc(alvo.nome), m: Math.round(alvo.metros), max: faixa.max }));
       const partes = [[ba, "BA"], [Number(def.bonusAtaque) || 0, "arma"], [furtivo ? 2 : 0, "furtivo"], [Number(escolha.ajuste) || 0, "situação"], [ajusteMerc, "Mercenário"], [raca?.valor ?? 0, esc(raca?.nome)], [faixa?.ataque ?? 0, rotuloFaixa(faixa)]];
       const a = await r(`1d20 + ${partes.reduce((soma, [v]) => soma + v, 0)}`);
       const natural = a.dice?.[0]?.total;

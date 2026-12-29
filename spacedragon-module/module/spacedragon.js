@@ -43,6 +43,7 @@ import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
+import { ligarInterfaceNova, registrarInterfaceNova } from "./interface-nova.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
 import { ligarDescansoQdV } from "./descanso.js";
 import { ligarGolpesComoEfeitos } from "./nave-golpes-qdv.js";
@@ -117,6 +118,7 @@ Hooks.once("init", () => {
   // o combate de naves das Regras Compiladas, a nave modular e as três
   // camadas: opções de mundo, e a Ficha de Nave aberta se redesenha ao trocar
   registrarOpcoesDeNave(() => redesenharFichasDeNave());
+  registrarInterfaceNova();
   // no `init`, e não no `ready`: os ganchos de iniciativa do sistema entram no
   // `ready`, e os nossos têm de rodar antes deles (nave-iniciativa.js)
   ligarIniciativaDasNaves();
@@ -285,6 +287,7 @@ Hooks.once("ready", () => {
   // Depois das outras fichas: tools/fumaca.mjs usa o primeiro renderOD2CharacterSheet.
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
   passo("baú da tripulação", () => ligarBau());
+  passo("interface nova (teste)", () => ligarInterfaceNova());
 
   // O Mestre fica sabendo se o Old Dragon 2 passou da versão conferida (versao.js).
   passo("aviso de versão", () => avisarVersaoDoSistema());

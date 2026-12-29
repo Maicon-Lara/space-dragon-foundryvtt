@@ -40,14 +40,58 @@ export function emMetros(n, unidade) {
   return null;
 }
 
-/** A faixa pela distância em metros e pelo alcance da arma. */
+/** A faixa pela distância em metros e pelo alcance da arma (tabela do Space Dragon). */
 export function faixa(metros, alcance, { fogo = false } = {}) {
   if (!(alcance > 0) || !Number.isFinite(metros)) return null;
-  if (fogo && metros <= 3) return { id: "queimaRoupa", ataque: 2, dano: 2 };
-  if (metros <= alcance) return { id: "curta", ataque: 0, dano: 0 };
-  if (metros <= 2 * alcance) return { id: "media", ataque: -2, dano: 0 };
-  if (metros <= 3 * alcance) return { id: "longa", ataque: -4, dano: 0 };
-  return { id: "fora", ataque: 0, dano: 0 };
+  const max = 3 * alcance;
+  if (fogo && metros <= 3) return { id: "queimaRoupa", ataque: 2, dano: 2, max };
+  if (metros <= alcance) return { id: "curta", ataque: 0, dano: 0, max };
+  if (metros <= 2 * alcance) return { id: "media", ataque: -2, dano: 0, max };
+  if (metros <= 3 * alcance) return { id: "longa", ataque: -4, dano: 0, max };
+  return { id: "fora", ataque: 0, dano: 0, max };
+}
+
+/*
+ * ── A TABELA PRÓPRIA DA ARMA ─────────────────────────────────────────────────
+ *
+ * As armas do Star Wars SD trazem na descrição a tabela do livro delas
+ * (Pistolas, Rifles, Armas simples, Artilharia, Arremesso):
+ *
+ *     "Alcance — Pistolas: queima-roupa 0–20 m (+2), curto 21–40 (−2),
+ *      médio 41–60 (−5), longo 61–80 (−10)."
+ *
+ * Quando o texto está lá, vale ele, e não a tabela do Space Dragon. Lido da
+ * descrição, e não de um dado novo, para valer também nas cópias que já estão
+ * nas fichas da mesa. O +2 da queima-roupa, aqui, é só no ataque: é o que o
+ * texto diz.
+ */
+const NUM = "([+−-]?\\d+)";
+const TABELA = new RegExp(
+  "queima-roupa\\s*\\d+\\s*[–-]\\s*(\\d+)\\s*m?\\s*\\(" + NUM + "\\)\\s*,\\s*" +
+  "curto\\s*\\d+\\s*[–-]\\s*(\\d+)\\s*m?\\s*\\(" + NUM + "\\)\\s*,\\s*" +
+  "m[ée]dio\\s*\\d+\\s*[–-]\\s*(\\d+)\\s*m?\\s*\\(" + NUM + "\\)\\s*,\\s*" +
+  "longo\\s*\\d+\\s*[–-]\\s*(\\d+)\\s*m?\\s*\\(" + NUM + "\\)", "i");
+const inteiro = (s) => Number(String(s).replace("−", "-"));
+
+/** A tabela escrita na descrição da arma, ou null. */
+export function tabelaDaArma(arma) {
+  const texto = String(arma?.system?.description ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ");
+  const m = TABELA.exec(texto);
+  if (!m) return null;
+  const [, q, mq, c, mc, me, mm, l, ml] = m;
+  return { queima: inteiro(q), modQueima: inteiro(mq), curto: inteiro(c), modCurto: inteiro(mc),
+    medio: inteiro(me), modMedio: inteiro(mm), longo: inteiro(l), modLongo: inteiro(ml) };
+}
+
+/** A faixa pela tabela própria da arma. */
+export function faixaPelaTabela(metros, t) {
+  if (!t || !Number.isFinite(metros)) return null;
+  const max = t.longo;
+  if (metros <= t.queima) return { id: "queimaRoupa", ataque: t.modQueima, dano: 0, max };
+  if (metros <= t.curto) return { id: "curta", ataque: t.modCurto, dano: 0, max };
+  if (metros <= t.medio) return { id: "media", ataque: t.modMedio, dano: 0, max };
+  if (metros <= t.longo) return { id: "longa", ataque: t.modLongo, dano: 0, max };
+  return { id: "fora", ataque: 0, dano: 0, max };
 }
 
 function tokenDe(ator) {
@@ -77,7 +121,12 @@ export const distancia = (ator, ctx) => metrosAte(ator, alvoDe(ctx));
 
 /** A faixa de um disparo já medido, ou null quando a regra não se aplica. */
 export function faixaDoDisparo(ator, arma, metros) {
-  if (!alcanceAutomaticoLigado() || arma?.system?.type !== "ranged" || ehNave(ator)) return null;
+  if (!alcanceAutomaticoLigado() || ehNave(ator)) return null;
+  const tabela = tabelaDaArma(arma);
+  // Com tabela própria vale também no arremesso (o livro do Star Wars tem a
+  // dele); sem ela, só a arma de disparo, como no Space Dragon.
+  if (tabela) return ["ranged", "throwing"].includes(arma?.system?.type) ? faixaPelaTabela(metros, tabela) : null;
+  if (arma?.system?.type !== "ranged") return null;
   return faixa(metros, Number(arma.system.shoot_range), { fogo: ehFogo(arma) });
 }
 
@@ -99,10 +148,9 @@ function avisar(ator, arma, f, metros) {
   avisados.set(chave, agora);
   const n = globalThis.ui?.notifications;
   const arma_ = arma.name, m = Math.round(metros);
-  if (f.id === "fora") n?.warn?.(txt("spacedragon.alcance.fora", { arma: arma_, m, max: 3 * Number(arma.system.shoot_range) }));
-  else if (f.id === "queimaRoupa") n?.info?.(txt("spacedragon.alcance.queimaRoupa", { arma: arma_, m }));
-  else if (f.id === "media") n?.info?.(txt("spacedragon.alcance.media", { arma: arma_, m }));
-  else if (f.id === "longa") n?.info?.(txt("spacedragon.alcance.longa", { arma: arma_, m }));
+  if (f.id === "fora") n?.warn?.(txt("spacedragon.alcance.fora", { arma: arma_, m, max: f.max }));
+  const resumo = linhaDoCartao(f, metros);
+  if (f.id !== "fora" && (f.ataque || f.dano)) n?.info?.(txt("spacedragon.alcance.aviso", { arma: arma_, faixa: resumo }));
 }
 
 // A última faixa somada no ataque pelo QDV, para a linha "Alcance" do cartão
@@ -142,7 +190,7 @@ export function modificador(ator, chave, ctx = {}) {
   if (!f) return 0;
   if (chave === "attack") {
     avisar(ator, arma, f, metros);
-    if (f.id !== "curta") ultima = { ator: ator?.id ?? null, f, metros, quando: Date.now() };
+    if (f.ataque || f.dano || f.id === "fora") ultima = { ator: ator?.id ?? null, f, metros, quando: Date.now() };
   }
   return chave === "attack" ? f.ataque : f.dano;
 }

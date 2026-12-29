@@ -376,6 +376,41 @@ button.sd-abrir-central {
   display: none !important;
 }
 
+/* ── INTERFACE NOVA (EM TESTE, 1.52) ─────────────────────────────────────────
+ * Só vale com a opção "Interface nova (em teste)" ligada neste navegador:
+ * tudo aqui fica sob body.sd-ui-nova. Ver module/interface-nova.js. */
+
+/* Cabeçalho: Movimento, XP e PV dividem a linha sem estourar a largura. */
+body.sd-ui-nova .additional-info { gap: 6px; }
+body.sd-ui-nova .additional-info > div { flex: 1 1 0; min-width: 0; }
+body.sd-ui-nova .additional-info > .hp { flex-grow: 1.15; }
+body.sd-ui-nova .additional-info > .mv { flex-grow: 1.4; }
+body.sd-ui-nova .additional-info > .xp { flex-grow: 0.85; }
+body.sd-ui-nova .additional-info > div > label.font-bold {
+  display: block; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.sd-ui-nova .additional-info .mv-values,
+body.sd-ui-nova .additional-info .xp-values,
+body.sd-ui-nova .additional-info .hp-values { gap: 3px; }
+body.sd-ui-nova .additional-info .mv-value,
+body.sd-ui-nova .additional-info .xp-value,
+body.sd-ui-nova .additional-info .hp-value { flex: 1 1 0; min-width: 0; }
+body.sd-ui-nova .additional-info input { width: 100%; min-width: 0; }
+body.sd-ui-nova .additional-info .mv-value label,
+body.sd-ui-nova .additional-info .xp-value label,
+body.sd-ui-nova .additional-info .hp-value label {
+  display: block; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Classe e raça com o nome inteiro: o corte é visual, o nome fica no balão. */
+body.sd-ui-nova a.sd-nome-inteiro {
+  display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Tradições de fantasia vazias na ficha de poder. */
+body.sd-ui-nova .sd-oculto { display: none !important; }
+
+
 /* Ficha de Ameaça: o painel do bloco do livro (atributos, RM, RD) na barra
  * lateral e o nome científico no cabeçalho. Ver module/ameaca.js. O mesmo
  * dado vem escrito no topo da descrição, para quem abrir a criatura na ficha

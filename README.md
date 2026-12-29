@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.51.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.52.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -253,6 +253,11 @@ Vale nos dois caminhos: o ataque pelo QDV e o ataque da ficha com alvo marcado
 (automação de armas, que mostra a faixa como parcela da conta no cartão, 1.50.2).
 Na revisão do ataque (Shift + clique), cada alvo mostra a faixa que vai entrar (1.50.3).
 No ataque pelo QDV, o cartão dele ganha a linha *Alcance* com a faixa somada (1.50.4).
+Desde a 1.52, uma arma cuja descrição traz a tabela do livro dela (as do Star
+Wars SD: *queima-roupa 0–20 m (+2), curto 21–40 (−2), médio 41–60 (−5), longo
+61–80 (−10)*) usa essa tabela, inclusive no arremesso; as do Space Dragon seguem
+a do Cap. 7. A leitura é pela descrição, para valer também nas cópias que já
+estão nas fichas.
 
 **Atualização sem cache velho (1.50.1).** O servidor da mesa manda o navegador
 guardar os scripts por 4 horas. O zip agora entra por `module/sd-<versão>.js` e
@@ -270,6 +275,14 @@ solta sobre eles, seguem o QDV, que já move sem duplicar. O botão *Créditos d
 baú* move créditos entre o baú e uma ficha de quem clica. Cada movimento sai
 num cartão no chat. No saque do Star Wars SD, o baú é o primeiro destino do
 *Entregar*.
+
+**Interface nova, em teste (1.52).** Opção *Interface nova (em teste)*, por
+navegador e desligada por padrão: quem liga vê as melhorias de tela antes de
+elas valerem para a mesa. Hoje: Grandeza no lugar de Arcana/Divina/Necromante/
+Ilusionista na ficha de poder (as tradições só somem quando vazias), valores em
+CR, "Veículos & Transportes", aba de Poderes sem "magias", cabeçalho da ficha
+sem texto cortado e o nome inteiro da classe. As capturas de antes estão em
+`ux-linha-de-base/2026-12-29`, fora do repositório. Desligada, nada muda.
 
 **Os estados de dano (Cap. 7)**
 
