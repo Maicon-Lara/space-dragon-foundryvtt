@@ -52,10 +52,19 @@ def versionar_imports(texto, versao):
     return IMPORT_RELATIVO.sub(lambda m: "%s%s%s?v=%s%s" % (m.group(1), m.group(2), m.group(3), versao, m.group(2)), texto)
 
 
+def estilo_versionado(caminho, versao):
+    """styles/nave.css -> styles/nave-1.50.3.css (mesma pasta: os url() relativos seguem valendo)."""
+    base, ext = os.path.splitext(caminho)
+    return "%s-%s%s" % (base, versao, ext)
+
+
 def manifesto_do_zip(manifesto):
     m = dict(manifesto)
     nova = entrada_versionada(m["version"])
     m["esmodules"] = [nova if e == ENTRADA else e for e in m.get("esmodules", [])]
+    # O CSS também fica 4 horas no cache: o manifesto do zip aponta para uma
+    # cópia com a versão no nome, como a entrada dos scripts.
+    m["styles"] = [estilo_versionado(e, m["version"]) for e in m.get("styles", [])]
     return m
 
 
@@ -86,6 +95,11 @@ def main():
                     z.write(caminho, interno)
                 dentro[interno] = True
 
+        for estilo in manifesto.get("styles", []):
+            copia = estilo_versionado(estilo, versao)
+            z.write(os.path.join(ORIGEM, estilo.replace("/", os.sep)), copia)
+            dentro[copia] = True
+
         z.writestr(entrada_versionada(versao), '// Entrada da %s: o nome muda a cada versão para furar o cache do navegador.\nimport "./spacedragon.js?v=%s";\n' % (versao, versao))
         dentro[entrada_versionada(versao)] = True
 
@@ -104,9 +118,10 @@ def main():
     problemas = []
     if "module.json" not in dentro:
         problemas.append("o zip não tem module.json na raiz")
-    for e in do_zip.get("esmodules", []):
-        if e not in dentro:
-            problemas.append("esmodules declarado e ausente: " + e)
+    for campo in ("esmodules", "styles"):
+        for e in do_zip.get(campo, []):
+            if e not in dentro:
+                problemas.append("%s declarado e ausente: %s" % (campo, e))
     if not versionados:
         problemas.append("nenhum import ganhou ?v= — o cache do navegador voltaria a servir o código antigo")
 
@@ -135,7 +150,7 @@ def main():
         raise SystemExit(1)
 
     print("  module.json na raiz e os %d packs presentes" % len(manifesto.get("packs", [])))
-    print("  cache: %d arquivos .js com ?v=%s, entrada %s" % (versionados, versao, entrada_versionada(versao)))
+    print("  cache: %d arquivos .js com ?v=%s, entrada %s, %d estilos versionados" % (versionados, versao, entrada_versionada(versao), len(do_zip.get("styles", []))))
 
 
 if __name__ == "__main__":

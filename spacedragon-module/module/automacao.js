@@ -217,12 +217,22 @@ export function distanciaDoTiro(ator, alvo) {
     return n.toLocaleString("pt-BR",{maximumFractionDigits:1})+" "+unidade;
   } catch { return ""; }
 }
-function previa(item, alvos) {
+// "distância média −2", "queima-roupa +2", "curta": o que a conta vai somar.
+function faixaNaPrevia(f) {
+  if (!f) return "";
+  const n = f.ataque ? " " + (f.ataque > 0 ? "+" : "−") + Math.abs(f.ataque) : "";
+  return " · <strong>" + esc(rotuloFaixa(f)) + n + "</strong>";
+}
+function previa(item, alvos, ator) {
   const alcance = Number(item.system?.shoot_range) || Number(item.system?.throw_range);
-  const nomes = alvos.map(a=>esc(a.nome)+" · CP "+(a.cp??"?")+(a.distancia?" · "+esc(a.distancia):""));
+  const faixas = alvos.map(a=>faixaDoDisparo(ator, item, a.metros));
+  const nomes = alvos.map((a,i)=>esc(a.nome)+" · CP "+(a.cp??"?")+(a.distancia?" · "+esc(a.distancia):"")+faixaNaPrevia(faixas[i]));
+  const somaAlcance = faixas.some(Boolean);
   return "<fieldset><legend>"+esc(item.name)+"</legend>"+nomes.join("<br>")+
     (alcance>0?"<p>Alcance da ficha · "+alcance+" m</p>":"")+
-    "<small>Considere a cobertura e o alcance ao escolher a dificuldade. A distância usa a régua da cena.</small></fieldset>";
+    (somaAlcance
+      ? "<small>A faixa de alcance já entra na conta. Considere a cobertura ao escolher a dificuldade.</small></fieldset>"
+      : "<small>Considere a cobertura e o alcance ao escolher a dificuldade. A distância usa a régua da cena.</small></fieldset>");
 }
 async function selecionarAlvos(def, alvos) {
   if (!def.ataque) return alvos;
@@ -273,7 +283,7 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
   }
   const multFurtivo = multiplicadorFurtivo(ator);
   const merc = regraDoMercenario(ator, item);
-  const escolha = await escolher(definicao, { furtivo: multFurtivo, ajuste: opcoes.ajuste, previa: opcoes.ajuste ? previa(item,marcados) : "", primeiro: merc?.preferida, sacrificio: merc?.chance });
+  const escolha = await escolher(definicao, { furtivo: multFurtivo, ajuste: opcoes.ajuste, previa: opcoes.ajuste ? previa(item,marcados,ator) : "", primeiro: merc?.preferida, sacrificio: merc?.chance });
   if (!escolha) return null;
   const { def, n } = escolha;
   marcados = await selecionarAlvos(def, marcados);

@@ -148,6 +148,12 @@ foundry.applications.api.DialogV2.wait=async d=>{janela=d.content;return null;};
 game.settings.get=()=>true;
 await ataqueDaFicha({actor:atirador},{type:"weapon",name:"Disparo",system:{damage:"1d6",shoot_range:15,type:"ranged"}},"bad");
 confere(janela.includes("12 m") && janela.includes("15 m") && janela.includes("CP 15") && mensagens.length===qtd,"[ALVO] prévia e cancelamento");
+confere(janela.includes("<strong>curta</strong>") && janela.includes("já entra na conta"),"[ALVO] prévia mostra a faixa curta: "+janela);
+globalThis.canvas.grid.measurePath=()=>({distance:20});
+foundry.applications.api.DialogV2.wait=async d=>{janela=d.content;return null;};
+await ataqueDaFicha({actor:atirador},{type:"weapon",name:"Disparo",system:{damage:"1d6",shoot_range:15,type:"ranged"}},"bad",{shift:true});
+confere(janela.includes("<strong>distância média −2</strong>"),"[ALVO] prévia mostra a média com −2: "+janela);
+globalThis.canvas.grid.measurePath=()=>({distance:12});
 foundry.applications.api.DialogV2.wait=esperar;
 game.settings.get=()=>undefined;
 // [ALCANCE] Com alvo marcado, o ataque da ficha é deste módulo, não do QDV: a
