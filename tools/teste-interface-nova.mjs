@@ -13,7 +13,7 @@ globalThis.game = { settings: { get: (m, k) => (m === "spacedragon" && k === "in
 const classes = new Set();
 globalThis.document = { body: { classList: { toggle: (c, v) => (v ? classes.add(c) : classes.delete(c)) } } };
 
-const { ajustarFichaDePersonagem, ajustarFichaDePoder, ajustarTamanhoDoItem, ligarInterfaceNova } = await import("../spacedragon-module/module/interface-nova.js");
+const { ajustarFichaDePersonagem, ajustarFichaDePoder, ajustarTamanhoDoItem, ajustarFichaDeArma, converterLinks, ligarInterfaceNova } = await import("../spacedragon-module/module/interface-nova.js");
 
 // ── Um DOM de mentira, só com o que o código toca ──
 const texto = (t) => ({ nodeType: 3, textContent: t });
@@ -123,4 +123,75 @@ assert.ok(classes.has("sd-ui-nova"));
   assert.deepEqual(grande.position, { width: 800, height: 700 });
 }
 
-console.log("Interface nova · desligada não muda nada; ligada troca rótulos de fantasia, CR, nome inteiro da classe e esconde tradições vazias.");
+// ── 1.54: arma, ícone, links e nave ──
+function caixa(nome) { const c = el(`.checkbox`); const input = { closest: (s) => (s === ".checkbox" ? c : null) }; return { c, input }; }
+function fichaDeArma(system, nome = "Pistola Blaster Esportiva", src = "systems/olddragon2e/assets/icons/ranged.svg") {
+  const caixas = Object.fromEntries(["arrow", "bolt", "bolt_small", "polearm", "magic_item", "two_handed"].map((n) => [n, caixa(n)]));
+  const attrs = { src };
+  const img = { cls: new Set(), getAttribute: (k) => attrs[k], setAttribute: (k, v) => (attrs[k] = v), classList: { add(c) { img.cls.add(c); } } };
+  const mapa = { 'img[data-edit="img"]': [img] };
+  for (const [n, x] of Object.entries(caixas)) mapa[`input[name="system.${n}"]`] = [x.input];
+  return { raiz: raizCom(mapa), item: { type: "weapon", name: nome, system: { type: "ranged", ...system } }, caixas, img, attrs };
+}
+{
+  ligada = false;
+  const a = fichaDeArma({});
+  ajustarFichaDeArma({ item: a.item }, a.raiz);
+  assert.equal(a.caixas.arrow.c.cls.size, 0, "desligada, as caixas ficam");
+  assert.match(a.attrs.src, /ranged\.svg$/, "desligada, o ícone fica");
+  ligada = true;
+
+  const b = fichaDeArma({ polearm: true });
+  ajustarFichaDeArma({ item: b.item }, b.raiz);
+  for (const n of ["arrow", "bolt", "bolt_small", "magic_item"]) assert.ok(b.caixas[n].c.cls.has("sd-oculto"), n);
+  assert.equal(b.caixas.polearm.c.cls.size, 0, "marcada, continua à vista");
+  assert.equal(b.caixas.two_handed.c.cls.size, 0, "Duas mãos não é de fantasia");
+  assert.match(b.attrs.src, /^modules\/spacedragon\/icons\/arma-de-fogo\.svg/);
+
+  // Arco continua com o ícone de arco; arma com ícone próprio também fica.
+  const arco = fichaDeArma({}, "Arco Longo");
+  ajustarFichaDeArma({ item: arco.item }, arco.raiz);
+  assert.match(arco.attrs.src, /ranged\.svg$/);
+  const propria = fichaDeArma({}, "Rifle Blaster", "icons/svg/lightning.svg");
+  ajustarFichaDeArma({ item: propria.item }, propria.raiz);
+  assert.equal(propria.attrs.src, "icons/svg/lightning.svg");
+}
+{
+  // @UUID vira link; descrição sem link não é tocada.
+  const chamadas = [];
+  globalThis.foundry = { applications: { ux: { TextEditor: { implementation: { enrichHTML: async (h) => { chamadas.push(h); return h.replace(/@UUID\[[^\]]+\]\{([^}]+)\}/, '<a class="content-link">$1</a>'); } } } } } };
+  const comLink = { innerHTML: "<p>Poder Mental: @UUID[Compendium.spacedragon.spacedragon-poderes.Item.x]{Criar Sonho}</p>" };
+  const semLink = { innerHTML: "<p>Texto comum.</p>" };
+  await converterLinks({ item: { isOwner: false } }, { querySelectorAll: () => [comLink, semLink] });
+  assert.equal(comLink.innerHTML, '<p>Poder Mental: <a class="content-link">Criar Sonho</a></p>');
+  assert.equal(chamadas.length, 1);
+  ligada = false;
+  const outro = { innerHTML: "<p>@UUID[Actor.y]{Alguém}</p>" };
+  await converterLinks({ item: {} }, { querySelectorAll: () => [outro] });
+  assert.match(outro.innerHTML, /@UUID/, "desligada, o texto fica como está");
+  ligada = true;
+}
+{
+  // Nave: Desarmado, Escalar e Nadar somem; o personagem comum mantém.
+  function fichaComMovimento(nave) {
+    const li = el("li"); const botao = { closest: (s) => (s === "li" ? li : null) };
+    const mv = Object.fromEntries(["climb", "swim", "fly"].map((n) => [n, el(".mv-value")]));
+    const mapa = { ".unarmed-attack-roll": [botao] };
+    for (const [n, e] of Object.entries(mv)) mapa[`input[name="system.movement_${n}"]`] = [{ closest: () => e }];
+    const raiz = raizCom(mapa);
+    raiz.classList = { contains: (c) => nave && c === "spacedragon-nave-pc" };
+    return { raiz, li, mv };
+  }
+  const ator = { type: "character", items: { find: () => null, get: () => null } };
+  const n = fichaComMovimento(true);
+  ajustarFichaDePersonagem({ actor: ator }, n.raiz);
+  assert.ok(n.li.cls.has("sd-oculto"));
+  assert.ok(n.mv.climb.cls.has("sd-oculto") && n.mv.swim.cls.has("sd-oculto"));
+  assert.equal(n.mv.fly.cls.size, 0, "a nave voa");
+  const p = fichaComMovimento(false);
+  ajustarFichaDePersonagem({ actor: ator }, p.raiz);
+  assert.equal(p.li.cls.size, 0);
+  assert.equal(p.mv.climb.cls.size, 0);
+}
+
+console.log("Interface nova · desligada não muda nada; ligada troca rótulos de fantasia, CR, ícone de arma de fogo, links, nave sem Desarmado e tamanho das janelas.");

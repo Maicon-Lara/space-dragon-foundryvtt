@@ -28,11 +28,21 @@
  *    da ficha)" nos rótulos: a ficha já mostra CIE, INT e COM (testes.js).
  * 5. (1.53) Ficha de item abre maior na primeira vez (640 × 600 em vez de
  *    530 × 340, onde a descrição não cabia). Se o jogador redimensionar, o
- *    tamanho dele fica: só a abertura muda.
+ *    tamanho dele fica: só a abertura muda. * 6. (1.54) Mais resquícios de fantasia:
+ *    - Arma de fogo (pistola, rifle, blaster) com o ícone de arco do sistema
+ *      mostra o ícone próprio (icons/arma-de-fogo.svg). Só a EXIBIÇÃO muda:
+ *      o item guarda o ícone de sempre, então vale para as fichas que já
+ *      existem e desligar volta tudo.
+ *    - Ficha de arma: Flecha, Virote, Virote pequeno, Haste e Item mágico
+ *      somem quando desmarcados.
+ *    - Descrição com @UUID[...] vira link: a ficha do sistema não converte o
+ *      texto quando é só leitura (compêndio).
+ *    - Ficha de Nave: sem a linha "Desarmado" e sem Escalar e Nadar.
  */
 
 import { ehFichaSD } from "./ficha.js";
 import { interfaceNovaLigada } from "./opcoes.js";
+import { ehFogo } from "./alcance.js";
 
 const ID = "spacedragon";
 const CLASSE = "sd-ui-nova";
@@ -86,6 +96,33 @@ function nomesInteiros(raiz, ator) {
   }
 }
 
+const ICONE_DO_SISTEMA = /olddragon2e\/assets\/icons\/ranged\.svg$/;
+
+/** O ícone de arma de fogo, com a versão do módulo contra o cache do servidor. */
+export function iconeDeArmaDeFogo() {
+  const v = globalThis.game?.modules?.get?.(ID)?.version;
+  return `modules/${ID}/icons/arma-de-fogo.svg${v ? `?v=${v}` : ""}`;
+}
+
+/** Troca o arco do sistema pelo ícone de arma de fogo, se a arma for de fogo. */
+function trocarIcone(img, arma) {
+  if (!img || !ehFogo(arma) || !ICONE_DO_SISTEMA.test(img.getAttribute("src") ?? "")) return;
+  img.setAttribute("src", iconeDeArmaDeFogo());
+  img.classList.add("sd-icone-fogo");
+}
+
+/** A Ficha de Nave: a nave não luta desarmada, nem escala ou nada. */
+function ajustarNave(raiz) {
+  for (const botao of raiz.querySelectorAll(".unarmed-attack-roll")) botao.closest("li")?.classList.add("sd-oculto");
+  for (const nome of ["system.movement_climb", "system.movement_swim"]) {
+    raiz.querySelector(`input[name="${nome}"]`)?.closest(".mv-value")?.classList.add("sd-oculto");
+  }
+}
+
+const ehNaveNaTela = (app, raiz) =>
+  [app?.element?.[0], app?.element, raiz].some((e) => e?.classList?.contains?.("spacedragon-nave-pc")) ||
+  !!raiz?.closest?.(".spacedragon-nave-pc");
+
 export function ajustarFichaDePersonagem(app, elemento) {
   try {
     if (!interfaceNovaLigada()) return;
@@ -94,6 +131,11 @@ export function ajustarFichaDePersonagem(app, elemento) {
     if (!raiz?.querySelector || ator?.type !== "character" || !ehFichaSD(app)) return;
 
     nomesInteiros(raiz, ator);
+    if (ehNaveNaTela(app, raiz)) ajustarNave(raiz);
+    for (const linha of raiz.querySelectorAll("li.item[data-item-id]")) {
+      const arma = ator.items?.get?.(linha.dataset.itemId);
+      if (arma?.type === "weapon") trocarIcone(linha.querySelector(".weapon-type img"), arma);
+    }
 
     for (const p of raiz.querySelectorAll(".character-tab-spells p.text-center")) {
       trocarTexto(p, /Adicione magias para que sejam listadas aqui\./, "Adicione poderes mentais para que sejam listados aqui.");
@@ -126,6 +168,44 @@ export function ajustarFichaDePoder(app, elemento) {
   }
 }
 
+/** Caixas do sistema que só fazem sentido em fantasia; somem quando desmarcadas. */
+const CAIXAS_DE_FANTASIA = ["arrow", "bolt", "bolt_small", "polearm", "magic_item"];
+
+export function ajustarFichaDeArma(app, elemento) {
+  try {
+    if (!interfaceNovaLigada()) return;
+    const raiz = raizDe(elemento);
+    const item = app?.item ?? app?.document;
+    if (!raiz?.querySelector || item?.type !== "weapon") return;
+    for (const c of CAIXAS_DE_FANTASIA) {
+      if (item.system?.[c] === true) continue;
+      raiz.querySelector(`input[name="system.${c}"]`)?.closest(".checkbox")?.classList.add("sd-oculto");
+    }
+    trocarIcone(raiz.querySelector('img[data-edit="img"]'), item);
+  } catch (e) {
+    console.warn(`${ID} | interface nova: ficha de arma`, e);
+  }
+}
+
+const TEM_LINK = /@(UUID|Compendium)\[/;
+
+/** Converte @UUID[...]{...} em link na descrição que a ficha mostra sem converter. */
+export async function converterLinks(app, elemento) {
+  try {
+    if (!interfaceNovaLigada()) return;
+    const raiz = raizDe(elemento);
+    const item = app?.item ?? app?.document;
+    const editor = globalThis.foundry?.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
+    if (!raiz?.querySelectorAll || !editor?.enrichHTML) return;
+    for (const caixa of raiz.querySelectorAll(".editor-content")) {
+      if (!TEM_LINK.test(caixa.innerHTML)) continue;
+      caixa.innerHTML = await editor.enrichHTML(caixa.innerHTML, { relativeTo: item, secrets: item?.isOwner ?? false });
+    }
+  } catch (e) {
+    console.warn(`${ID} | interface nova: links da descrição`, e);
+  }
+}
+
 export const TAMANHO_DO_ITEM = { width: 640, height: 600 };
 
 /** Abre a ficha de item maior, só na primeira vez que ela é desenhada. */
@@ -148,5 +228,7 @@ export function ligarInterfaceNova() {
   Hooks.on("renderOD2CharacterSheet", ajustarFichaDePersonagem);
   Hooks.on("renderOD2ItemSheet", ajustarFichaDePoder);
   Hooks.on("renderOD2ItemSheet", ajustarTamanhoDoItem);
+  Hooks.on("renderOD2ItemSheet", ajustarFichaDeArma);
+  Hooks.on("renderOD2ItemSheet", converterLinks);
   console.log(`${ID} | interface nova (teste): ${interfaceNovaLigada() ? "LIGADA neste navegador" : "desligada"}`);
 }
