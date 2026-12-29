@@ -20,6 +20,7 @@ import { rolarJP, perguntarJP, modificadorDaJP } from "./jp.js";
 import { ajusteContraQuemFeriu, chaveDoAtacante, danoRecebido, marcaDeFerida } from "./racas.js";
 import { atorUsaFichaSD } from "./ficha.js";
 import { t as txt } from "./i18n.js";
+import { metrosAte, faixaDoDisparo, rotuloFaixa } from "./alcance.js";
 
 const ID = "spacedragon";
 const FLAG = "automacao";
@@ -254,7 +255,7 @@ const alvoDoToken = (t, ator) => {
   const s = t.actor?.system ?? {};
   // A mesma chave de quem feriu: o ator se o token é ligado, senão o token.
   const chave = t.document?.actorLink ? t.actor?.id : t.document?.id ?? null;
-  return { uuid: t.document?.uuid ?? t.actor?.uuid, nome: t.name ?? t.actor?.name ?? "?", distancia: distanciaDoTiro(ator,t), cp: numeroDe(s.ac_total) ?? numeroDe(s.ac) ?? numeroDe(s.ca), chave, atorId: t.actor?.id ?? null };
+  return { uuid: t.document?.uuid ?? t.actor?.uuid, nome: t.name ?? t.actor?.name ?? "?", distancia: distanciaDoTiro(ator,t), metros: metrosAte(ator,t), cp: numeroDe(s.ac_total) ?? numeroDe(s.ac) ?? numeroDe(s.ca), chave, atorId: t.actor?.id ?? null };
 };
 
 /** Usa o item: rola, e manda o cartão com um botão por alvo. */
@@ -319,7 +320,11 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
       const alvo = marcados[i % marcados.length];
       const raca = ajusteContraQuemFeriu(ator, alvo);
       if (raca) linhas.push(txt("spacedragon.racas.ajusteAtaque", { habilidade: esc(raca.nome), n: raca.valor, nome: esc(alvo.nome) }));
-      const partes = [[ba, "BA"], [Number(def.bonusAtaque) || 0, "arma"], [furtivo ? 2 : 0, "furtivo"], [Number(escolha.ajuste) || 0, "situação"], [ajusteMerc, "Mercenário"], [raca?.valor ?? 0, esc(raca?.nome)]];
+      // Cap. 7, Distância: a faixa pela régua da cena (alcance.js). O mesmo
+      // modificador que o ataque pelo QDV recebe, aqui na conta do cartão.
+      const faixa = def.ataque === "bad" ? faixaDoDisparo(ator, item, alvo.metros) : null;
+      if (faixa?.id === "fora") linhas.push(txt("spacedragon.alcance.foraCartao", { nome: esc(alvo.nome), m: Math.round(alvo.metros), max: 3 * Number(item.system?.shoot_range) }));
+      const partes = [[ba, "BA"], [Number(def.bonusAtaque) || 0, "arma"], [furtivo ? 2 : 0, "furtivo"], [Number(escolha.ajuste) || 0, "situação"], [ajusteMerc, "Mercenário"], [raca?.valor ?? 0, esc(raca?.nome)], [faixa?.ataque ?? 0, rotuloFaixa(faixa)]];
       const a = await r(`1d20 + ${partes.reduce((soma, [v]) => soma + v, 0)}`);
       const natural = a.dice?.[0]?.total;
       const somas = parcelasDe(partes);
@@ -336,7 +341,8 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
       if (critGarantido && natural === 20) linhas.push(txt("spacedragon.auto.danoMassivo"));
       if (def.dano) {
         const rolagemDano = await r(def.dano);
-        const rolado = rolagemDano.total;
+        const extraFaixa = faixa?.dano ?? 0;
+        const rolado = rolagemDano.total + extraFaixa;
         // Multiplicam o dano final. Crítico e furtivo não se somam: vale o maior.
         // Todo crítico dobra o dano; o Veterano/Cosmonauta tem a coluna própria.
         const multCritico = critico ? multiplicadorDaArma(ator, item) ?? 2 : null;
@@ -344,8 +350,8 @@ export async function usarItem(ator, item, definicao, opcoes = {}) {
         const d = rolado * mult;
         // Dano: 1d6 (3) +2 (Força) = 5 ×2 = 10
         const somaDano = (def.partesDano ?? []).reduce((soma, [v]) => soma + v, 0);
-        const parcelas = parcelasDe(def.partesDano ?? []);
-        const rolagemDosDados = def.partesDano ? `${def.dado} (${rolado - somaDano})`
+        const parcelas = parcelasDe([...(def.partesDano ?? []), [extraFaixa, rotuloFaixa(faixa)]]);
+        const rolagemDosDados = def.partesDano ? `${def.dado} (${rolagemDano.total - somaDano})`
           : rolagemDano.result ? `${def.dano} (${rolagemDano.result})` : def.dano;
         const vezes = mult > 1 ? ` ×${mult} = <strong>${d}</strong>` : "";
         linhas.push(txt("spacedragon.auto.contaDano", { rolagemDosDados, parcelas, rolado, vezes }));

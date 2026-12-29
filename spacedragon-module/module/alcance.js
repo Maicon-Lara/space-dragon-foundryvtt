@@ -62,15 +62,34 @@ function alvoDe(ctx) {
   return !ctx?.targetActor || t.actor === ctx.targetActor || t.actor?.uuid === ctx.targetActor?.uuid ? t : null;
 }
 
-/** Distância em metros entre quem ataca e o alvo marcado, ou null. */
-export function distancia(ator, ctx) {
+/** Metros entre o token de quem ataca e um token alvo, pela régua da cena; ou null. */
+export function metrosAte(ator, alvo) {
   try {
-    const a = tokenDe(ator), b = alvoDe(ctx);
-    if (!a?.center || !b?.center) return null;
-    const n = globalThis.canvas?.grid?.measurePath?.([a.center, b.center])?.distance;
+    const a = tokenDe(ator);
+    if (!a?.center || !alvo?.center) return null;
+    const n = globalThis.canvas?.grid?.measurePath?.([a.center, alvo.center])?.distance;
     return emMetros(Number(n), globalThis.canvas?.scene?.grid?.units);
   } catch { return null; }
 }
+
+/** Distância em metros entre quem ataca e o alvo marcado, ou null. */
+export const distancia = (ator, ctx) => metrosAte(ator, alvoDe(ctx));
+
+/** A faixa de um disparo já medido, ou null quando a regra não se aplica. */
+export function faixaDoDisparo(ator, arma, metros) {
+  if (!alcanceAutomaticoLigado() || arma?.system?.type !== "ranged" || ehNave(ator)) return null;
+  return faixa(metros, Number(arma.system.shoot_range), { fogo: ehFogo(arma) });
+}
+
+/** Rótulo da parcela no cartão ("média", "queima-roupa"...). */
+const ROTULOS = {
+  queimaRoupa: () => txt("spacedragon.alcance.rotulo.queimaRoupa"),
+  curta: () => txt("spacedragon.alcance.rotulo.curta"),
+  media: () => txt("spacedragon.alcance.rotulo.media"),
+  longa: () => txt("spacedragon.alcance.rotulo.longa"),
+  fora: () => txt("spacedragon.alcance.rotulo.fora"),
+};
+export const rotuloFaixa = (f) => (f ? ROTULOS[f.id]?.() ?? "" : "");
 
 const avisados = new Map();
 function avisar(ator, arma, f, metros) {
@@ -89,11 +108,10 @@ function avisar(ator, arma, f, metros) {
 /** O que a faixa soma para esta chave do QDV ("attack" ou "damage"). */
 export function modificador(ator, chave, ctx = {}) {
   if (chave !== "attack" && chave !== "damage") return 0;
-  if (!alcanceAutomaticoLigado()) return 0;
   const arma = ctx.weapon ?? ctx.item;
-  if (arma?.system?.type !== "ranged" || (ctx.attackBasis && ctx.attackBasis !== "bad") || ehNave(ator)) return 0;
+  if (ctx.attackBasis && ctx.attackBasis !== "bad") return 0;
   const metros = distancia(ator, ctx);
-  const f = faixa(metros, Number(arma.system.shoot_range), { fogo: ehFogo(arma) });
+  const f = faixaDoDisparo(ator, arma, metros);
   if (!f) return 0;
   if (chave === "attack") avisar(ator, arma, f, metros);
   return chave === "attack" ? f.ataque : f.dano;

@@ -150,6 +150,30 @@ await ataqueDaFicha({actor:atirador},{type:"weapon",name:"Disparo",system:{damag
 confere(janela.includes("12 m") && janela.includes("15 m") && janela.includes("CP 15") && mensagens.length===qtd,"[ALVO] prévia e cancelamento");
 foundry.applications.api.DialogV2.wait=esperar;
 game.settings.get=()=>undefined;
+// [ALCANCE] Com alvo marcado, o ataque da ficha é deste módulo, não do QDV: a
+// faixa do Cap. 7 precisa entrar na conta do cartão (falhou na mesa na 1.50.1).
+const blaster={type:"weapon",name:"Disparo",system:{damage:"1d6",shoot_range:15,type:"ranged"}};
+let antesAlc=mensagens.length;
+roteiro.d20=[12]; roteiro["1d6"]=[3];
+globalThis.canvas.grid.measurePath=()=>({distance:20});
+await ataqueDaFicha({actor:atirador},blaster,"bad");
+const media=mensagens.at(-1)?.content??"";
+confere(mensagens.length===antesAlc+1 && media.includes("-2 (distância média)") && media.includes("<strong>16</strong>"),"[ALCANCE] 20 m com alcance 15: −2 na conta do ataque: "+media.slice(0,400));
+roteiro.d20=[12]; roteiro["1d6"]=[3];
+globalThis.canvas.grid.measurePath=()=>({distance:2});
+await ataqueDaFicha({actor:atirador},blaster,"bad");
+const queima=mensagens.at(-1)?.content??"";
+confere(queima.includes("+2 (queima-roupa)") && queima.includes("<strong>20</strong>") && /Dano:[^<]*\+2 \(queima-roupa\) = <strong>5<\/strong>/.test(queima),"[ALCANCE] queima-roupa: +2 no ataque e no dano: "+queima.slice(0,500));
+roteiro.d20=[12]; roteiro["1d6"]=[3];
+globalThis.canvas.grid.measurePath=()=>({distance:60});
+await ataqueDaFicha({actor:atirador},blaster,"bad");
+confere((mensagens.at(-1)?.content??"").includes("fora de alcance (máximo 45 m)"),"[ALCANCE] fora de alcance avisa no cartão");
+game.settings.get=(_,k)=>k==="alcanceAutomatico"?false:undefined;
+roteiro.d20=[12]; roteiro["1d6"]=[3];
+globalThis.canvas.grid.measurePath=()=>({distance:20});
+await ataqueDaFicha({actor:atirador},blaster,"bad");
+confere(!(mensagens.at(-1)?.content??"").includes("distância média"),"[ALCANCE] opção desligada não mexe na conta");
+game.settings.get=()=>undefined;
 game.user.targets.clear();
 confere(distanciaDoTiro({getActiveTokens:()=>[{},{}]},tokA)==="","[ALVO] origem ambígua sem medida");
 avisos.length=0;
