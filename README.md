@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.60.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.61.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -311,6 +311,13 @@ módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
 diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
 (seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
 pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+**Opções fora do menu (1.61).** Cinco opções que a mesa mantinha desligadas
+saem das Configurações: as três da Ordem de Ação (usar, gravar no rastreador,
+perguntar ao começar o combate), o Combate Cinematográfico de naves e o Ataque
+automático nas armas (quem ataca é o QDV; o padrão desta passa a desligado,
+para não duplicar o ataque num mundo novo). O código fica: voltar é trocar
+`config: false` por `config: true` no registro da opção.
 
 **Para todos, sem a opção (1.60).** Os rótulos do cartão de ataque do QDV
 (Atacante, Alvo, D20, Total, Fórmula) perdem a sombra preta que o Foundry 13

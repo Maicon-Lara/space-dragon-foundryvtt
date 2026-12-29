@@ -69,8 +69,8 @@ const ator = { name: "Presa de Krayt", items: [], system: { hp: { value: 33, max
   let redesenhos = 0;
   registrarOpcoesDeNave(() => { redesenhos += 1; });
   const cfg = registradas.naveCinematico;
-  confere(cfg && cfg.default === false && cfg.scope === "world" && cfg.config === true && cfg.type === Boolean,
-    "[CINEF-OPCAO] naveCinematico: opção de mundo booleana, desligada por padrão");
+  confere(cfg && cfg.default === false && cfg.scope === "world" && cfg.config === false && cfg.type === Boolean,
+    "[CINEF-OPCAO] naveCinematico: opção de mundo booleana, desligada por padrão e fora do menu (1.61)");
   confere(cfg?.name === "spacedragon.opcao.naveCinematico.nome", "[CINEF-OPCAO] nome da opção pela chave de idioma");
   cfg?.onChange?.(true);
   confere(redesenhos === 1, "[CINEF-OPCAO] trocar a opção redesenha as fichas");

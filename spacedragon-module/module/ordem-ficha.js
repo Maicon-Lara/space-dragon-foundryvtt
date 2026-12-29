@@ -320,7 +320,8 @@ export function registrarOpcoes() {
     name: "spacedragon.opcao.ordemDeAcao.nome",
     hint: "spacedragon.opcao.ordemDeAcao.dica",
     scope: "world",
-    config: true,
+    // Fora do menu desde a 1.61 (a mesa não usa); voltar é `config: true`.
+    config: false,
     type: Boolean,
     default: false,
     requiresReload: true,
@@ -331,7 +332,8 @@ export function registrarOpcoes() {
     name: "spacedragon.opcao.ordemNoRastreador.nome",
     hint: "spacedragon.opcao.ordemNoRastreador.dica",
     scope: "world",
-    config: true,
+    // Fora do menu desde a 1.61 (a mesa não usa); voltar é `config: true`.
+    config: false,
     type: Boolean,
     default: false,
   });

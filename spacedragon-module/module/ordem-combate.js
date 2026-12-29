@@ -176,7 +176,8 @@ export function registrarOpcaoDeCombate() {
     name: "spacedragon.opcao.ordemNoCombate.nome",
     hint: "spacedragon.opcao.ordemNoCombate.dica",
     scope: "world",
-    config: true,
+    // Fora do menu desde a 1.61 (a mesa não usa); voltar é `config: true`.
+    config: false,
     type: Boolean,
     default: false,
   });

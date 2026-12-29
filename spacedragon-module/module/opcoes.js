@@ -133,7 +133,7 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
     globalThis.game.settings.register(ID, chave, {
       ...textos,
       scope: "world",
-      config: true,
+      config: textos.config ?? true,
       type: Boolean,
       default: padrao,
       onChange: () => aoMudar(),
@@ -164,9 +164,12 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
     default: 1,
     onChange: () => aoMudar(),
   });
+  // Fora do menu desde a 1.61 (a mesa não usa): fica desligada, e voltar é
+  // tirar o `config: false`.
   reg("naveCinematico", false, {
     name: "spacedragon.opcao.naveCinematico.nome",
     hint: "spacedragon.opcao.naveCinematico.dica",
+    config: false,
   });
   reg("naveConves", false, {
     name: "spacedragon.opcao.naveConves.nome",
@@ -188,9 +191,14 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
     name: "spacedragon.opcao.revisarAtaques.nome",
     hint: "spacedragon.opcao.revisarAtaques.dica",
   });
-  reg("automacaoDeArmas", true, {
+  // Fora do menu desde a 1.61: quem ataca é o QDV, e esta automação ligada
+  // duplicaria o ataque. Por isso o padrão também passa a desligado (num
+  // mundo novo viria ligada, sem como desligar). Voltar é tirar o
+  // `config: false` e devolver o padrão.
+  reg("automacaoDeArmas", false, {
     name: "spacedragon.opcao.automacaoDeArmas.nome",
     hint: "spacedragon.opcao.automacaoDeArmas.dica",
+    config: false,
   });
   reg("naveMeuPosto", true, {
     name: "spacedragon.opcao.naveMeuPosto.nome",
