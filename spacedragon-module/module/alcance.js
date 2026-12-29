@@ -105,6 +105,33 @@ function avisar(ator, arma, f, metros) {
   else if (f.id === "longa") n?.info?.(txt("spacedragon.alcance.longa", { arma: arma_, m }));
 }
 
+// A última faixa somada no ataque pelo QDV, para a linha "Alcance" do cartão
+// dele: sem ela, o −2 some dentro da fórmula e ninguém vê de onde veio.
+let ultima = null;
+const PRAZO_CARTAO = 5000;
+
+/** Linha "Alcance" do cartão do QDV: "distância média (20 m) −2". */
+export function linhaDoCartao(f, metros) {
+  const n = f.ataque ? " " + (f.ataque > 0 ? "+" : "−") + Math.abs(f.ataque) : "";
+  const dano = f.dano ? txt("spacedragon.alcance.tambemDano", { n: f.dano }) : "";
+  return `${rotuloFaixa(f)} (${Math.round(metros)} m)${n}${dano}`;
+}
+
+/** Põe a linha no cartão de ataque do QDV que acabou de sair deste cliente. */
+export function anotarCartao(msg, dados) {
+  const conteudo = String(dados?.content ?? msg?.content ?? "");
+  if (!ultima || Date.now() - ultima.quando > PRAZO_CARTAO) return false;
+  if (!conteudo.includes("od2ca-card") || !conteudo.includes("od2ca-title") || !conteudo.includes("</dl>")) return false;
+  const quem = dados?.speaker?.actor ?? msg?.speaker?.actor;
+  if (quem && ultima.ator && quem !== ultima.ator) return false;
+  const linha = `<dt>${txt("spacedragon.alcance.titulo")}</dt><dd class="sd-alcance">${linhaDoCartao(ultima.f, ultima.metros)}</dd>`;
+  const novo = conteudo.replace("</dl>", linha + "</dl>");
+  ultima = null;
+  if (typeof msg?.updateSource === "function") msg.updateSource({ content: novo });
+  else if (dados) dados.content = novo;
+  return true;
+}
+
 /** O que a faixa soma para esta chave do QDV ("attack" ou "damage"). */
 export function modificador(ator, chave, ctx = {}) {
   if (chave !== "attack" && chave !== "damage") return 0;
@@ -113,7 +140,10 @@ export function modificador(ator, chave, ctx = {}) {
   const metros = distancia(ator, ctx);
   const f = faixaDoDisparo(ator, arma, metros);
   if (!f) return 0;
-  if (chave === "attack") avisar(ator, arma, f, metros);
+  if (chave === "attack") {
+    avisar(ator, arma, f, metros);
+    if (f.id !== "curta") ultima = { ator: ator?.id ?? null, f, metros, quando: Date.now() };
+  }
   return chave === "attack" ? f.ataque : f.dano;
 }
 
@@ -134,6 +164,7 @@ export function instalarNoQdv(api = globalThis.game?.od2Qdv?.effects) {
 }
 
 export function ligarAlcance() {
+  globalThis.Hooks?.on?.("preCreateChatMessage", (msg, dados) => { anotarCartao(msg, dados); });
   // O QDV cria game.od2Qdv.effects no ready dele; a ordem entre módulos não é
   // garantida, então instala depois de todos os ready terem rodado.
   setTimeout(() => {

@@ -447,6 +447,8 @@ export const LANG_PADRAO = {
   "spacedragon.alcance.rotulo.longa": "longa distância",
   "spacedragon.alcance.rotulo.fora": "fora de alcance",
   "spacedragon.alcance.foraCartao": "{nome} está a {m} m, fora de alcance (máximo {max} m). O Mestre decide se o disparo vale.",
+  "spacedragon.alcance.titulo": "Alcance",
+  "spacedragon.alcance.tambemDano": ", +{n} no dano",
   "spacedragon.meuPosto.titulo": "{posto} — {nave}:",
   "spacedragon.meuPosto.disparar": "Disparar {arma}",
   "spacedragon.meuPosto.reparar": "Reparar {golpe}",
