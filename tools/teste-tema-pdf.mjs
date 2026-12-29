@@ -30,17 +30,16 @@ function separar(lista) {
   return partes.map((x) => x.trim()).filter(Boolean);
 }
 
-// Desde o pedido da mesa (1.58): toda ficha de ator, nenhuma de item.
-const ESCOPO = ".olddragon2e.sheet:is(.character, .retainer, .monster)";
+// Desde o pedido da mesa: toda ficha de ator (1.58) e de item (1.59).
+const ESCOPO = ".olddragon2e.sheet:is(.character, .retainer, .monster, .item)";
 
-test("tema: toda regra depende de body.sd-tema-pdf e vale só nas fichas de ator", () => {
+test("tema: toda regra depende de body.sd-tema-pdf e vale só nas fichas de ator e de item", () => {
   const lista = seletores(css);
   assert.ok(lista.length > 20, `poucas regras lidas (${lista.length})`);
   const soltas = lista.filter((s) => !/^body\.sd-tema-pdf(\.theme-dark)? /.test(s));
   assert.deepEqual(soltas, [], "regra que vale sem a opção");
   const foraDoEscopo = lista.filter((s) => !s.includes(ESCOPO));
-  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas de ator");
-  assert.ok(!/\.item\b(?![-\w])/.test(lista.filter((s) => /\.sheet\.item/.test(s)).join(" ")), "regra em ficha de item");
+  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas de ator e de item");
 });
 
 test("tema: fontes e licença no módulo, CSS no manifesto", () => {

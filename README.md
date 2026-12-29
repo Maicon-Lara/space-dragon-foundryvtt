@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.58.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.59.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -298,7 +298,11 @@ e a nave, a ameaça e os itens ficam como estão. A fonte vai em `fonts/` com a
 licença (SIL OFL 1.1). Na 1.58: vale em toda ficha de ator (personagem, nave,
 ameaça e ajudante; as de item ficam de fora), tem versão escura que segue o
 esquema de cores das aplicações do Foundry (`theme-dark` no `<body>`, porque a
-ficha V1 do OD2 é sempre marcada clara), e botões e ícones seguem a paleta. As cores ficam todas em variáveis `--sdp-*`: o Star Wars
+ficha V1 do OD2 é sempre marcada clara), e botões e ícones seguem a paleta.
+Na 1.59: também as fichas de item, as abas das fichas de item, e as caixas que
+o OD2 pinta de branco fixo (habilidades de raça e classe, Idiomas, editores de
+Detalhes, Ação Heroica do ajudante, `<code>`, dicas do QDV), que no escuro
+deixavam o texto invisível. As cores ficam todas em variáveis `--sdp-*`: o Star Wars
 SD (1.61) troca só elas, pela paleta do livro.
 
 **Migração 1.57.** A correção das imagens das ameaças (1.55.1) passa a entrar

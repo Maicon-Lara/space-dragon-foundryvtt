@@ -436,7 +436,7 @@
   "spacedragon.municao.semReserva": "Nenhuma carga reserva com disparos para {arma}. Arraste uma para o inventário, desequipada.",
   "spacedragon.municao.cartao": "<strong>{quem}</strong> recarrega {arma} com {municao} ({n} disparos). Gasta a ação do turno.",
   "spacedragon.opcao.temaPdf.nome": "Ficha no estilo da impressa (em teste)",
-  "spacedragon.opcao.temaPdf.dica": "Só neste navegador. Dá às fichas de personagem, nave, ameaça e ajudante a cara da ficha impressa do Space Dragon: fonte condensada, caixas de borda preta e títulos em barra preta. Fica escura quando o esquema de cores das aplicações do Foundry está escuro. Só muda o visual; nenhum campo sai do lugar. Desligue para voltar à ficha de sempre.",
+  "spacedragon.opcao.temaPdf.dica": "Só neste navegador. Dá às fichas de personagem, nave, ameaça, ajudante e item (arma, armadura, raça, classe, poder, aparato…) a cara da ficha impressa do Space Dragon: fonte condensada, caixas de borda preta e títulos em barra preta. Fica escura quando o esquema de cores das aplicações do Foundry está escuro. Só muda o visual; nenhum campo sai do lugar. Desligue para voltar à ficha de sempre.",
   "spacedragon.alcance.aviso": "{arma}: {faixa} no ataque.",
   "spacedragon.alcance.fora": "{arma}: alvo a {m} m, fora de alcance (máximo {max} m). O Mestre decide se o disparo vale.",
   "spacedragon.alcance.rotulo.queimaRoupa": "queima-roupa",

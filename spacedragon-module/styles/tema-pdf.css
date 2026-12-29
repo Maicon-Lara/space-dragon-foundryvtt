@@ -10,7 +10,8 @@
  *
  * Alcança TODA ficha de ator do OD2: personagem e Ficha de Nave (.character),
  * ajudante (.retainer) e ameaça (.monster); o astromecânico do Star Wars SD é
- * uma dessas com o painel do droide dentro. As fichas de item ficam de fora.
+ * uma dessas com o painel do droide dentro. Desde a 1.59, também as fichas de
+ * item (.item: arma, armadura, raça, classe, poder, aparato…).
  *
  * Fonte: Barlow Condensed (SIL Open Font License 1.1, fonts/OFL.txt). */
 
@@ -23,7 +24,7 @@
 /* A paleta. Tudo o que tem cor no tema lê uma destas variáveis: outro módulo
  * (o Star Wars SD) troca a paleta redefinindo só elas, com um seletor mais
  * específico, sem repetir regra nenhuma. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
   --sdp-tinta: #161616;          /* texto, caixas pretas e barras de título */
   --sdp-barra: #161616;          /* fundo das barras de título */
   --sdp-barra-tinta: #ffffff;    /* texto sobre as barras */
@@ -44,7 +45,7 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) {
  * escuro). A ficha do OD2 é ApplicationV1, que o Foundry 13 marca sempre como
  * clara; por isso a pista é o <body>, e não a janela.
  * No escuro a "tinta" vira texto claro e as barras ganham fundo próprio. */
-body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster) {
+body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
   --sdp-tinta: #e6ebe8;
   --sdp-barra: #24596a;
   --sdp-barra-tinta: #ffffff;
@@ -60,104 +61,104 @@ body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monste
 }
 
 /* ── Base: papel branco e fonte condensada ── */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .window-content {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .window-content {
   background: var(--sdp-fundo);
   font-family: var(--sdp-fonte);
   color: var(--sdp-tinta);
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sheet-container .sidebar,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sheet-container .body > div,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sheet-container .main {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sheet-container .sidebar,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sheet-container .body > div,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sheet-container .main {
   background: var(--sdp-papel);
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) input,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) select,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) button,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) label,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) a {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) input,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) select,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) button,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) label,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) a {
   font-family: var(--sdp-fonte);
 }
 
 /* Rótulos em caixa alta, como no papel. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) label {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) label {
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) label.text-xs,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) label.text-2xs {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) label.text-xs,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) label.text-2xs {
   color: var(--sdp-rotulo);
 }
 
 /* Campos: branco com borda verde-azulada fina. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) input[type="text"],
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) input[type="number"],
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) select {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) input[type="text"],
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) input[type="number"],
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) select {
   background: var(--sdp-campo);
   border: 1.5px solid var(--sdp-azul);
   border-radius: 6px;
   color: var(--sdp-tinta);
   font-weight: 600;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) input:disabled {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) input:disabled {
   background: var(--sdp-campo);
   opacity: 1;
 }
 
 /* ── Cabeçalho: a faixa verde-azulada do papel ── */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info {
   background: linear-gradient(120deg, var(--sdp-cabeca-a) 0%, var(--sdp-cabeca-b) 55%, var(--sdp-cabeca-c) 100%);
   border-radius: 0 0 0 18px;
   padding: 8px 10px 6px;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info label {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info label {
   color: var(--sdp-cabeca-tinta);
   font-weight: 600;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info input,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info select {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info input,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info select {
   border-color: var(--sdp-cabeca-tinta);
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info .name input {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info .name input {
   font-size: 1.15em;
   font-weight: 700;
 }
 /* Raça e classe: o sistema as mostra como link num campo bege; na faixa, campo
  * branco com texto escuro, como os outros. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info .character-race,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info .character-class {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info .character-race,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info .character-class {
   background: var(--sdp-campo);
   border: 1.5px solid var(--sdp-cabeca-tinta);
   border-radius: 6px;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info .character-race a,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .header .basic-info .character-class a {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info .character-race a,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .header .basic-info .character-class a {
   color: var(--sdp-tinta);
   font-weight: 600;
 }
 
 /* O retrato padrão do Foundry é um boneco branco: sem fundo, some no papel. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sidebar .portrait img {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sidebar .portrait img {
   background: linear-gradient(160deg, var(--sdp-cabeca-a), var(--sdp-cabeca-b));
   border: 3px solid var(--sdp-tinta);
 }
 
 /* ── Atributos: sigla grande e caixa de borda preta ── */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .stats .stat-value a.stat-roll i {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .stats .stat-value a.stat-roll i {
   font-size: 0.6em;
   vertical-align: middle;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .stats .stat-value a.stat-roll {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .stats .stat-value a.stat-roll {
   font-size: 1.55em;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--sdp-tinta);
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .stats .stat-value input.system-stat,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .ca .ca-total input,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .jp input.system-jpd,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .jp input.system-jpc,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .jp input.system-jps,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .hp .hp-value:first-child input {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .stats .stat-value input.system-stat,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .ca .ca-total input,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jpd,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jpc,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jps,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .hp .hp-value:first-child input {
   border: 3px solid var(--sdp-tinta);
   border-radius: 4px;
   box-shadow: -4px 0 0 var(--sdp-tinta);
@@ -166,14 +167,14 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .hp .hp-
 }
 
 /* Títulos dos blocos (CP, BA, PV, JP…): pretos e mais pesados. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) label.font-bold {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) label.font-bold {
   color: var(--sdp-tinta);
   font-weight: 800;
 }
 
 /* ── Barras de título: pretas com o corte em diagonal do papel ── */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .tab-title,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:not(li .list) {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .tab-title,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) {
   background: var(--sdp-barra) !important;
   color: var(--sdp-barra-tinta) !important;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 10px 100%, 0 calc(100% - 10px));
@@ -182,41 +183,43 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:no
   letter-spacing: 0;
   text-shadow: none !important;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:not(li .list) > * {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) > * {
   padding-right: 4px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:not(li .list) > .range {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) > .range {
   font-size: 0.85em;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:not(li .list) * {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) * {
   text-shadow: none !important;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .list:not(li .list) * {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) * {
   color: var(--sdp-barra-tinta) !important;
 }
 
 /* ── Abas: caixa alta, a ativa sublinhada em verde-azulado ── */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) nav.tabs .item,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sheet-tabs .item {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) nav.tabs .item,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sheet-tabs .item,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) nav[class*="-tabs"] .item {
   font-family: var(--sdp-fonte);
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--sdp-tinta);
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) nav.tabs .item.active,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .sheet-tabs .item.active {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) nav.tabs .item.active,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .sheet-tabs .item.active,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) nav[class*="-tabs"] .item.active {
   color: var(--sdp-azul);
   text-decoration: none;
   border-bottom: 3px solid var(--sdp-azul);
 }
 
 /* Linhas das listas: separadas por fio verde-azulado, sem o bege. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) ol li.item,
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .item-list li {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) ol li.item,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .item-list li {
   background: transparent;
   border-bottom: 1px solid var(--sdp-azul);
 }
@@ -224,7 +227,7 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .item-li
 /* ── Botões (Rolar iniciativa, Subir de nível, os do módulo e do Star Wars SD) ──
  * O botão do Foundry é preto sobre cinza; no escuro sumia. Aqui é campo da
  * paleta com borda de destaque, e a barra no hover. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) button {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) button {
   background: var(--sdp-campo);
   color: var(--sdp-tinta);
   border: 1.5px solid var(--sdp-azul);
@@ -232,13 +235,13 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) button {
   font-family: var(--sdp-fonte);
   font-weight: 600;
 }
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) button:hover {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) button:hover {
   background: var(--sdp-barra);
   color: var(--sdp-barra-tinta);
 }
 
 /* "Arraste uma Raça" do ajudante: o sistema pinta de bege. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .instruction-text {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .instruction-text {
   background: var(--sdp-campo);
   color: var(--sdp-rotulo);
 }
@@ -246,6 +249,30 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster) .instruc
 /* No escuro, os ícones pretos do sistema (arma, dano, subir de nível) e o de
  * arma de fogo do módulo viram claros. Só esses: imagem de item escolhida pela
  * mesa e os ícones brancos do Foundry ficam como estão. */
-body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster) :is(img[src*="olddragon2e/assets/icons/"], img[src*="spacedragon/icons/arma-de-fogo"]) {
+body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(img[src*="olddragon2e/assets/icons/"], img[src*="spacedragon/icons/arma-de-fogo"]) {
   filter: invert(1);
+}
+
+/* ── Caixas de texto e listas brancas do sistema ──
+ * O OD2 pinta de branco fixo a lista de habilidades de raça e classe, o campo
+ * de Idiomas e os editores de Aparência, Personalidade, Histórico e Anotações.
+ * No claro não se notava (o papel já é branco); no escuro, o texto claro do
+ * tema sumia no branco. Aqui todas viram "campo" da paleta. */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(ol.item-list, textarea, .editor, .editor-content, prose-mirror, .heroic-action-toggle) {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) textarea {
+  border: 1.5px solid var(--sdp-azul);
+  border-radius: 6px;
+}
+
+/* Valores em código (a tabela de classe usa <code> para "+7/+1") e as dicas do
+ * Qualidade de Vida ("Arraste equipamentos…") tinham tinta escura fixa. */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) code {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .hint {
+  color: var(--sdp-rotulo);
 }
