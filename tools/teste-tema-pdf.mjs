@@ -38,8 +38,15 @@ test("tema: toda regra depende de body.sd-tema-pdf e vale só nas fichas de ator
   assert.ok(lista.length > 20, `poucas regras lidas (${lista.length})`);
   const soltas = lista.filter((s) => !/^body\.sd-tema-pdf(\.theme-dark)? /.test(s));
   assert.deepEqual(soltas, [], "regra que vale sem a opção");
-  const foraDoEscopo = lista.filter((s) => !s.includes(ESCOPO));
-  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas de ator e de item");
+  // e, desde a 1.60, o chat, o livro de regras e os compêndios DOS MÓDULOS
+  const OUTROS = [
+    ".chat-message",
+    ".journal-entry:has(.spacedragon-doc, .starwars-sd-doc)",
+    ':is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"])',
+  ];
+  const foraDoEscopo = lista.filter((s) => !s.includes(ESCOPO)
+    && !OUTROS.some((o) => s.replace(/^body\.sd-tema-pdf(\.theme-dark)? /, "").startsWith(o)));
+  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas, do chat, do livro e dos compêndios");
 });
 
 test("tema: fontes e licença no módulo, CSS no manifesto", () => {
@@ -116,6 +123,7 @@ export const PARES = [
     ["--sdp-tinta", "--sdp-papel"], ["--sdp-tinta", "--sdp-campo"], ["--sdp-barra-tinta", "--sdp-barra"], ["--sdp-azul", "--sdp-papel"],
     ["--sdp-rotulo", "--sdp-papel"], ["--sdp-cabeca-tinta", "--sdp-cabeca-a"], ["--sdp-cabeca-tinta", "--sdp-cabeca-b"],
     ["--sdp-cabeca-tinta", "--sdp-cabeca-c"],
+    ["--sdp-acerto", "--sdp-papel"], ["--sdp-erro", "--sdp-papel"],
 ];
 
 test("tema: as duas paletas com contraste de 4,5:1 nos pares que se leem", () => {

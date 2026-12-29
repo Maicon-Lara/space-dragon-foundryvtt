@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.59.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.60.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -304,6 +304,20 @@ o OD2 pinta de branco fixo (habilidades de raça e classe, Idiomas, editores de
 Detalhes, Ação Heroica do ajudante, `<code>`, dicas do QDV), que no escuro
 deixavam o texto invisível. As cores ficam todas em variáveis `--sdp-*`: o Star Wars
 SD (1.61) troca só elas, pela paleta do livro.
+Na 1.60: o chat inteiro (balão, cabeçalho, botões e dados), com os quatro
+cartões (teste do Space Dragon, automação e nave, Star Wars e o ataque do QDV)
+num desenho só e Acerto/Erro em cores próprias; o livro de regras dos dois
+módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
+diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
+(seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
+pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+**Para todos, sem a opção (1.60).** Os rótulos do cartão de ataque do QDV
+(Atacante, Alvo, D20, Total, Fórmula) perdem a sombra preta que o Foundry 13
+põe em todo `dl dt` e que os borrava no balão claro. E as fichas não estreitam
+além do ponto em que o layout do OD2 ainda cabe (personagem 820 px, ajudante
+780, nave 720, ameaça 640); antes, a 620 px, cabeçalho e CA estouravam a
+janela.
 
 **Migração 1.57.** A correção das imagens das ameaças (1.55.1) passa a entrar
 também nos compêndios do mundo que não estão trancados (os de campanha), e as

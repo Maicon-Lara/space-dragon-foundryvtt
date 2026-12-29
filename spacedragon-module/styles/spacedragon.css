@@ -413,6 +413,30 @@ body.sd-ui-nova .spacedragon-ameaca .treasure-value label { white-space: normal;
 /* Tradições de fantasia vazias na ficha de poder. */
 body.sd-ui-nova .sd-oculto { display: none !important; }
 
+/* ── O cartão de ataque do QDV: rótulos legíveis (1.60) ────────────────────
+ * O cartão (.od2ca-card) usa <dl>, e o Foundry 13 tem uma regra geral
+ * `dl dt` que pinta o rótulo em cor clara com sombra preta (1px 1px), feita
+ * para fundo escuro. No balão claro do chat, Atacante/Alvo/D20/Total/Fórmula
+ * saíam em texto claro com sombra preta: borrados. Vale para todos, com ou sem
+ * o tema: é legibilidade, não estilo. */
+.chat-message .od2ca-card dt {
+  color: inherit;
+  text-shadow: none;
+}
+
+/* ── Largura mínima das fichas (1.60) ──────────────────────────────────────
+ * O layout do OD2 não cabe abaixo de certa largura: cabeçalho, CA e BA
+ * estouram a janela (medido na mesa, 620 px). A janela abre larga o bastante;
+ * isto só impede de estreitá-la além do ponto em que ainda cabe. Vale para
+ * todos (body.sd-ui-nova entra sempre desde a 1.56); voltar é reinstalar a
+ * 1.59.0.
+ * Mínimos medidos com o tema desligado (o pior caso); em tela menor que
+ * isso, cede à largura da tela. */
+body.sd-ui-nova .olddragon2e.sheet.character { min-width: min(820px, 100%); }
+body.sd-ui-nova .olddragon2e.sheet.character.spacedragon-nave-pc { min-width: min(720px, 100%); }
+body.sd-ui-nova .olddragon2e.sheet.retainer { min-width: min(780px, 100%); }
+body.sd-ui-nova .olddragon2e.sheet.monster { min-width: min(640px, 100%); }
+
 
 /* Ficha de Ameaça: o painel do bloco do livro (atributos, RM, RD) na barra
  * lateral e o nome científico no cabeçalho. Ver module/ameaca.js. O mesmo

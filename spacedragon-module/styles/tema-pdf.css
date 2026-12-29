@@ -24,7 +24,10 @@
 /* A paleta. Tudo o que tem cor no tema lê uma destas variáveis: outro módulo
  * (o Star Wars SD) troca a paleta redefinindo só elas, com um seletor mais
  * específico, sem repetir regra nenhuma. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item),
+body.sd-tema-pdf .chat-message,
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc),
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) {
   --sdp-tinta: #161616;          /* texto, caixas pretas e barras de título */
   --sdp-barra: #161616;          /* fundo das barras de título */
   --sdp-barra-tinta: #ffffff;    /* texto sobre as barras */
@@ -37,6 +40,8 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
   --sdp-papel: #ffffff;
   --sdp-fundo: #f2f4f3;
   --sdp-campo: #ffffff;
+  --sdp-acerto: #16713a;         /* Acerto no chat */
+  --sdp-erro: #9b2430;           /* Erro no chat */
   --sdp-fonte: "SD Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
 }
 
@@ -45,7 +50,10 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
  * escuro). A ficha do OD2 é ApplicationV1, que o Foundry 13 marca sempre como
  * clara; por isso a pista é o <body>, e não a janela.
  * No escuro a "tinta" vira texto claro e as barras ganham fundo próprio. */
-body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster, .item) {
+body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster, .item),
+body.sd-tema-pdf.theme-dark .chat-message,
+body.sd-tema-pdf.theme-dark .journal-entry:has(.spacedragon-doc, .starwars-sd-doc),
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]).theme-dark {
   --sdp-tinta: #e6ebe8;
   --sdp-barra: #24596a;
   --sdp-barra-tinta: #ffffff;
@@ -58,6 +66,8 @@ body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monste
   --sdp-papel: #14191a;
   --sdp-fundo: #0d1011;
   --sdp-campo: #1c2325;
+  --sdp-acerto: #5fd38a;
+  --sdp-erro: #ff7a7a;
 }
 
 /* ── Base: papel branco e fonte condensada ── */
@@ -275,4 +285,291 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) c
 }
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .hint {
   color: var(--sdp-rotulo);
+}
+
+/* ── O chat (1.60) ──────────────────────────────────────────────────────────
+ * Com o tema, a mensagem inteira segue a paleta (o balão do Foundry é claro
+ * mesmo com a interface escura, e o cartão escuro dentro dele ficava um
+ * remendo). O cartão de ataque do QDV (.od2ca-card) ganha o título em barra
+ * e os rótulos em caixa alta; Acerto e Erro, cores próprias que se leem no
+ * claro e no escuro. */
+body.sd-tema-pdf .chat-message {
+  background: var(--sdp-papel);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-barra);
+  font-family: var(--sdp-fonte);
+}
+body.sd-tema-pdf .chat-message .message-header,
+body.sd-tema-pdf .chat-message .message-header :is(.message-sender, .message-timestamp, .flavor-text, a) {
+  color: var(--sdp-rotulo);
+}
+body.sd-tema-pdf .chat-message .message-header .message-sender {
+  color: var(--sdp-tinta);
+  font-weight: 700;
+}
+body.sd-tema-pdf .chat-message .od2ca-card .od2ca-title {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 8px 100%, 0 calc(100% - 8px));
+  padding: 3px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.sd-tema-pdf .chat-message .od2ca-card .od2ca-title strong {
+  color: var(--sdp-barra-tinta);
+}
+body.sd-tema-pdf .chat-message .od2ca-card .od2ca-hit {
+  color: var(--sdp-acerto);
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .od2ca-card .od2ca-miss {
+  color: var(--sdp-erro);
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .od2ca-card dl {
+  border-top: 1px solid var(--sdp-azul);
+  padding-top: 4px;
+}
+body.sd-tema-pdf .chat-message .od2ca-card dt {
+  color: var(--sdp-rotulo);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+  align-self: center;
+}
+body.sd-tema-pdf .chat-message .od2ca-card dd {
+  color: var(--sdp-tinta);
+  font-weight: 600;
+}
+body.sd-tema-pdf .chat-message :is(.dice-roll .dice-total, .dice-formula) {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .chat-message button {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+  font-family: var(--sdp-fonte);
+}
+
+/* ── Letras pequenas (pendência 7 da revisão de UX, 1.60) ──────────────────
+ * O módulo tinha 18 tamanhos de fonte, alguns de 9,5 e 10 px: ilegíveis na
+ * mesa. Com o tema, nada nas fichas fica abaixo de 12 px (e os rótulos
+ * minúsculos do OD2, "M. FOR", "CLASSE", ficam em 11 px). A fonte condensada
+ * do tema é estreita: o ganho de altura não empurra o layout. */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.sd-ordem-dica, .sd-iniciativa-dica, .sd-mutacao-ajuste, .camada-nota, .conves-rotulo, .sd-custo, .sd-usar, .sd-ordem-cabeca, .sd-ordem-acao, .sd-ordem-declarar, .sd-iniciativa-rolar, .sd-ameaca-zeros, .sd-premio-vilao, .sw-comodo-estado, .guia-nota, .voo-rotulo, .voo-tanque, .voo-avisos, .tripulacao-nota, .posto-faz, .posto-aviso, .posto-acoes, .sw-posto-acao, .sw-fim-rodada, .camada-sobra, .energia-destino, .relogio, .camada-lista, .camada-resumo, .cine-tensao) {
+  font-size: 12px;
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.sd-usar-item, .sd-painel-cine button, .sd-meu-posto button) {
+  font-size: 12px !important;
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .text-2xs {
+  font-size: 11px;
+}
+
+/* ── Os quatro cartões do chat num estilo só (pendência 6, 1.60) ────────────
+ * A mesa via quatro desenhos: o teste do Space Dragon (.sd-teste), os
+ * cartões de automação e de nave (.spacedragon-cartao), os do Star Wars SD
+ * (.sw-cartao) e o de ataque do QDV (.od2ca-card). Com o tema, todos seguem a
+ * mesma receita: título em barra, resultado em destaque, Sucesso/Acerto e
+ * Falha/Erro com as cores da paleta, notas em tom de rótulo com fio acima. */
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao) :is(.title, h4) {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 8px 100%, 0 calc(100% - 8px));
+  margin: 0 0 4px;
+  padding: 3px 8px;
+  border: none;
+  font-family: var(--sdp-fonte);
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao, .od2ca-card) .result {
+  color: var(--sdp-tinta);
+  font-weight: 600;
+}
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao, .od2ca-card) :is(.success, .sucesso) {
+  color: var(--sdp-acerto);
+}
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao, .od2ca-card) :is(.failure, .falha) {
+  color: var(--sdp-erro);
+}
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao) :is(.sd-nota, .nota-casa) {
+  color: var(--sdp-rotulo);
+  border-top: 1px solid var(--sdp-azul);
+  opacity: 1;
+}
+body.sd-tema-pdf .chat-message :is(.sd-teste, .spacedragon-cartao, .sw-cartao) :is(ul, ol) li::marker {
+  color: var(--sdp-azul);
+}
+
+/* ── O livro de regras (parte 3, 1.60) ──────────────────────────────────────
+ * Só a janela que mostra um livro dos módulos (as páginas vêm dentro de
+ * .spacedragon-doc ou .starwars-sd-doc): os diários do Mestre não mudam. O
+ * livro troca o pergaminho pelo papel da ficha, os títulos ganham a barra e
+ * a fonte condensada, e a tabela, o cabeçalho escuro da impressa. */
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.journal-entry-content, .journal-entry-pages, .journal-entry-page) {
+  background: var(--sdp-papel);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-sidebar {
+  background: var(--sdp-fundo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-sidebar :is(a, .page-heading, .page-title, .heading-link, li) {
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-sidebar :is(.active, .active > .page-heading, .active a) {
+  color: var(--sdp-azul);
+  font-weight: 700;
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-page-header :is(h1, h2, h3, h4) {
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-weight: 800;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) :is(p, li, td, dd, dt, span) {
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) :is(strong, b) {
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) h1 {
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) h2 {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 9px 100%, 0 calc(100% - 9px));
+  padding: 3px 10px;
+  border: none;
+  font-family: var(--sdp-fonte);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) :is(h3, h4) {
+  color: var(--sdp-azul);
+  font-family: var(--sdp-fonte);
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) table {
+  background: var(--sdp-papel);
+  border: 1.5px solid var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) th {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  font-family: var(--sdp-fonte);
+  text-transform: uppercase;
+  text-shadow: none;
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) tr:nth-child(even) td {
+  background: var(--sdp-fundo);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) tr:nth-child(odd) td {
+  background: var(--sdp-papel);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) :is(blockquote, .spacedragon-aviso) {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+  border-left: 5px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) code {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) a {
+  color: var(--sdp-azul);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) .abertura .n {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  border-color: var(--sdp-barra);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) :is(.spacedragon-doc, .starwars-sd-doc) .abertura .epigrafe {
+  color: var(--sdp-rotulo);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-header input.title {
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-sidebar search input {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc) .journal-sidebar search input::placeholder {
+  color: var(--sdp-rotulo);
+}
+
+/* ── As janelas do compêndio (parte 4, 1.60) ────────────────────────────────
+ * Só os pacotes dos dois módulos (id compendium-spacedragon_* e
+ * compendium-starwars-sd_*). Essa janela segue o tema da INTERFACE do
+ * Foundry, não o das janelas: ela mesma traz theme-dark ou theme-light, e a
+ * paleta escura vale pela classe dela. As cores das pastas ficam: foram
+ * escolhidas pelo Mestre e ajudam a achar a seção. */
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .window-content {
+  background: var(--sdp-fundo);
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .directory-header search input {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+  font-family: var(--sdp-fonte);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .folder-header {
+  font-family: var(--sdp-fonte);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .directory-item.entry {
+  background: var(--sdp-papel);
+  border-bottom: 1px solid var(--sdp-campo);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .directory-item.entry:hover {
+  background: var(--sdp-campo);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .directory-item.entry .entry-name {
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: none;
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .directory-item.entry .thumbnail {
+  border: 1.5px solid var(--sdp-azul);
+  background: var(--sdp-campo);
+}
+/* Pasta sem cor própria ganha a barra; as coloridas mantêm a do Mestre, que
+ * vem no style da linha e vence esta regra. */
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .folder-header {
+  background-color: var(--sdp-barra);
+}
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) .folder-header :is(.folder-name, i) {
+  color: var(--sdp-barra-tinta);
+}
+/* Os ícones do sistema e do módulo são traço preto: no escuro, invertidos,
+ * como nas fichas. Retratos (png, webp) ficam como estão. */
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]).theme-dark .thumbnail[src$=".svg"] {
+  filter: invert(1) hue-rotate(180deg);
+  background: transparent;
 }
