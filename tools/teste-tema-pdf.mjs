@@ -13,18 +13,34 @@ const css = fs.readFileSync(path.join(MODULO, "styles", "tema-pdf.css"), "utf8")
 /** Seletores de cada regra, sem comentários nem @font-face. */
 function seletores(texto) {
   const limpo = texto.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face\s*\{[^}]*\}/g, "");
-  return [...limpo.matchAll(/([^{}]+)\{[^}]*\}/g)].flatMap((m) => m[1].split(",").map((s) => s.trim()).filter(Boolean));
+  return [...limpo.matchAll(/([^{}]+)\{[^}]*\}/g)].flatMap((m) => separar(m[1]));
 }
 
-test("tema: toda regra depende de body.sd-tema-pdf e fica fora da nave", () => {
+/** Separa uma lista de seletores pelas vírgulas de fora dos parênteses. */
+function separar(lista) {
+  const partes = [];
+  let nivel = 0;
+  let atual = "";
+  for (const ch of lista) {
+    if (ch === "(") nivel += 1;
+    if (ch === ")") nivel -= 1;
+    if (ch === "," && nivel === 0) { partes.push(atual); atual = ""; } else atual += ch;
+  }
+  partes.push(atual);
+  return partes.map((x) => x.trim()).filter(Boolean);
+}
+
+// Desde o pedido da mesa (1.58): toda ficha de ator, nenhuma de item.
+const ESCOPO = ".olddragon2e.sheet:is(.character, .retainer, .monster)";
+
+test("tema: toda regra depende de body.sd-tema-pdf e vale só nas fichas de ator", () => {
   const lista = seletores(css);
   assert.ok(lista.length > 20, `poucas regras lidas (${lista.length})`);
-  const soltas = lista.filter((s) => !s.startsWith("body.sd-tema-pdf "));
+  const soltas = lista.filter((s) => !/^body\.sd-tema-pdf(\.theme-dark)? /.test(s));
   assert.deepEqual(soltas, [], "regra que vale sem a opção");
-  const naNave = lista.filter((s) => !/:not\(\.spacedragon-nave-pc\)/.test(s));
-  assert.deepEqual(naNave, [], "regra que alcança a Ficha de Nave");
-  const foraDaFicha = lista.filter((s) => !/\.spacedragon-ficha/.test(s));
-  assert.deepEqual(foraDaFicha, [], "regra fora da ficha de personagem");
+  const foraDoEscopo = lista.filter((s) => !s.includes(ESCOPO));
+  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas de ator");
+  assert.ok(!/\.item\b(?![-\w])/.test(lista.filter((s) => /\.sheet\.item/.test(s)).join(" ")), "regra em ficha de item");
 });
 
 test("tema: fontes e licença no módulo, CSS no manifesto", () => {
@@ -64,11 +80,28 @@ test("tema: opção do navegador, desligada, e a classe entra e sai do <body>", 
 
 // Uma cor fixa fora da paleta escaparia de quem troca a paleta (o Star Wars SD)
 // e do cálculo de contraste abaixo.
-test("tema: nenhuma cor fixa fora do bloco da paleta", () => {
-  const semComentario = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const inicio = semComentario.indexOf("--sdp-fonte");
-  const fixas = semComentario.slice(semComentario.indexOf("}", inicio)).match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g) ?? [];
+/** Os blocos de paleta: regras que só declaram variáveis --sdp-*. */
+function paletas(texto) {
+  const limpo = texto.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face\s*\{[^}]*\}/g, "");
+  return [...limpo.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter((m) => m[2].split(";").map((d) => d.trim()).filter(Boolean).every((d) => d.startsWith("--sdp-")))
+    .map((m) => ({ seletor: m[1].trim(), cores: Object.fromEntries([...m[2].matchAll(/(--sdp-[a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((x) => [x[1], x[2]])) }));
+}
+
+test("tema: nenhuma cor fixa fora dos blocos de paleta", () => {
+  const limpo = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face\s*\{[^}]*\}/g, "");
+  const resto = [...limpo.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((m) => !m[2].split(";").map((d) => d.trim()).filter(Boolean).every((d) => d.startsWith("--sdp-")));
+  const fixas = resto.flatMap((m) => m[2].match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g) ?? []);
   assert.deepEqual(fixas, []);
+});
+
+test("tema: há uma paleta clara e uma escura, e a escura segue o theme-dark do Foundry", () => {
+  const p = paletas(css);
+  assert.equal(p.length, 2, p.map((x) => x.seletor).join(" | "));
+  assert.ok(!/theme-dark/.test(p[0].seletor));
+  assert.match(p[1].seletor, /^body\.sd-tema-pdf\.theme-dark /);
+  const faltam = Object.keys(p[0].cores).filter((k) => !(k in p[1].cores));
+  assert.deepEqual(faltam, [], "cor da paleta clara sem par no escuro");
 });
 
 function luminancia(hex) {
@@ -80,15 +113,17 @@ function contraste(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 
-test("tema: paleta com contraste de 4,5:1 nos pares que se leem", () => {
-  const paleta = Object.fromEntries([...css.matchAll(/(--sdp-[a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
-  const pares = [
-    ["--sdp-tinta", "--sdp-papel"], ["--sdp-barra-tinta", "--sdp-tinta"], ["--sdp-azul", "--sdp-papel"],
+export const PARES = [
+    ["--sdp-tinta", "--sdp-papel"], ["--sdp-tinta", "--sdp-campo"], ["--sdp-barra-tinta", "--sdp-barra"], ["--sdp-azul", "--sdp-papel"],
     ["--sdp-rotulo", "--sdp-papel"], ["--sdp-cabeca-tinta", "--sdp-cabeca-a"], ["--sdp-cabeca-tinta", "--sdp-cabeca-b"],
     ["--sdp-cabeca-tinta", "--sdp-cabeca-c"],
-  ];
-  for (const [t, f] of pares) {
-    const r = contraste(paleta[t], paleta[f]);
-    assert.ok(r >= 4.5, `${t} sobre ${f}: ${r.toFixed(2)}:1`);
+];
+
+test("tema: as duas paletas com contraste de 4,5:1 nos pares que se leem", () => {
+  for (const { seletor, cores } of paletas(css)) {
+    for (const [t, f] of PARES) {
+      const r = contraste(cores[t], cores[f]);
+      assert.ok(r >= 4.5, `${/theme-dark/.test(seletor) ? "escuro" : "claro"}: ${t} sobre ${f}: ${r.toFixed(2)}:1`);
+    }
   }
 });
