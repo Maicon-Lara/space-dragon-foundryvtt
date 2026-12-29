@@ -101,6 +101,15 @@ export const automacaoDeItensLigada = () => regraDeNave("automacaoDeItens");
 export const automacaoDeArmasLigada = () => regraDeNave("automacaoDeArmas");
 export const alcanceAutomaticoLigado = () => regraDeNave("alcanceAutomatico");
 
+/** A interface nova em teste (interface-nova.js): opção do navegador, desligada por padrão. */
+export function interfaceNovaLigada() {
+  try {
+    return globalThis.game?.settings?.get?.(ID, "interfaceNova") === true;
+  } catch {
+    return false;
+  }
+}
+
 export function multiplicadorDeDano() {
   try {
     const v = Number(globalThis.game?.settings?.get?.(ID, "naveMultiplicadorDano"));

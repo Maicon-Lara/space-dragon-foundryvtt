@@ -541,5 +541,5 @@ export const LANG_PADRAO = {
   "spacedragon.bau.semPermissao": "Você precisa ser Proprietário das duas fichas para mover o item.",
   "spacedragon.bau.semFicha": "Você não tem ficha de personagem para pegar ou depositar créditos.",
   "spacedragon.opcao.interfaceNova.nome": "Interface nova (em teste)",
-  "spacedragon.opcao.interfaceNova.dica": "Só neste navegador. Liga as melhorias de tela que ainda estão em teste: poderes com Grandeza em vez de Arcana/Divina, valores em CR, cabeçalho da ficha sem texto cortado. Desligue para voltar à ficha de sempre."
+  "spacedragon.opcao.interfaceNova.dica": "Só neste navegador. Liga as melhorias de tela que ainda estão em teste: poderes com Grandeza em vez de Arcana/Divina, valores em CR, cabeçalho da ficha sem texto cortado, janela de teste mais estreita e fichas de item maiores. Desligue para voltar à ficha de sempre."
 };

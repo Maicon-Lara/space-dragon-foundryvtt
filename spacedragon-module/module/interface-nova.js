@@ -24,20 +24,20 @@
  * 2. Arruma o cabeçalho: Movimento, XP e PV dividem a linha sem cortar o
  *    "PV | Pontos de Vida", e a classe mostra o nome inteiro (o sistema corta
  *    com "..." no próprio texto; aqui o corte é do CSS, com o nome no balão).
+ * 3. (1.53) Janela de teste com largura fixa, sem a nota "(campo inteligencia
+ *    da ficha)" nos rótulos: a ficha já mostra CIE, INT e COM (testes.js).
+ * 5. (1.53) Ficha de item abre maior na primeira vez (640 × 600 em vez de
+ *    530 × 340, onde a descrição não cabia). Se o jogador redimensionar, o
+ *    tamanho dele fica: só a abertura muda.
  */
 
 import { ehFichaSD } from "./ficha.js";
+import { interfaceNovaLigada } from "./opcoes.js";
 
 const ID = "spacedragon";
 const CLASSE = "sd-ui-nova";
 
-export function interfaceNovaLigada() {
-  try {
-    return globalThis.game?.settings?.get?.(ID, "interfaceNova") === true;
-  } catch {
-    return false;
-  }
-}
+export { interfaceNovaLigada };
 
 function aplicarNoCorpo() {
   globalThis.document?.body?.classList?.toggle(CLASSE, interfaceNovaLigada());
@@ -126,10 +126,27 @@ export function ajustarFichaDePoder(app, elemento) {
   }
 }
 
+export const TAMANHO_DO_ITEM = { width: 640, height: 600 };
+
+/** Abre a ficha de item maior, só na primeira vez que ela é desenhada. */
+export function ajustarTamanhoDoItem(app) {
+  try {
+    if (!interfaceNovaLigada() || !app || app._sdTamanhoNovo) return;
+    app._sdTamanhoNovo = true;
+    const atual = app.position ?? {};
+    const largura = Math.max(Number(atual.width) || 0, TAMANHO_DO_ITEM.width);
+    const altura = Math.max(Number(atual.height) || 0, TAMANHO_DO_ITEM.height);
+    if (largura !== atual.width || altura !== atual.height) app.setPosition?.({ width: largura, height: altura });
+  } catch (e) {
+    console.warn(`${ID} | interface nova: tamanho da ficha de item`, e);
+  }
+}
+
 export function ligarInterfaceNova() {
   aplicarNoCorpo();
   // Depois dos rótulos (passo anterior no ready): eles também mexem na aba de Poderes.
   Hooks.on("renderOD2CharacterSheet", ajustarFichaDePersonagem);
   Hooks.on("renderOD2ItemSheet", ajustarFichaDePoder);
+  Hooks.on("renderOD2ItemSheet", ajustarTamanhoDoItem);
   console.log(`${ID} | interface nova (teste): ${interfaceNovaLigada() ? "LIGADA neste navegador" : "desligada"}`);
 }

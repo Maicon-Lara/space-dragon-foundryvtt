@@ -13,7 +13,7 @@ globalThis.game = { settings: { get: (m, k) => (m === "spacedragon" && k === "in
 const classes = new Set();
 globalThis.document = { body: { classList: { toggle: (c, v) => (v ? classes.add(c) : classes.delete(c)) } } };
 
-const { ajustarFichaDePersonagem, ajustarFichaDePoder, ligarInterfaceNova } = await import("../spacedragon-module/module/interface-nova.js");
+const { ajustarFichaDePersonagem, ajustarFichaDePoder, ajustarTamanhoDoItem, ligarInterfaceNova } = await import("../spacedragon-module/module/interface-nova.js");
 
 // ── Um DOM de mentira, só com o que o código toca ──
 const texto = (t) => ({ nodeType: 3, textContent: t });
@@ -66,6 +66,9 @@ assert.ok(ganchos.renderOD2CharacterSheet?.length && ganchos.renderOD2ItemSheet?
   ajustarFichaDePoder({ item: p.item }, p.raiz);
   assert.equal(p.arcana.textContent, "Arcana");
   assert.equal(p.tradicoes.divine.cls.size, 0);
+  const janela = { position: { width: 530, height: 340 }, setPosition(p) { Object.assign(this.position, p); } };
+  ajustarTamanhoDoItem(janela);
+  assert.deepEqual(janela.position, { width: 530, height: 340 }, "desligada, a ficha de item abre do tamanho de sempre");
 }
 
 // ── Ligada ──
@@ -104,6 +107,20 @@ assert.ok(classes.has("sd-ui-nova"));
   const r = fichaDePoder({ arcane: 4 });
   ajustarFichaDePoder({ item: { ...r.item, type: "weapon" } }, r.raiz);
   assert.equal(r.arcana.textContent, "Arcana");
+}
+
+{
+  const janela = { position: { width: 530, height: 340 }, setPosition(p) { Object.assign(this.position, p); } };
+  ajustarTamanhoDoItem(janela);
+  assert.deepEqual(janela.position, { width: 640, height: 600 });
+  // O jogador redimensiona; o próximo desenho não desfaz.
+  janela.setPosition({ width: 500, height: 400 });
+  ajustarTamanhoDoItem(janela);
+  assert.deepEqual(janela.position, { width: 500, height: 400 });
+  // Janela que já abre maior não encolhe.
+  const grande = { position: { width: 800, height: 700 }, setPosition(p) { Object.assign(this.position, p); } };
+  ajustarTamanhoDoItem(grande);
+  assert.deepEqual(grande.position, { width: 800, height: 700 });
 }
 
 console.log("Interface nova · desligada não muda nada; ligada troca rótulos de fantasia, CR, nome inteiro da classe e esconde tradições vazias.");

@@ -33,6 +33,7 @@ import {
   PROGRESSAO, ATRIBUTO, ROTULO_COLUNA, TESTES,
 } from "./dados.js";
 import { t as txt } from "./i18n.js";
+import { interfaceNovaLigada } from "./opcoes.js";
 import { atributoEfetivo } from "./mutacoes.js";
 import { chassiDe, celulaDe, progressaoDe } from "./chassi.js";
 
@@ -236,7 +237,7 @@ export async function rolar(chave, ctx, { ator = null, publico = true } = {}) {
 //
 // DialogV2 com queda para o Dialog antigo: o módulo declara compatibilidade
 // 13–14, e sobreviver a um mundo mais velho não custa nada.
-async function pergunta({ titulo, conteudo, rotuloOk }) {
+async function pergunta({ titulo, conteudo, rotuloOk, largura = null }) {
   // O global FormDataExtended sai na v15. O caminho novo existe desde a v13.
   const FDE = foundry.applications?.ux?.FormDataExtended ?? globalThis.FormDataExtended;
   const colhe = (form) => (form ? new FDE(form).object : null);
@@ -244,6 +245,7 @@ async function pergunta({ titulo, conteudo, rotuloOk }) {
   if (V2) {
     return V2.wait({
       window: { title: titulo },
+      ...(largura ? { position: { width: largura } } : {}),
       content: conteudo,
       buttons: [
         { action: "ok", label: rotuloOk, default: true, callback: (_e, botao) => colhe(botao.form) },
@@ -308,10 +310,13 @@ export async function abrirTeste(chave = null, alvo = null, { secreto = false } 
   // deixá-los à vista custa três campos e ganha que o jogador veja o que está
   // em jogo antes de escolher.
   const usados = [...new Set(TESTES.flatMap(atributosDe))];
+  const nova = interfaceNovaLigada();
   const campos = usados.map((a) => {
     const v = atributoDe(ator, a) ?? "";
     const campo = CAMPO_NA_FICHA[a];
-    const dica = campo === a ? "" : ` <em>(campo ${campo} da ficha)</em>`;
+    // A nota do campo é para quem conhece a ficha por dentro; a interface
+    // nova tira, porque a ficha já mostra CIE, INT e COM.
+    const dica = campo === a || nova ? "" : ` <em>(campo ${campo} da ficha)</em>`;
     return `<div class="form-group"><label>${NOME_ATRIBUTO[a]}${dica}</label>` +
            `<input type="number" name="attr_${a}" value="${v}" min="1" max="29"></div>`;
   }).join("");
@@ -348,6 +353,7 @@ ${espec}
     titulo: secreto ? "Teste secreto — Space Dragon" : "Teste de porcentagem — Space Dragon",
     conteudo,
     rotuloOk: "Rolar",
+    largura: nova ? 520 : null,
   });
   if (!r) return null;
 
