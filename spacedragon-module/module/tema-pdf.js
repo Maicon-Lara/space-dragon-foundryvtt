@@ -4,8 +4,9 @@
  * styles/tema-pdf.css, sob `body.sd-tema-pdf`; aqui só se registra a opção e
  * se põe ou tira a classe do <body>.
  *
- * Opção do navegador (scope client), desligada por padrão: quem não liga não
- * vê diferença nenhuma, e desligar volta à ficha de sempre na hora, sem F5.
+ * Opção do Mestre (scope world) desde a 1.64, desligada por padrão: ligada,
+ * vale para todos; desligar volta à ficha de sempre na hora, sem F5 (o
+ * onChange roda em todos os clientes).
  */
 
 const ID = "spacedragon";
@@ -31,7 +32,9 @@ export function registrarTemaPdf(aoMudar = () => {}) {
   globalThis.game.settings.register(ID, "temaPdf", {
     name: "spacedragon.opcao.temaPdf.nome",
     hint: "spacedragon.opcao.temaPdf.dica",
-    scope: "client",
+    // Do mundo desde a 1.64: o Mestre liga uma vez e vale para todos. Antes era
+    // por navegador (client), e cada jogador tinha de ligar a sua.
+    scope: "world",
     config: true,
     type: Boolean,
     default: false,

@@ -71,7 +71,7 @@ test("tema: opção do navegador, desligada, e a classe entra e sai do <body>", 
   const { registrarTemaPdf, aplicarTemaPdf, temaPdfLigado, CLASSE_TEMA } = await import("../spacedragon-module/module/tema-pdf.js");
   registrarTemaPdf();
   const op = registradas["spacedragon.temaPdf"];
-  assert.equal(op.scope, "client");
+  assert.equal(op.scope, "world", "opção do Mestre desde a 1.64");
   assert.equal(op.default, false);
   assert.equal(temaPdfLigado(), false);
   aplicarTemaPdf();
