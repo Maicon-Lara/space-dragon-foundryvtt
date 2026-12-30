@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.62.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.63.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -311,6 +311,15 @@ módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
 diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
 (seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
 pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+**Cartão de ataque e de dano mais limpo (1.63, com o tema).** O cartão do QDV
+repetia o resultado três vezes e empilhava cinco rótulos. Com o tema ligado, o
+topo dele é redesenhado na exibição (`module/cartao-compacto.js`), no estilo
+do cartão do Tormenta 20 que a mesa mostrou: a arma com a imagem, o alvo
+numa linha, a seção com losango e fio, a fórmula numa pílula, o total grande
+numa barra com Acerto/Erro na cor da paleta, e o resto (d20 natural,
+alcance, tipo de dano) numa linha miúda. A mensagem gravada não muda; crítico
+e botões ficam embaixo, como estavam.
 
 **Níveis 16 a 20 (1.62).** O seletor ia ao 20º desde cedo, mas do 16º em
 diante a ficha mostrava BA 0 e JP 0, e no 15º o XP do próximo nível vinha 0. O

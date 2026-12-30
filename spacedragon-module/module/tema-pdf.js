@@ -27,7 +27,7 @@ export function aplicarTemaPdf(ligado = temaPdfLigado()) {
   else corpo.classList.remove(CLASSE_TEMA);
 }
 
-export function registrarTemaPdf() {
+export function registrarTemaPdf(aoMudar = () => {}) {
   globalThis.game.settings.register(ID, "temaPdf", {
     name: "spacedragon.opcao.temaPdf.nome",
     hint: "spacedragon.opcao.temaPdf.dica",
@@ -35,6 +35,6 @@ export function registrarTemaPdf() {
     config: true,
     type: Boolean,
     default: false,
-    onChange: (valor) => aplicarTemaPdf(valor === true),
+    onChange: (valor) => { aplicarTemaPdf(valor === true); aoMudar(valor === true); },
   });
 }

@@ -573,3 +573,131 @@ body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-
   filter: invert(1) hue-rotate(180deg);
   background: transparent;
 }
+
+/* ── O cartão compacto do QDV (1.63) ────────────────────────────────────────
+ * module/cartao-compacto.js troca, só na exibição, o topo do cartão de ataque
+ * e de dano: a arma com a imagem, o alvo, a seção com o fio, a fórmula em
+ * pílula e o total grande numa barra. O cabeçalho deixa de repetir
+ * "Ataque: Erro", que agora está na barra. */
+body.sd-tema-pdf .chat-message.sd-cc-msg .message-header .flavor-text {
+  display: none;
+}
+body.sd-tema-pdf .chat-message .sd-cc {
+  display: grid;
+  gap: 6px;
+}
+body.sd-tema-pdf .chat-message .sd-cc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.sd-tema-pdf .chat-message .sd-cc-item img {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--sdp-azul);
+  border-radius: 3px;
+  background: var(--sdp-campo);
+  object-fit: contain;
+}
+body.sd-tema-pdf.theme-dark .chat-message .sd-cc-item img[src$=".svg"] {
+  filter: invert(1) hue-rotate(180deg);
+  background: transparent;
+}
+body.sd-tema-pdf .chat-message .sd-cc-nome {
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .sd-cc-alvo {
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .chat-message :is(.sd-cc-alvo, .sd-cc-extras) .sd-cc-rotulo {
+  color: var(--sdp-rotulo);
+  font-family: var(--sdp-fonte);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .sd-cc-secao {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .sd-cc-secao::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  background: var(--sdp-azul);
+  transform: rotate(45deg);
+}
+body.sd-tema-pdf .chat-message .sd-cc-secao::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--sdp-azul);
+}
+body.sd-tema-pdf .chat-message .sd-cc-formula {
+  justify-self: center;
+  padding: 1px 12px;
+  border: 1px solid var(--sdp-azul);
+  border-radius: 4px;
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-weight: 600;
+}
+body.sd-tema-pdf .chat-message .sd-cc-total {
+  --sd-cc-cor: var(--sdp-azul);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
+  border: 1px solid var(--sd-cc-cor);
+  border-left: 6px solid var(--sd-cc-cor);
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sd-cc-cor) 28%, var(--sdp-campo)), var(--sdp-campo) 65%);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .chat-message .sd-cc-total.sd-cc-acerto { --sd-cc-cor: var(--sdp-acerto); }
+body.sd-tema-pdf .chat-message .sd-cc-total.sd-cc-erro { --sd-cc-cor: var(--sdp-erro); }
+body.sd-tema-pdf .chat-message .sd-cc-valor {
+  font-family: var(--sdp-fonte);
+  font-size: 2.1em;
+  font-weight: 800;
+  line-height: 1;
+}
+body.sd-tema-pdf .chat-message .sd-cc-res {
+  position: absolute;
+  right: 8px;
+  color: var(--sd-cc-cor);
+  font-family: var(--sdp-fonte);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .chat-message .sd-cc-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sdp-tinta);
+  font-size: 0.9em;
+}
+body.sd-tema-pdf .chat-message .od2ca-card > button {
+  width: 100%;
+  margin: 2px 0 0;
+}

@@ -1,0 +1,70 @@
+// Teste do cartão compacto do QDV (1.63).
+// Uso: node tools/teste-cartao-compacto.mjs
+import assert from "node:assert/strict";
+
+const { lerCartao, montarCartao } = await import("../spacedragon-module/module/cartao-compacto.js");
+
+// O HTML como o QDV 0.10.69 grava (sendAttackResultMessage / sendDamageMessage),
+// já com a linha de alcance que o Space Dragon acrescenta.
+const ataque = (res, cls, extra = "") => `
+    <div class="od2ca-card">
+      <div class="od2ca-title">Ataque com <strong>Pistola Blaster &amp; Cia</strong></div>
+      <div class="${cls}">${res}</div>
+      <dl>
+        <dt>Atacante</dt><dd>Talik Secura</dd>
+        <dt>Alvo</dt><dd>Stormtrooper</dd>
+        <dt>D20</dt><dd>7</dd>
+        <dt>Total</dt><dd>9</dd>
+        ${extra}
+        <dt>Formula</dt><dd>1d20 + 2</dd>
+      <dt>Alcance</dt><dd class="sd-alcance">curta (30 m) −2</dd></dl>
+      ${cls === "od2ca-hit" ? `<div class="od2ca-critical"><div class="od2ca-title">Acerto Critico</div><dl><dt>Regra</dt><dd>x2</dd><dt>Total</dt><dd>99</dd></dl></div>` : ""}
+    </div>`;
+
+const erro = lerCartao(ataque("Erro", "od2ca-miss"));
+assert.equal(erro.tipo, "ataque");
+assert.equal(erro.secao, "Ataque");
+assert.equal(erro.item, "Pistola Blaster &amp; Cia", "o nome continua com o escape do QDV");
+assert.equal(erro.alvo, "Stormtrooper");
+assert.equal(erro.formula, "1d20 + 2");
+assert.equal(erro.total, "9");
+assert.deepEqual(erro.resultado, { texto: "Erro", tom: "erro" });
+assert.deepEqual(erro.extras, [["D20", "7"], ["Alcance", "curta (30 m) −2"]], "Atacante sai; o resto fica miúdo");
+
+const acerto = lerCartao(ataque("Acerto", "od2ca-hit", "<dt>Tipo de dano</dt><dd>Energia</dd>"));
+assert.deepEqual(acerto.resultado, { texto: "Acerto", tom: "acerto" });
+assert.equal(acerto.total, "9", "o Total do crítico (outra <dl>) não é confundido");
+assert.deepEqual(acerto.extras.map(([r]) => r), ["D20", "Tipo de dano", "Alcance"]);
+
+const semAlvo = lerCartao(`<div class="od2ca-card"><div class="od2ca-title">Ataque com <strong>Faca</strong></div><div class="">Rolagem de ataque</div><dl><dt>Atacante</dt><dd>X</dd><dt>Alvo</dt><dd>Sem alvo (item ou objeto)</dd><dt>D20</dt><dd>12</dd><dt>Total</dt><dd>14</dd><dt>Formula</dt><dd>1d20+2</dd></dl></div>`);
+assert.deepEqual(semAlvo.resultado, { texto: "Rolagem de ataque", tom: null });
+const htmlSemAlvo = montarCartao(semAlvo);
+assert.doesNotMatch(htmlSemAlvo, /sd-cc-res/, "sem alvo não há Acerto/Erro para mostrar");
+assert.doesNotMatch(htmlSemAlvo, /<img/, "sem imagem achada, sem <img>");
+
+const dano = lerCartao(`
+    <div class="od2ca-card">
+      <div class="od2ca-title">Dano com <strong>Rifle Blaster</strong></div>
+      <dl>
+        <dt>Alvo</dt><dd>Wampa</dd>
+        <dt>Dano</dt><dd>14</dd>
+        <dt>Formula</dt><dd>3d6+2</dd>
+      </dl>
+    </div>`);
+assert.equal(dano.tipo, "dano");
+assert.equal(dano.total, "14", "no dano, o total é a linha Dano");
+assert.equal(dano.resultado, null);
+assert.deepEqual(dano.extras, []);
+
+assert.equal(lerCartao(`<div class="od2ca-card"><div class="od2ca-title">Dano aplicado</div><dl><dt>Alvo</dt><dd>X</dd></dl></div>`), null, "outros cartões do QDV ficam como estão");
+assert.equal(lerCartao("<p>qualquer coisa</p>"), null);
+
+const html = montarCartao(erro, 'icons/a"b.svg');
+assert.match(html, /<img src="icons\/a&quot;b\.svg"/, "o caminho da imagem é escapado");
+assert.match(html, /<span class="sd-cc-nome">Pistola Blaster &amp; Cia<\/span>/);
+assert.match(html, /class="sd-cc-total sd-cc-erro"><span class="sd-cc-valor">9<\/span><span class="sd-cc-res">Erro<\/span>/);
+assert.match(html, /<div class="sd-cc-formula">1d20 \+ 2<\/div>/);
+assert.match(html, /<div class="sd-cc-secao">Ataque<\/div>/);
+assert.doesNotMatch(html, /Atacante|Talik/, "o atacante não se repete (é o autor da mensagem)");
+
+console.log("teste-cartao-compacto: ok");

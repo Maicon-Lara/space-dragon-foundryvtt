@@ -45,6 +45,7 @@ import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
 import { estenderEsquemaDaClasse, completarNiveisNoReady } from "./niveis-altos.js";
+import { ligarCartaoCompacto, redesenharChat } from "./cartao-compacto.js";
 import { ligarInterfaceNova } from "./interface-nova.js";
 import { registrarTemaPdf, aplicarTemaPdf } from "./tema-pdf.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
@@ -125,7 +126,8 @@ Hooks.once("init", () => {
   // camadas: opções de mundo, e a Ficha de Nave aberta se redesenha ao trocar
   registrarOpcoesDeNave(() => redesenharFichasDeNave());
   // o tema "ficha impressa" em teste: opção do navegador, desligada (tema-pdf.js)
-  registrarTemaPdf();
+  // (o chat redesenha ao trocar: o cartão compacto do QDV só existe com o tema)
+  registrarTemaPdf(() => redesenharChat());
   // no `init`, e não no `ready`: os ganchos de iniciativa do sistema entram no
   // `ready`, e os nossos têm de rodar antes deles (nave-iniciativa.js)
   ligarIniciativaDasNaves();
@@ -298,6 +300,7 @@ Hooks.once("ready", () => {
   passo("baú da tripulação", () => ligarBau());
   passo("interface nova", () => ligarInterfaceNova());
   passo("tema ficha impressa", () => aplicarTemaPdf());
+  passo("cartão compacto do QDV", () => ligarCartaoCompacto());
 
   // O Mestre fica sabendo se o Old Dragon 2 passou da versão conferida (versao.js).
   passo("aviso de versão", () => avisarVersaoDoSistema());
