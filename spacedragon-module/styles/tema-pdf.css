@@ -171,6 +171,7 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jpd,
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jpc,
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp input.system-jps,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .jp :is(input[name="system.jpc_total"], input[name="system.jps_total"]),
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .hp .hp-value:first-child input {
   border: 3px solid var(--sdp-tinta);
   border-radius: 4px;

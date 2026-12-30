@@ -4,6 +4,22 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.71 — Dano das armas de disparo e JP no tema
+
+- **Armas de disparo.** Na aba Ataques, a pistola (e todo blaster do Star Wars
+  SD) mostrava o botão de dano vazio: o modelo do Old Dragon 2 só escreve o
+  dano de corpo a corpo, arremesso e munição. Agora mostra o dano da arma, com
+  o bônus da arma e o da raça.
+- **Força no dano à distância.** A janela de rolar dano chegava com "Corpo a
+  corpo" marcado para arma de disparo e somava o modificador de Força. Pelo
+  livro (cap. 7) só o corpo a corpo soma Força ao dano: a janela aberta por
+  uma arma de disparo agora chega com "À distância". O jogador ainda pode
+  trocar (uma coronhada, por exemplo). A automação de itens já fazia a conta
+  certa.
+- **Tema da ficha.** Só a JPR tinha a caixa de borda grossa; a JPF e a JPM
+  ficavam finas porque o Old Dragon 2 não põe classe nelas. As três agora são
+  iguais.
+
 ## 1.70 — Health Estimate com o caminho certo, termo da nave e README
 
 - **Health Estimate.** Um caminho de PV gravado com espaço na frente

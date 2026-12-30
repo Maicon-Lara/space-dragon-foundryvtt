@@ -128,6 +128,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
+| **1.71** | A pistola mostra o dano na aba Ataques, e a janela de dano dela não soma mais a Força. JPR, JPF e JPM com a mesma caixa no tema. |
 | **1.70** | O Health Estimate volta a mostrar o PV quando o caminho gravado tinha espaço em volta. O aviso de viagem da Ficha de Nave usa "alcance mental". README e CHANGELOG novos. |
 | **1.60 a 1.69** | O tema "ficha impressa" chega a tudo: chat (cartão de ataque e dano enxuto, rolagens, automação, poderes), livro de regras, compêndios, janelas e o Painel do Mestre, e vira opção do Mestre para a mesa toda. Níveis 16 a 20 com BA, JP e XP certos. Opções que a mesa não usava saem do menu. Fichas não estreitam além do que o layout aguenta. |
 | **1.55 a 1.59** | Retrato e token de todas as ameaças do bestiário, corrigidos também nas que já estavam no mundo. Ícone de arma de fogo. Primeira versão do tema "ficha impressa", com modo escuro e fichas de item. |

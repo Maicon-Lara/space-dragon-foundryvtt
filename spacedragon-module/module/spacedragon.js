@@ -37,10 +37,11 @@ import { abrirOrdem, rolarCriticoTabela } from "./ordem.js";
 import { ligarOrdemNaFicha, registrarOpcoes as registrarOpcoesDaOrdem } from "./ordem-ficha.js";
 import { ligarIniciativaNaFicha } from "./iniciativa-od2.js";
 import { ligarOrdemNoCombate, registrarOpcaoDeCombate } from "./ordem-combate.js";
-import { registrarFicha } from "./ficha.js";
+import { registrarFicha, ligarNaFicha } from "./ficha.js";
 import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
+import { ligarDanoDisparo } from "./dano-disparo.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
@@ -297,6 +298,7 @@ Hooks.once("ready", () => {
   passo("botão Usar dos aparatos e poderes", () => ligarAutomacao());
   // Depois das outras fichas: tools/fumaca.mjs usa o primeiro renderOD2CharacterSheet.
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
+  passo("dano das armas de disparo na ficha", () => ligarDanoDisparo(ligarNaFicha));
   passo("baú da tripulação", () => ligarBau());
   passo("interface nova", () => ligarInterfaceNova());
   passo("tema ficha impressa", () => aplicarTemaPdf());
