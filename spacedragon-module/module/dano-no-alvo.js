@@ -86,7 +86,7 @@ export function mostrarDiagnostico(){
   else if(d.manual) linhas.push("Marque um único alvo antes de rolar. Somente o mestre ou o proprietário do alvo pode aplicar o dano de um cartão compatível.");
   else linhas.push("O botão manual está desligado. Confira a opção de aplicar dano no alvo em Space Dragon.");
   if([d.qdv,d.oca].includes("indisponível")) linhas.push("Opção externa indisponível. Verifique a versão e as configurações antes de descontar PV.");
-  return foundry.applications.api.DialogV2.prompt({window:{title:"Space Dragon · Diagnóstico de dano"},
+  return foundry.applications.api.DialogV2.prompt({ classes: ["sd-dialogo"],window:{title:"Space Dragon · Diagnóstico de dano"},
     content:linhas.map(l=>"<p>"+l+"</p>").join(""),ok:{label:"Fechar"},rejectClose:false});
 }
 

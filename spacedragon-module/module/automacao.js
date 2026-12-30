@@ -178,7 +178,7 @@ async function escolher(def, extras = {}) {
     (pede.furtivo ? marca("furtivo", txt("spacedragon.auto.ataqueFurtivo", { mult: pede.furtivo })) : "") +
     (pede.primeiro ? marca("primeiro", txt("spacedragon.auto.primeiroAtaque"), true) : "") +
     (pede.sacrificio ? marca("sacrificar", txt("spacedragon.auto.sacrificar", { chance: pede.sacrificio })) : "");
-  const r = await V2.wait({
+  const r = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.auto.usar") },
     content: (pede.previa ?? "") + campos,
     buttons: [
@@ -243,7 +243,7 @@ async function selecionarAlvos(def, alvos) {
       globalThis.ui?.notifications?.warn?.("Marque no máximo "+disparos+" alvo(s) para este ataque.");
       return null;
     }
-    const indice = await globalThis.foundry.applications.api.DialogV2.wait({
+    const indice = await globalThis.foundry.applications.api.DialogV2.wait({ classes: ["sd-dialogo"],
       window:{title:"Escolha o alvo do disparo"},
       content:'<label>Alvo <select name="destino" required><option value="">Selecione um alvo</option>'+
         alvos.map((a,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(a.nome)+' · CP '+(a.cp??"?")+(a.distancia?' · '+esc(a.distancia):'')+'</option>').join("")+'</select></label>',

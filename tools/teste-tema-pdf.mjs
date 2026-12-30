@@ -43,10 +43,12 @@ test("tema: toda regra depende de body.sd-tema-pdf e vale só nas fichas de ator
     ".chat-message",
     ".journal-entry:has(.spacedragon-doc, .starwars-sd-doc)",
     ':is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"])',
+    // desde a 1.68, as janelas dos módulos (marcadas com sd-dialogo em cada chamada)
+    ".application.sd-dialogo",
   ];
   const foraDoEscopo = lista.filter((s) => !s.includes(ESCOPO)
     && !OUTROS.some((o) => s.replace(/^body\.sd-tema-pdf(\.theme-dark)? /, "").startsWith(o)));
-  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas, do chat, do livro e dos compêndios");
+  assert.deepEqual(foraDoEscopo, [], "regra fora das fichas, do chat, do livro, dos compêndios e das janelas dos módulos");
 });
 
 test("tema: fontes e licença no módulo, CSS no manifesto", () => {

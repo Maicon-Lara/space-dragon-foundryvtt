@@ -1309,7 +1309,7 @@ export function registrarFichaDeNavePC() {
 
       const V2 = globalThis.foundry?.applications?.api?.DialogV2;
       if (!V2) return null;
-      const escolha = await V2.wait({
+      const escolha = await V2.wait({ classes: ["sd-dialogo"],
         window: { title: txt("spacedragon.janela.disparo", { arma: nomeArma }) },
         content: conteudo,
         buttons: [
@@ -1589,7 +1589,7 @@ export function registrarFichaDeNavePC() {
 
       const V2 = globalThis.foundry?.applications?.api?.DialogV2;
       const ok = V2
-        ? await V2.confirm({ window: { title: txt("spacedragon.janela.comprarCamara") }, content: conteudo, rejectClose: false })
+        ? await V2.confirm({ classes: ["sd-dialogo"], window: { title: txt("spacedragon.janela.comprarCamara") }, content: conteudo, rejectClose: false })
         : globalThis.confirm?.(txt("spacedragon.nave.compra.confirmar", { camara: compra.rotulo, obra, prazo: compra.prazo }));
       if (!ok) return null;
 
@@ -1625,7 +1625,7 @@ export function registrarFichaDeNavePC() {
 
       const V2 = globalThis.foundry?.applications?.api?.DialogV2;
       const escolha = V2
-        ? await V2.wait({
+        ? await V2.wait({ classes: ["sd-dialogo"],
             window: { title: txt("spacedragon.janela.camaraDanificada") },
             content:
               `<p>${txt("spacedragon.nave.reparo.danificada", { camara, nave: nomeNave })}</p>` +

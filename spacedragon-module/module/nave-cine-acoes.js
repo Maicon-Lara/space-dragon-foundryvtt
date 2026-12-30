@@ -485,7 +485,7 @@ async function quemConserta(nave, camara) {
     const conta = t.tipo === "pct" ? `${t.fonte} ${t.valor}%` : `${t.fonte} ${t.valor} (1d20)`;
     return `<option value="${i}">${esc(a.name)} — ${conta}</option>`;
   }).join("") + `<option value="sem">${txt("spacedragon.tripulante.semTeste")}</option>`;
-  const r = await V2.wait({
+  const r = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.tripulante.quemConserta", { camara: CAMARAS[camara]?.rotulo ?? camara }) },
     content: `<div class="form-group"><select name="quem">${opcoes}</select></div>`,
     buttons: [
@@ -569,7 +569,7 @@ export async function dispararCine(ctx, { item, chave, arma }) {
   const opcoesCamara = D12.map((d, i) => `<option value="${d.camara}">${i + 1}. ${CAMARAS[d.camara]?.rotulo ?? d.camara}</option>`).join("");
   const V2 = globalThis.foundry?.applications?.api?.DialogV2;
   if (!V2) return null;
-  const escolha = await V2.wait({
+  const escolha = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.disparo", { arma: nomeArma }) },
     content:
       (pen.armasParadas ? `<p><em>${txt("spacedragon.cine.aviso.armasParadas", { n: pen.armasParadas })}</em></p>` : "") +
@@ -1202,7 +1202,7 @@ async function dispararConves(ctx, { item, chave, arma }) {
   const opcoes = GOLPES.map((g, i) => `<option value="${g.chave}">${i + 1}. ${g.rotulo}</option>`).join("");
   const V2 = globalThis.foundry?.applications?.api?.DialogV2;
   if (!V2) return null;
-  const escolha = await V2.wait({
+  const escolha = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.disparo", { arma: nomeArma }) },
     content:
       (cine.golpes.armas ? `<p><em>${txt("spacedragon.cine.aviso.armasParadas", { n: 1 })}</em></p>` : "") +

@@ -27,7 +27,8 @@
 body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item),
 body.sd-tema-pdf .chat-message,
 body.sd-tema-pdf .journal-entry:has(.spacedragon-doc, .starwars-sd-doc),
-body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]) {
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]),
+body.sd-tema-pdf .application.sd-dialogo {
   --sdp-tinta: #161616;          /* texto, caixas pretas e barras de título */
   --sdp-barra: #161616;          /* fundo das barras de título */
   --sdp-barra-tinta: #ffffff;    /* texto sobre as barras */
@@ -53,7 +54,9 @@ body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-
 body.sd-tema-pdf.theme-dark .olddragon2e.sheet:is(.character, .retainer, .monster, .item),
 body.sd-tema-pdf.theme-dark .chat-message,
 body.sd-tema-pdf.theme-dark .journal-entry:has(.spacedragon-doc, .starwars-sd-doc),
-body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]).theme-dark {
+body.sd-tema-pdf :is([id^="compendium-spacedragon_"], [id^="compendium-starwars-sd_"]).theme-dark,
+body.sd-tema-pdf.theme-dark .application.sd-dialogo,
+body.sd-tema-pdf .application.sd-dialogo.theme-dark {
   --sdp-tinta: #e6ebe8;
   --sdp-barra: #24596a;
   --sdp-barra-tinta: #ffffff;
@@ -814,3 +817,66 @@ body.sd-tema-pdf .chat-message :is(.inline-roll, .content-link) {
   border-radius: 3px;
 }
 body.sd-tema-pdf .chat-message :is(.inline-roll, .content-link) i { color: var(--sdp-azul); }
+
+/* ── As janelas dos módulos (1.68) ──
+ * Os diálogos do Space Dragon e do Star Wars SD (teste, JP, baú, munição,
+ * nave, Pontos de Força…) levam a classe sd-dialogo, posta em cada chamada:
+ * só eles seguem o tema; os do sistema e de outros módulos ficam como estão.
+ * Cabeçalho em barra, fundo papel, rótulos na cor de rótulo, campos e botões
+ * da paleta; o botão padrão (o que o Enter aperta) ganha o fio azul cheio. */
+body.sd-tema-pdf .application.sd-dialogo .window-header {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  border-bottom: 2px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .application.sd-dialogo .window-header :is(.window-title, button, a) {
+  background: none;
+  border: none;
+  color: var(--sdp-barra-tinta);
+}
+/* A fonte só no título: nos botões ela trocaria a fonte dos ícones (o X virava "?"). */
+body.sd-tema-pdf .application.sd-dialogo .window-header .window-title {
+  font-family: var(--sdp-fonte);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.sd-tema-pdf .application.sd-dialogo .window-content {
+  background: var(--sdp-papel);
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+}
+body.sd-tema-pdf .application.sd-dialogo .window-content :is(label, .hint, .notes, legend) {
+  color: var(--sdp-rotulo);
+}
+body.sd-tema-pdf .application.sd-dialogo .window-content :is(strong, b, h3, h4) {
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .application.sd-dialogo :is(input, select, textarea) {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .application.sd-dialogo select :is(option, optgroup) {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .application.sd-dialogo :is(fieldset) {
+  border-color: var(--sdp-azul);
+}
+body.sd-tema-pdf .application.sd-dialogo :is(.window-content, .form-footer) button {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  border: 1.5px solid var(--sdp-azul);
+  font-family: var(--sdp-fonte);
+  font-weight: 600;
+}
+body.sd-tema-pdf .application.sd-dialogo :is(.window-content, .form-footer) button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--sdp-azul) 22%, var(--sdp-campo));
+}
+body.sd-tema-pdf .application.sd-dialogo .form-footer button[autofocus],
+body.sd-tema-pdf .application.sd-dialogo .form-footer button.default {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  border-color: var(--sdp-azul);
+}

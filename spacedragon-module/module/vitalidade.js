@@ -268,7 +268,7 @@ async function pedeFormula(mult) {
   const colhe = (form) => (form ? new FormDataExtended(form).object.formula : null);
   const V2 = foundry.applications?.api?.DialogV2;
   if (V2) {
-    return V2.wait({
+    return V2.wait({ classes: ["sd-dialogo"],
       window: { title: txt("spacedragon.janela.danoCritico") },
       content: conteudo,
       buttons: [

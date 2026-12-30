@@ -129,7 +129,7 @@ async function perguntar(combat, ids = null) {
     `o valor vem da ação escolhida, e <strong>o menor age primeiro</strong>. Declare de novo a cada rodada.</p>` +
     `<div class="sd-ordem-combate">${meus.map(linha).join("")}</div>`;
 
-  const escolhas = await V2.wait({
+  const escolhas = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.ordemRodada", { rodada: combat.round }) },
     content: corpo,
     buttons: [

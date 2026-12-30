@@ -169,7 +169,7 @@ export async function perguntarJP(ator, qual, { shift = false } = {}) {
   const linhas = caixas.map((c, i) =>
     `<div class="form-group"><label>${txt("spacedragon.racas.caixaJP", { bonus: c.bonus, rotulo: c.rotulo, nome: c.nome })}</label><input type="checkbox" name="c${i}"></div>`).join("");
   const numero = shift ? `<div class="form-group"><label>Modificador de situação</label><input type="number" name="sit" value="0"></div>` : "";
-  const r = await V2.prompt({
+  const r = await V2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.situacao", { rotulo: j.rotulo }) },
     content: linhas + numero,
     ok: {
@@ -188,7 +188,7 @@ export async function perguntarJP(ator, qual, { shift = false } = {}) {
 export async function perguntarSituacao(rotulo) {
   const V2 = foundry.applications?.api?.DialogV2;
   if (!V2?.prompt) return 0;
-  const r = await V2.prompt({
+  const r = await V2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.situacao", { rotulo }) },
     content: `<div class="form-group"><label>Modificador de situação</label><input type="number" name="sit" value="0" autofocus></div>`,
     ok: { label: txt("spacedragon.botao.rolar"), callback: (ev, botao) => Number(botao.form?.elements?.sit?.value) || 0 },

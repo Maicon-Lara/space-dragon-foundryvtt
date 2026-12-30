@@ -205,7 +205,7 @@ export async function abrirReliquia() {
   if (!V2?.wait) return gerarReliquia({});
   const opcoes = ["Sortear no d6", "Ofensivo", "Defensivo", "Utilitário"]
     .map((c) => `<option value="${c === "Sortear no d6" ? "" : c}">${c}</option>`).join("");
-  const r = await V2.wait({
+  const r = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.reliquia") },
     content:
       `<p class="sd-explica">Sete rolagens montam a relíquia. O cartão vai sussurrado ao Mestre, porque a instabilidade é segredo.</p>` +

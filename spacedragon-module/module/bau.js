@@ -91,7 +91,7 @@ async function quantos(item, pegar) {
   if (total <= 1) return total;
   const D = globalThis.foundry?.applications?.api?.DialogV2;
   if (!D?.prompt) return total;
-  const r = await D.prompt({
+  const r = await D.prompt({ classes: ["sd-dialogo"],
     window: { title: pegar ? txt("spacedragon.bau.pegarTitulo", { item: item.name }) : txt("spacedragon.bau.depositarTitulo", { item: item.name }) },
     content: `<div class="form-group"><label>${txt("spacedragon.bau.quantos", { total })}</label><input type="number" name="n" min="1" max="${total}" value="${total}" autofocus></div>`,
     ok: { label: txt(pegar ? "spacedragon.bau.pegar" : "spacedragon.bau.depositar"), callback: (_e, b) => Number(b.form.elements.n.value) },
@@ -178,7 +178,7 @@ async function dialogoCreditos(bau) {
   if (!minhas.length) return globalThis.ui?.notifications?.warn?.(txt("spacedragon.bau.semFicha"));
   const D = globalThis.foundry?.applications?.api?.DialogV2;
   const opcoes = minhas.map((a) => `<option value="${a.id}"${a === meu ? " selected" : ""}>${esc(a.name)} · ${creditos(a)} CR</option>`).join("");
-  const r = await D.wait({
+  const r = await D.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.bau.creditosTitulo") },
     content: `<p>${txt("spacedragon.bau.noBau", { n: creditos(bau) })}</p>` +
       `<div class="form-group"><label>${txt("spacedragon.bau.ficha")}</label><select name="ficha">${opcoes}</select></div>` +

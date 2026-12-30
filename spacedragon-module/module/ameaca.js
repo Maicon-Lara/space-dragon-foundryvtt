@@ -105,7 +105,7 @@ export async function rolarMoral(ator, situacional = 0) {
 async function perguntarSituacao(titulo) {
   const V2 = foundry.applications?.api?.DialogV2;
   if (!V2?.prompt) return 0;
-  const r = await V2.prompt({
+  const r = await V2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.situacao", { rotulo: titulo }) },
     content: `<div class="form-group"><label>Modificador de situação</label><input type="number" name="sit" value="0" autofocus></div>`,
     ok: { label: txt("spacedragon.botao.rolar"), callback: (ev, botao) => Number(botao.form?.elements?.sit?.value) || 0 },
@@ -343,7 +343,7 @@ function ligarEquipamento(raiz, ator) {
         // Apagar item é irreversível, e aqui é um clique ao lado do de abrir.
         const V2 = foundry.applications?.api?.DialogV2;
         const ok = V2?.confirm
-          ? await V2.confirm({ window: { title: txt("spacedragon.janela.removerEquipamento") }, content: `<p>Remover <strong>${esc(doc.name)}</strong> de ${esc(ator.name)}?</p>`, rejectClose: false })
+          ? await V2.confirm({ classes: ["sd-dialogo"], window: { title: txt("spacedragon.janela.removerEquipamento") }, content: `<p>Remover <strong>${esc(doc.name)}</strong> de ${esc(ator.name)}?</p>`, rejectClose: false })
           : true;
         if (ok) await ator.deleteEmbeddedDocuments("Item", [doc.id]);
       })();

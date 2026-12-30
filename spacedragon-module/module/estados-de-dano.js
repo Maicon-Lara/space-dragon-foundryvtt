@@ -130,7 +130,7 @@ export async function rdContra(ator, dano) {
   if (!V2?.wait) return 0;
   const nome = escapa(ator.name);
   const sim = rd.imune ? txt("spacedragon.estados.rdImune") : txt("spacedragon.estados.rdSim", { rd: rd.valor });
-  const r = await V2.wait({
+  const r = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.estados.rdJanela", { nome }) },
     content: `<p>${txt("spacedragon.estados.rdPergunta", { nome, rd: escapa(rd.texto), dano })}</p>`,
     buttons: [

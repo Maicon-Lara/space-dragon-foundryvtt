@@ -77,7 +77,7 @@ export function planoRecarga(ator, arma, reserva) {
 async function escolher(arma, lista) {
   if (lista.length === 1) return lista[0];
   const opcoes = lista.map((i) => `<option value="${i.id}">${esc(i.name)} — ${qtd(i)}</option>`).join("");
-  const id = await foundry.applications.api.DialogV2.prompt({
+  const id = await foundry.applications.api.DialogV2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.municao.titulo", { arma: arma.name }) },
     content: `<div class="form-group"><label>${txt("spacedragon.municao.reserva")}</label><select name="reserva">${opcoes}</select></div>`,
     ok: { label: txt("spacedragon.municao.recarregar"), callback: (_e, b) => b.form.elements.reserva.value },

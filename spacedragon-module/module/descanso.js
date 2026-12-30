@@ -89,7 +89,7 @@ async function foiRepousoTotal() {
   const V2 = globalThis.foundry?.applications?.api?.DialogV2;
   let repouso = false;
   if (V2?.wait) {
-    const r = await V2.wait({
+    const r = await V2.wait({ classes: ["sd-dialogo"],
       window: { title: txt("spacedragon.descanso.janela") },
       content: `<p>${txt("spacedragon.descanso.pergunta")}</p>`,
       buttons: [

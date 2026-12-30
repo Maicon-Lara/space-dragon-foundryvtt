@@ -121,7 +121,7 @@ export async function abrirDesativar(ator, tipo = TIPOS_DE_ROBO[0]) {
   if (!V2) return rolarDesativar(ator, { tipo });
   const nivel = limita(ator?.system?.level);
   const opcoes = TIPOS_DE_ROBO.map((t) => `<option value="${t}"${t === tipo ? " selected" : ""}>${nomeDoTipo(t)}</option>`).join("");
-  const r = await V2.wait({
+  const r = await V2.wait({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.robos") },
     content:
       `<p class="sd-explica">1d20, passa com <strong>igual ou maior</strong>. A linha é o nível do disruptor.</p>` +

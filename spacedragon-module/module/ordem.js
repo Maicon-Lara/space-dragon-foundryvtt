@@ -119,7 +119,7 @@ async function pergunta(linhas) {
   const V2 = foundry.applications?.api?.DialogV2;
   const conteudo = formulario(linhas);
   if (V2) {
-    return V2.wait({
+    return V2.wait({ classes: ["sd-dialogo"],
       window: { title: txt("spacedragon.janela.ordem") },
       content: conteudo,
       buttons: [

@@ -126,7 +126,7 @@ async function perguntarExtra(defensor, grandeza, restante) {
   const max = extraMaximo(grandeza, restante);
   const V2 = foundry.applications?.api?.DialogV2;
   if (!V2?.prompt) return 0;
-  const r = await V2.prompt({
+  const r = await V2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.anular", { nome: defensor.name }) },
     content:
       `<p>Anular custa <strong>${grandeza}%</strong>; restam <strong>${restante}%</strong>.</p>` +
@@ -267,7 +267,7 @@ async function cliqueContraAtaque(b) {
 
   const V2 = foundry.applications?.api?.DialogV2;
   if (!V2?.prompt) return null;
-  const id = await V2.prompt({
+  const id = await V2.prompt({ classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.contraAtaque", { alvo: alvo.name }) },
     content:
       `<div class="form-group"><label>Poder</label><select name="poder" autofocus>` +

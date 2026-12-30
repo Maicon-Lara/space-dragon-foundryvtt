@@ -74,7 +74,7 @@ export async function desfazer(msg, registro) {
   }
   const atual = pv(ator);
   if (atual !== registro.depois) {
-    const ok = await foundry.applications.api.DialogV2.confirm({
+    const ok = await foundry.applications.api.DialogV2.confirm({ classes: ["sd-dialogo"],
       window: { title: txt("spacedragon.desfazer.titulo") },
       content: `<p>${txt("spacedragon.desfazer.mudou", { alvo: ator.name, depois: registro.depois, atual, volta: registro.antes - registro.depois })}</p>`,
       rejectClose: false,

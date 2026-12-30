@@ -49,7 +49,7 @@ function chance(ator) {
 /** Pergunta sim/não, com o diálogo do v13 e o antigo como reserva. */
 async function confirmar(titulo, texto) {
   const V2 = foundry.applications?.api?.DialogV2;
-  if (V2?.confirm) return V2.confirm({ window: { title: titulo }, content: `<p>${texto}</p>`, rejectClose: false });
+  if (V2?.confirm) return V2.confirm({ classes: ["sd-dialogo"], window: { title: titulo }, content: `<p>${texto}</p>`, rejectClose: false });
   return Dialog.confirm({ title: titulo, content: `<p>${texto}</p>` });
 }
 

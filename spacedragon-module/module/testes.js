@@ -243,7 +243,7 @@ async function pergunta({ titulo, conteudo, rotuloOk, largura = null }) {
   const colhe = (form) => (form ? new FDE(form).object : null);
   const V2 = foundry.applications?.api?.DialogV2;
   if (V2) {
-    return V2.wait({
+    return V2.wait({ classes: ["sd-dialogo"],
       window: { title: titulo },
       ...(largura ? { position: { width: largura } } : {}),
       content: conteudo,
