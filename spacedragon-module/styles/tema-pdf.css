@@ -711,3 +711,64 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) s
   background: var(--sdp-campo);
   color: var(--sdp-tinta);
 }
+
+/* ── Rolagens comuns e cartão de automação no estilo do cartão novo (1.66) ──
+ * A rolagem do Foundry (JP, testes, iniciativa) mostrava fórmula e total em
+ * duas caixas iguais: a fórmula vira pílula e o total, a barra grande do
+ * cartão do QDV. O cartão de automação do Space Dragon (aparatos, poderes,
+ * ataques especiais) tem vários alvos e por isso não vira "um total": as
+ * linhas viram fileiras com o fio da paleta, e as de acerto e erro (marcadas
+ * na exibição por module/cartao-compacto.js) ganham a cor delas. */
+body.sd-tema-pdf .chat-message .dice-roll .dice-formula {
+  width: fit-content;
+  margin: 0 auto 4px;
+  padding: 1px 12px;
+  border: 1px solid var(--sdp-azul);
+  border-radius: 4px;
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-weight: 600;
+}
+body.sd-tema-pdf .chat-message .dice-roll .dice-total {
+  --sd-cc-cor: var(--sdp-azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.9em;
+  border: 1px solid var(--sd-cc-cor);
+  border-left: 6px solid var(--sd-cc-cor);
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sd-cc-cor) 28%, var(--sdp-campo)), var(--sdp-campo) 65%);
+  color: var(--sdp-tinta);
+  font-family: var(--sdp-fonte);
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1;
+}
+body.sd-tema-pdf .chat-message .dice-roll .dice-total.critical { --sd-cc-cor: var(--sdp-acerto); }
+body.sd-tema-pdf .chat-message .dice-roll .dice-total.fumble { --sd-cc-cor: var(--sdp-erro); }
+body.sd-tema-pdf .chat-message .sd-automacao > ul {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+body.sd-tema-pdf .chat-message .sd-automacao > ul > li {
+  padding: 3px 7px;
+  border-left: 3px solid var(--sdp-azul);
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
+body.sd-tema-pdf .chat-message .sd-automacao > ul > li.sd-cc-li-acerto { border-left-color: var(--sdp-acerto); }
+body.sd-tema-pdf .chat-message .sd-automacao > ul > li.sd-cc-li-erro { border-left-color: var(--sdp-erro); }
+body.sd-tema-pdf .chat-message .sd-automacao > ul > li strong {
+  font-family: var(--sdp-fonte);
+  font-size: 1.15em;
+  font-weight: 800;
+}
+body.sd-tema-pdf .chat-message .sd-automacao > button {
+  width: 100%;
+  margin: 3px 0 0;
+}

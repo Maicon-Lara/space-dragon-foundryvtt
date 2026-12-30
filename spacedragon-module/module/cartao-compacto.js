@@ -110,10 +110,48 @@ export function compactar(msg, html) {
   return true;
 }
 
+/**
+ * O padrão de uma linha do idioma: "{nome}: acertou ({total} contra CP {cp})."
+ * vira uma expressão que casa a linha já preenchida. Feito do próprio texto do
+ * idioma, para não descasar quando o texto mudar.
+ */
+export function padraoDe(modelo) {
+  if (!modelo) return null;
+  const partes = String(modelo).split(/\{[^}]+\}/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^${partes.join("[\\s\\S]*?")}$`);
+}
+
+/** O tom de uma linha do cartão de automação: "acerto", "erro" ou null. */
+export function tomDaLinha(texto, padroes) {
+  const t = String(texto ?? "").replace(/\s+/g, " ").trim();
+  if (padroes.acerto?.test(t)) return "acerto";
+  if (padroes.erro?.test(t)) return "erro";
+  return null;
+}
+
+/** Marca as linhas de acerto e de erro do cartão de automação do Space Dragon. */
+export function marcarAutomacao(html, padroes) {
+  let n = 0;
+  for (const li of html?.querySelectorAll?.(".sd-automacao > ul > li") ?? []) {
+    const tom = tomDaLinha(li.textContent, padroes);
+    if (!tom) continue;
+    li.classList.add(`sd-cc-li-${tom}`);
+    n += 1;
+  }
+  return n;
+}
+
+let padroes = null;
+const padroesDoIdioma = () => padroes ??= {
+  acerto: padraoDe(globalThis.game?.i18n?.localize?.("spacedragon.auto.acertou")),
+  erro: padraoDe(globalThis.game?.i18n?.localize?.("spacedragon.auto.errou")),
+};
+
 export function ligarCartaoCompacto() {
   globalThis.Hooks?.on?.("renderChatMessageHTML", (msg, html) => {
     if (!temaPdfLigado()) return;
     try { compactar(msg, html); } catch (e) { console.error("spacedragon | cartão compacto", e); }
+    try { marcarAutomacao(html, padroesDoIdioma()); } catch (e) { console.error("spacedragon | cartão de automação", e); }
   });
   // O chat é desenhado antes do `ready`, antes deste gancho: as mensagens que
   // já estavam lá são redesenhadas uma vez.

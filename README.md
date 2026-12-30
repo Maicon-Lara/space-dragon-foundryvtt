@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.65.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.66.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -311,6 +311,13 @@ módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
 diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
 (seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
 pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+**Rolagens e automação no estilo do cartão novo (1.66, com o tema).** A
+rolagem comum do Foundry (JP, testes, iniciativa) ganha a fórmula em pílula e
+o total na barra grande, como o cartão do QDV. O cartão de automação do Space
+Dragon (vários alvos, por isso sem "um total") vira fileiras com o fio da
+paleta, e as linhas "acertou" e "errou" ganham a cor de Acerto e Erro,
+reconhecidas na exibição pelo próprio texto do idioma.
 
 **Lista dos seletores no escuro (1.65).** Com o tema no escuro, a lista
 aberta de um seletor (nível, alinhamento…) vinha em branco: o texto seguia a

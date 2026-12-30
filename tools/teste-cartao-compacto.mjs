@@ -2,7 +2,8 @@
 // Uso: node tools/teste-cartao-compacto.mjs
 import assert from "node:assert/strict";
 
-const { lerCartao, montarCartao } = await import("../spacedragon-module/module/cartao-compacto.js");
+import fs from "node:fs";
+const { lerCartao, montarCartao, padraoDe, tomDaLinha } = await import("../spacedragon-module/module/cartao-compacto.js");
 
 // O HTML como o QDV 0.10.69 grava (sendAttackResultMessage / sendDamageMessage),
 // já com a linha de alcance que o Space Dragon acrescenta.
@@ -66,5 +67,16 @@ assert.match(html, /class="sd-cc-total sd-cc-erro"><span class="sd-cc-valor">9<\
 assert.match(html, /<div class="sd-cc-formula">1d20 \+ 2<\/div>/);
 assert.match(html, /<div class="sd-cc-secao">Ataque<\/div>/);
 assert.doesNotMatch(html, /Atacante|Talik/, "o atacante não se repete (é o autor da mensagem)");
+
+// ── O cartão de automação: acerto e erro pelo texto do próprio idioma ──
+const lang = JSON.parse(fs.readFileSync(new URL("../spacedragon-module/lang/pt-BR.json", import.meta.url), "utf8"));
+const padroes = { acerto: padraoDe(lang["spacedragon.auto.acertou"]), erro: padraoDe(lang["spacedragon.auto.errou"]) };
+assert.equal(tomDaLinha("Capangas humanos e aqualish (1): acertou (20 contra CP 12).", padroes), "acerto", "texto real da mesa");
+assert.equal(tomDaLinha("Capangas humanos e aqualish (1): errou (10 contra\n CP 12).", padroes), "erro", "com quebra de linha no meio");
+assert.equal(tomDaLinha("Dano: 2d4 (6) = 6", padroes), null);
+assert.equal(tomDaLinha("Ataque: 1d20 (15) +5 (BA) = 20", padroes), null);
+assert.equal(tomDaLinha("Fulano (acertou o teto): errou (3 contra CP 9).", padroes), "erro", "nome com parênteses não engana");
+assert.equal(padraoDe(""), null);
+assert.ok(padraoDe("Custo: {n} (x+y)*?").test("Custo: 3 (x+y)*?"), "caracteres especiais do texto são escapados");
 
 console.log("teste-cartao-compacto: ok");
