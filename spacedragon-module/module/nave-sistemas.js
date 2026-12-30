@@ -178,7 +178,7 @@ export function avisosDaNave(nave) {
   }
   const rec = recuperacaoEmViagem(nave);
   if (!rec.recupera) {
-    avisos.push({ grau: "nota", texto: "A viagem não recupera PV nem Alcance da Força (sem Aposentos)." });
+    avisos.push({ grau: "nota", texto: "A viagem não recupera PV nem alcance mental (sem Aposentos)." });
   }
   return avisos;
 }

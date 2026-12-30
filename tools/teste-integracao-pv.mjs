@@ -42,6 +42,12 @@ const confere = (ok, msg) => { if (!ok) problemas.push(msg); };
   confere(ajusteHealthEstimate("system.hp") === "actor.system.hp", "sem o `actor.` na frente não foi corrigido");
   confere(ajusteHealthEstimate("actor.system.hp") === null, "já certo e ainda muda");
   confere(ajusteHealthEstimate("actor.system.outro") === null, "um caminho escolhido pelo Mestre foi trocado");
+  // 1.70: o espaço em volta quebrava o Health Estimate e passava por certo
+  confere(ajusteHealthEstimate(" actor.system.hp") === "actor.system.hp", "o espaço na frente não foi tirado");
+  confere(ajusteHealthEstimate("actor.system.outro ") === "actor.system.outro", "o caminho do Mestre com espaço não foi aparado");
+  confere(ajusteHealthEstimate(" system.hp ") === "actor.system.hp", "o caminho errado com espaço não foi corrigido");
+  const espaco = ajustesHeartbeat({ hpPath: " system.hp.value", maxhpPath: "system.hp.max", additionalActorTypes: "monster" });
+  confere(espaco.hpPath === "system.hp.value" && !("maxhpPath" in espaco), "o Heartbeat com espaço no caminho não foi aparado");
   const token = { actor: { system: { hp: { value: 3, max: 9 } } } };
   const hp = "actor.system.hp".split(".").reduce((a, k) => a?.[k], token);
   confere(hp?.value === 3 && hp?.max === 9, "o caminho não acha o objeto de PV a partir do token");

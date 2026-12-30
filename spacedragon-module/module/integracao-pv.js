@@ -48,8 +48,10 @@ const ERRADOS_ESTIMATE = new Set([
  */
 export function ajustesHeartbeat({ hpPath, maxhpPath, additionalActorTypes } = {}) {
   const mudar = {};
-  if (ERRADOS_HEARTBEAT.has(String(hpPath ?? "").trim())) mudar.hpPath = PV_OD2.hpPath;
-  if (ERRADOS_HEARTBEAT.has(String(maxhpPath ?? "").trim())) mudar.maxhpPath = PV_OD2.maxhpPath;
+  const hp = caminho(hpPath, ERRADOS_HEARTBEAT, PV_OD2.hpPath);
+  const max = caminho(maxhpPath, ERRADOS_HEARTBEAT, PV_OD2.maxhpPath);
+  if (hp) mudar.hpPath = hp;
+  if (max) mudar.maxhpPath = max;
 
   const tipos = String(additionalActorTypes ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const faltam = PV_OD2.tipos.filter((t) => !tipos.map((s) => s.toLowerCase()).includes(t));
@@ -57,12 +59,24 @@ export function ajustesHeartbeat({ hpPath, maxhpPath, additionalActorTypes } = {
   return mudar;
 }
 
+/**
+ * O caminho a gravar, ou `null` se o atual serve. Vazio ou errado vira o certo;
+ * o que o Mestre escolheu fica, mas sem espaço em volta: os dois módulos usam
+ * o texto como está, e " actor.system.hp" (achado numa mesa, 1.70) quebrava o
+ * Health Estimate em toda ficha enquanto parecia certo para quem aparava.
+ */
+function caminho(valor, errados, certo) {
+  const bruto = String(valor ?? "");
+  const atual = bruto.trim();
+  if (atual === "" || errados.has(atual)) return certo;
+  return bruto !== atual ? atual : null;
+}
+
 /** O que trocar no Health Estimate: o caminho, ou `null` se já está certo. */
 export function ajusteHealthEstimate(fracaoHP) {
-  const atual = String(fracaoHP ?? "").trim();
   // vazio funciona (ele cai no `primaryTokenAttribute` do sistema, que é "hp"),
   // mas fica explícito para não depender disso
-  return atual === "" || ERRADOS_ESTIMATE.has(atual) ? PV_OD2.fracao : null;
+  return caminho(fracaoHP, ERRADOS_ESTIMATE, PV_OD2.fracao);
 }
 
 function opcao(modulo, chave) {

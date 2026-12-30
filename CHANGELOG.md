@@ -1,0 +1,230 @@
+# Changelog do Space Dragon
+
+As notas de cada versão, da mais nova para a mais antiga. O resumo está no
+[README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
+[releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
+
+## 1.70 — Health Estimate com o caminho certo, termo da nave e README
+
+- **Health Estimate.** Um caminho de PV gravado com espaço na frente
+  (`" actor.system.hp"`) quebrava a estimativa de PV em todas as fichas, e o
+  Space Dragon, que apara antes de comparar, achava que estava certo e não
+  regravava. Agora o caminho é regravado sem o espaço (o que o Mestre escolheu
+  continua, só aparado). Vale também para os caminhos do Heartbeat.
+- **Ficha de Nave.** O aviso dos Aposentos dizia "Alcance da Força", termo do
+  Star Wars, também nas mesas de Space Dragon: agora diz "alcance mental".
+- **README** reescrito para quem vai instalar, com prints da mesa, e este
+  CHANGELOG com as notas que estavam espalhadas nele.
+
+## 1.69 — Painel do Mestre no tema
+
+O painel é criado com `new DialogV2`
+e ficou fora da marcação da 1.68; agora leva `sd-dialogo`, os grupos
+(Tripulação, Ameaças, Naves) viram a barra e o PV de quem caiu usa a cor de
+Erro.
+
+## 1.68 — Janelas dos módulos no tema
+
+Os diálogos do Space Dragon (teste,
+JP, baú, munição, descanso, nave, relíquias…) e os do Star Wars SD (1.65)
+levam a classe `sd-dialogo`, posta em cada chamada; com o tema ligado, eles
+ganham cabeçalho em barra, fundo papel e campos e botões da paleta, e o botão
+padrão vem destacado. Os diálogos do sistema e de outros módulos não mudam.
+
+## 1.67 — Cartão de poder, relíquias e dados no texto (com o tema)
+
+O cartão
+de poder do sistema repetia Alcance, Duração e JP (no cabeçalho e de novo na
+descrição): na exibição, saem da descrição só os parágrafos cujo conteúdo já
+está no cabeçalho, e os campos ficam numa linha. O título do poder e o das
+relíquias ganham a barra dos outros cartões, e o dado no meio do texto sai do
+marrom do Foundry para a paleta.
+
+## 1.66 — Rolagens e automação no estilo do cartão novo (com o tema)
+
+A
+rolagem comum do Foundry (JP, testes, iniciativa) ganha a fórmula em pílula e
+o total na barra grande, como o cartão do QDV. O cartão de automação do Space
+Dragon (vários alvos, por isso sem "um total") vira fileiras com o fio da
+paleta, e as linhas "acertou" e "errou" ganham a cor de Acerto e Erro,
+reconhecidas na exibição pelo próprio texto do idioma.
+
+## 1.65 — Lista dos seletores no escuro
+
+Com o tema no escuro, a lista
+aberta de um seletor (nível, alinhamento…) vinha em branco: o texto seguia a
+paleta (claro) e o fundo era o nativo do navegador (claro também). As
+`<option>` ganham fundo e cor da paleta.
+
+## 1.64 — Tema como opção do Mestre
+
+"Ficha no estilo da impressa" deixa
+de ser por navegador e deixa de ser "em teste": vira opção do mundo, que o
+Mestre liga uma vez e vale para todos (fichas, chat, livro e compêndios).
+Continua desligada por padrão. A escolha que cada um fez no próprio navegador
+deixa de valer.
+
+## 1.63 — Cartão de ataque e de dano mais limpo (com o tema)
+
+O cartão do QDV
+repetia o resultado três vezes e empilhava cinco rótulos. Com o tema ligado, o
+topo dele é redesenhado na exibição (`module/cartao-compacto.js`), no estilo
+do cartão do Tormenta 20 que a mesa mostrou: a arma com a imagem, o alvo
+numa linha, a seção com losango e fio, a fórmula numa pílula, o total grande
+numa barra com Acerto/Erro na cor da paleta, e o resto (d20 natural,
+alcance, tipo de dano) numa linha miúda. A mensagem gravada não muda; crítico
+e botões ficam embaixo, como estavam.
+
+## 1.62 — Níveis 16 a 20
+
+O seletor ia ao 20º desde cedo, mas do 16º em
+diante a ficha mostrava BA 0 e JP 0, e no 15º o XP do próximo nível vinha 0. O
+Old Dragon 2 define a tabela da classe com os campos 1 a 15 fixos, e o que
+passa disso é descartado ao carregar e ao arrastar a classe para a ficha. Agora
+a classe de dados do item de classe é trocada, no `init`, por uma subclasse que
+vai ao 20º (os cálculos continuam os do sistema). E no `ready` o Mestre ativo
+completa os níveis 16 a 20 das classes já gravadas no mundo (fichas, itens
+soltos, compêndios do mundo destrancados) copiando da classe de origem nos
+compêndios dos módulos. Só preenche nível vazio; classe inventada pela mesa fica
+como está; rodar de novo não muda nada (`module/niveis-altos.js`).
+
+## 1.61 — Opções fora do menu
+
+Cinco opções que a mesa mantinha desligadas
+saem das Configurações: as três da Ordem de Ação (usar, gravar no rastreador,
+perguntar ao começar o combate), o Combate Cinematográfico de naves e o Ataque
+automático nas armas (quem ataca é o QDV; o padrão desta passa a desligado,
+para não duplicar o ataque num mundo novo). O código fica: voltar é trocar
+`config: false` por `config: true` no registro da opção.
+
+## 1.60 — Para todos, sem a opção
+
+Os rótulos do cartão de ataque do QDV
+(Atacante, Alvo, D20, Total, Fórmula) perdem a sombra preta que o Foundry 13
+põe em todo `dl dt` e que os borrava no balão claro. E as fichas não estreitam
+além do ponto em que o layout do OD2 ainda cabe (personagem 820 px, ajudante
+780, nave 720, ameaça 640); antes, a 620 px, cabeçalho e CA estouravam a
+janela.
+
+## 1.57 a 1.60 — Ficha no estilo da impressa
+
+Opção do navegador, desligada
+por padrão: a ficha de personagem ganha a cara da ficha impressa do Space
+Dragon 2ª ed. (fonte Barlow Condensed, caixas de borda preta, títulos em barra
+preta com canto cortado, cabeçalho verde-azulado). Só CSS, em
+`styles/tema-pdf.css`, todo sob `body.sd-tema-pdf`; nenhum campo muda de lugar,
+e a nave, a ameaça e os itens ficam como estão. A fonte vai em `fonts/` com a
+licença (SIL OFL 1.1). Na 1.58: vale em toda ficha de ator (personagem, nave,
+ameaça e ajudante; as de item ficam de fora), tem versão escura que segue o
+esquema de cores das aplicações do Foundry (`theme-dark` no `<body>`, porque a
+ficha V1 do OD2 é sempre marcada clara), e botões e ícones seguem a paleta.
+Na 1.59: também as fichas de item, as abas das fichas de item, e as caixas que
+o OD2 pinta de branco fixo (habilidades de raça e classe, Idiomas, editores de
+Detalhes, Ação Heroica do ajudante, `<code>`, dicas do QDV), que no escuro
+deixavam o texto invisível. As cores ficam todas em variáveis `--sdp-*`: o Star Wars
+SD (1.61) troca só elas, pela paleta do livro.
+Na 1.60: o chat inteiro (balão, cabeçalho, botões e dados), com os quatro
+cartões (teste do Space Dragon, automação e nave, Star Wars e o ataque do QDV)
+num desenho só e Acerto/Erro em cores próprias; o livro de regras dos dois
+módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
+diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
+(seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
+pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+## 1.57 — Migração das ameaças e dos ícones de arma
+
+A correção das imagens das ameaças (1.55.1) passa a entrar
+também nos compêndios do mundo que não estão trancados (os de campanha), e as
+armas que já estavam no mundo perdem o ícone de arco quando são de fogo
+(ícone novo) ou de arremesso (`throw.svg`). Só o Mestre ativo grava; rodar de
+novo não muda nada.
+
+## 1.52–1.56 — Interface nova
+
+Testada da 1.52 à 1.55 atrás de uma opção do
+navegador e aprovada pelo Mestre; desde a 1.56 vale para todos e a opção saiu
+(voltar ao de antes é reinstalar a 1.55.1). Inclui: Grandeza no lugar de Arcana/Divina/Necromante/
+Ilusionista na ficha de poder (as tradições só somem quando vazias), valores em
+CR, "Veículos & Transportes", aba de Poderes sem "magias", cabeçalho da ficha
+sem texto cortado e o nome inteiro da classe. Na 1.53: janela de teste com
+largura fixa e sem a nota "(campo … da ficha)", e ficha de item que abre em
+640 × 600 (o tamanho que o jogador escolher depois fica). Na 1.54: arma de fogo com
+ícone próprio no lugar do arco do sistema (só na exibição, o item não muda),
+Flecha/Virote/Haste/Item mágico escondidos quando desmarcados, `@UUID[...]` da
+descrição convertido em link, e Ficha de Nave sem Desarmado, Escalar e Nadar. Na 1.55: o campo de relíquias da Ficha de Ameaça diz "O ofensiva · D defensiva ·
+U utilitária" e mostra um exemplo.
+
+## 1.55 — Retrato e token das ameaças
+
+Até a 1.54 as 59 ameaças do bestiário
+apontavam para imagens que o Old Dragon 2 nunca teve, e saíam com retrato e
+token quebrados. Agora cada uma usa o medalhão do seu conceito
+(`icons/ameacas/`: humanoide, besta, constructo, inseto, gosma, planta,
+dragão). Desde a 1.55.1, ao carregar o mundo o Mestre ativo também corrige as que já
+estavam nele (`migrar-ameacas.js`): ficha, token padrão e tokens das cenas.
+Troca só o caminho que nunca abriu imagem; imagem escolhida à mão fica.
+`tools/teste-imagens.mjs` confere toda imagem dos compêndios: as do módulo
+precisam existir, e as de fora precisam estar em `tools/imagens-conferidas.json`,
+abertas uma a uma no servidor da mesa. As capturas de antes estão em
+`ux-linha-de-base/2026-12-29`, fora do repositório. Na 1.56 os compêndios
+passam a trazer o ícone de arma de fogo (e o de arremesso nas granadas), então ele
+aparece também na barra lateral e no chat.
+
+## 1.51 — Baú da Tripulação
+
+O saque comum, de onde cada um pega o que quiser.
+O Mestre cria pelo Painel do Mestre (*Baú da Tripulação*): é uma ficha de
+personagem marcada pelo módulo, com todos os jogadores como Proprietários, e
+fica fora do grupo Tripulação. Arrastar um item do baú para a própria ficha
+**move** o item (pergunta quantos, quando há pilha) e soma na pilha igual que
+já existir; arrastar da ficha para o baú deposita. Recipientes, e o que se
+solta sobre eles, seguem o QDV, que já move sem duplicar. O botão *Créditos do
+baú* move créditos entre o baú e uma ficha de quem clica. Cada movimento sai
+num cartão no chat. No saque do Star Wars SD, o baú é o primeiro destino do
+*Entregar*.
+
+## 1.50.1 — Atualização sem cache velho
+
+O servidor da mesa manda o navegador
+guardar os scripts por 4 horas. O zip agora entra por `module/sd-<versão>.js` e
+todo import leva `?v=<versão>`, então a página nova busca os arquivos novos. Só o
+zip muda (`tools/empacotar.py`); no repositório os nomes seguem os de sempre. Desde
+a 1.50.3 os estilos também: o manifesto do zip aponta para `styles/<nome>-<versão>.css`.
+
+## 1.50 — Penalidade de alcance
+
+No ataque à distância pelo QDV, com um token
+de quem atira e um alvo marcado, a régua da cena dá a faixa do Cap. 7 pelo
+alcance da T5-1 (`shoot_range`): queima-roupa +2 no ataque e no dano (arma de
+fogo até 3 m), média −2 (até 2×), longa −4 (até 3×) e aviso fora de alcance.
+A cena precisa estar em metros, pés ou km; em outra unidade, ou sem token e
+alvo, nada muda. A opção de mundo *Penalidade de alcance automática* desliga.
+Vale nos dois caminhos: o ataque pelo QDV e o ataque da ficha com alvo marcado
+(automação de armas, que mostra a faixa como parcela da conta no cartão, 1.50.2).
+Na revisão do ataque (Shift + clique), cada alvo mostra a faixa que vai entrar (1.50.3).
+No ataque pelo QDV, o cartão dele ganha a linha *Alcance* com a faixa somada (1.50.4).
+Desde a 1.52, uma arma cuja descrição traz a tabela do livro dela (as do Star
+Wars SD: *queima-roupa 0–20 m (+2), curto 21–40 (−2), médio 41–60 (−5), longo
+61–80 (−10)*) usa essa tabela, inclusive no arremesso; as do Space Dragon seguem
+a do Cap. 7. A leitura é pela descrição, para valer também nas cópias que já
+estão nas fichas.
+
+## 1.49 — Munição e recarga
+
+O QDV desconta o disparo da munição equipada.
+Os perfis de munição da mesma arma (Arsenal Galáctico do Star Wars SD, ou
+`flags.spacedragon.municaoDe`) equipados juntos dividem o mesmo saldo, e o QDV
+pergunta o modo na hora do tiro. Na aba de ataques, a arma de disparo com carga
+reserva desequipada mostra *Recarregar (N)*: a reserva entra, a carga usada fica
+no inventário e sai um cartão avisando que a ação do turno foi gasta. Com o QDV
+ligado, o rastreamento de munição do OD2 2.6.1 não roda e não há desconto em
+dobro.
+
+## 1.48 — Desfazer dano
+
+O cartão *Dano aplicado* do Qualidade de Vida e o
+botão *Aplicar em (alvo)* ganham, só para o Mestre, o botão *Desfazer dano*:
+devolve o dano até o PV máximo, pergunta se o PV mudou depois, tira o
+Inconsciente, o Morto e o derrotado que esse dano causou e libera o *Aplicar*
+de novo. Naves no combate cinemático ficam de fora, porque o escudo também
+muda.

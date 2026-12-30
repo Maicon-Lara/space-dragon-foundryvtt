@@ -1,68 +1,143 @@
 # Space Dragon — módulo para Foundry VTT
 
-O conteúdo do *Space Dragon — Livro Básico Aprimorado* como compêndios para o
-Foundry VTT, rodando no sistema **Old Dragon 2**.
+O *Space Dragon — Livro Básico Aprimorado* inteiro como compêndios para o
+**Foundry VTT v13**, rodando no sistema **Old Dragon 2**, com a ficha ajustada
+para as regras do livro e a automação de mesa que o livro pede.
 
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.69.0 — os onze capítulos portados.** 503 documentos em onze
-> compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
-> classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
-> feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
-> rolagem, 24 macros, 40 efeitos do QdV e 11 journals de regra, um por capítulo.
+![Ficha de personagem no estilo da ficha impressa](docs/img/ficha-personagem-claro.png)
 
-## O que ele é
+## Instalação
 
-Um **módulo de conteúdo** para o sistema `olddragon2e` — não um sistema próprio.
-O sistema continua sendo o do Old Dragon 2; este módulo só entrega compêndios.
+1. Instale o sistema **Old Dragon 2e** (2.0 ou mais novo; conferido no 2.6.1).
+2. Em *Instalar Módulo*, cole o manifesto:
 
-## O que a ficha do OD2 calcula errado
+   ```
+   https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases/latest/download/module.json
+   ```
 
-A ficha calcula o modificador pela tabela **dela**: faixa neutra em 9–12, e para
-em 20. A do Space Dragon tem faixa neutra em **10–11** e vai até **29**.
+3. No mundo, ative **Space Dragon**.
 
-**Ignore o modificador que a ficha exibe** e use o das tabelas T1-1 a T1-6, que
-estão no compêndio de Regras. Não há como consertar isso de dentro de um módulo
-— quem calcula é o sistema.
+**Recomendados:**
 
-## Onde anotar cada atributo
+- [libWrapper](https://foundryvtt.com/packages/lib-wrapper): encadeia com
+  segurança o que o módulo muda no sistema. Sem ele, uma implementação reserva
+  é usada e o Mestre recebe um aviso.
+- *Old Dragon 2 — Qualidade de Vida* (QdV): ataque, dano e efeitos
+  automáticos. O Space Dragon acerta o que é diferente na regra dele (veja
+  [Com o Qualidade de Vida](#com-o-old-dragon-2-qualidade-de-vida)).
 
-A ficha do OD2 tem seis campos rotulados com os nomes dele. Três atributos do
-Space Dragon têm nome próprio, então o módulo adota esta colocação:
+Para o cenário Star Wars, instale também o
+[Star Wars — Suplemento para Space Dragon](https://github.com/Maicon-Lara/starwars-spacedragon-foundryvtt),
+que usa este módulo como livro básico.
 
-| Space Dragon | campo na ficha |
-|---|---|
-| Força | Força |
-| Destreza | Destreza |
-| Constituição | Constituição |
-| **Ciência** | **Inteligência** |
-| **Intelecto** | **Sabedoria** |
-| **Comunicação** | **Carisma** |
+## O que vem no módulo
 
-**Isto é convenção do módulo, não regra do jogo.** Nenhum número muda — a tabela
-só diz onde escrever. A colocação sai do que o próprio livro diz que cada
-atributo faz: a Ciência é aptidão tecnológica, o Intelecto é proteção mental, a
-Comunicação é reação e seguidores. Vive em `tools/data/onde-anotar.mjs`.
-
-## O que já está pronto
-
-**O livro inteiro**, dos onze capítulos. Sem a arte, a diagramação e os logos,
-que os créditos excluem da permissão de reprodução.
+**O livro inteiro**, dos onze capítulos: 503 documentos em onze compêndios,
+agrupados na pasta **Space Dragon** da barra de compêndios. Sem a arte, a
+diagramação e os logos, que os créditos excluem da permissão de reprodução.
 
 | Compêndio | Conteúdo |
 |---|---|
-| **Espécies** | Humano, Androide, Mutante — o Mutante escolhe as duas mutações na própria ficha |
-| **Classes** | as 4 do Cap. 3 e as 13 especializações, cada uma como classe própria que herda a base |
+| **Espécies** | Humano, Androide, Mutante; o Mutante escolhe as duas mutações na própria ficha |
+| **Classes** | as 4 do Cap. 3 e as especializações, cada uma como classe própria que herda a base, do 1º ao 20º nível |
 | **Equipamento** | 32 armas, 8 vestes e 24 itens gerais, do Cap. 5 |
 | **Poderes Mentais** | os 101 do Cap. 9, uma pasta por Grandeza |
 | **Aparatos** | 54 aparatos e 26 feitos científicos, do Cap. 8 |
+| **Naves e Veículos** | os tipos de nave, as câmaras e os equipamentos do Cap. 10 |
 | **Bestiário** | 49 criaturas e 8 personagens de exemplo, do Cap. 11 |
-| **Macros** | um botão por teste de porcentagem, mais PV, dano crítico e ordem de ação |
 | **Tabelas** | T2-1 rolável, clichês e interesses de exploração |
-| **Regras** | onze journals: atributos, mutações, subatributos, testes, equipamento, aparatos, poderes mentais, combate, naves, seção do mestre e aventuras |
+| **Regras** | onze journals, um por capítulo |
+| **Macros** | um botão por teste de porcentagem, mais PV, dano crítico e ordem de ação |
+| **Efeitos (QdV)** | 40 efeitos prontos para o gerenciador do QdV |
 
-## O que o módulo conserta na ficha
+### Na mesa
+
+- **A ficha na escala do Space Dragon.** Modificadores, ataque, CP, PV e JP
+  saem pela escala do livro, o nível vai ao 20º, os poderes à 10ª Grandeza, e
+  os rótulos são os do livro (Ciência, Intelecto, Comunicação, CP, JPR/JPF/JPM).
+  As mutações do Mutante entram sozinhas.
+- **Testes de porcentagem e JP pela regra.** A janela de teste lê a ficha, rola
+  1d100 contra a faixa do nível e manda um cartão para o chat. A JP é rolada
+  como o livro manda.
+- **Botão Usar** nos aparatos, poderes mentais e ataques especiais: rola o que
+  o item pede, e cada alvo resolve a JP e aplica o resultado pelo cartão do
+  chat. Anulação, contra-ataque e Resistência Mental são automáticos.
+- **Estados de dano do Cap. 7.** Redução de Dano, inconsciente em 0 PV,
+  JPF por rodada abaixo de 0 e morte nos Danos Mortais, por qualquer caminho
+  que mude o PV. O Mestre pode **desfazer** um dano aplicado.
+- **Ficha de Nave** com o combate do Cap. 10: postos que leem a ficha de quem
+  está neles, disparo com alcance medido no mapa, avarias e a XP de nave
+  abatida. As regras a mais (Regras Compiladas e regras da casa) são opções.
+- **Ficha de Ameaça** com o gerador de relíquias (O, D, U) e o retrato do
+  conceito de cada criatura.
+- **Painel do Mestre** e **Baú da Tripulação**: a mesa inteira numa janela
+  (PV, CP, condições, teste secreto, saque) e um baú comum de onde cada um
+  pega o que quiser.
+- **Com o QdV:** alcance da arma medido no mapa (queima-roupa, média, longa),
+  munição e recarga com saldo por arma, e o cartão de ataque e de dano mais
+  enxuto.
+- **Ficha no estilo da impressa.** Opção do Mestre, desligada por padrão. Com
+  ela, fichas, chat, livro de regras, compêndios e janelas ganham a cara da
+  ficha impressa do Space Dragon 2ª ed., no claro e no escuro.
+
+## Como fica na mesa
+
+Com a *Ficha no estilo da impressa* ligada. O esquema de cores (claro ou
+escuro) segue a configuração do Foundry de cada jogador.
+
+| Ficha de personagem no escuro | Ficha de Nave |
+|---|---|
+| ![Ficha de personagem no escuro](docs/img/ficha-personagem-escuro.png) | ![Ficha de Nave](docs/img/ficha-nave.png) |
+
+| Ameaça do bestiário | Janela de teste de porcentagem |
+|---|---|
+| ![Ficha de ameaça](docs/img/ficha-ameaca.png) | ![Janela de teste](docs/img/janela-teste.png) |
+
+No chat, o ataque e o dano do QdV aparecem num cartão enxuto, e o teste de
+porcentagem e a JP no mesmo desenho:
+
+![Cartões de ataque, dano e teste no chat, no claro e no escuro](docs/img/chat.png)
+
+## Opções do Mestre
+
+Em *Configurações › Configurar Módulos › Space Dragon*. As de nave estão em
+[Naves](#naves-só-o-livro-ou-com-as-regras-a-mais).
+
+| Opção | O que faz | Padrão |
+|---|---|---|
+| **Modificadores de atributo do Space Dragon** | a ficha calcula pela escala do livro (faixa neutra 10–11, teto 29). Desligada, volta à do Old Dragon 2 sem tocar em nada gravado | ligada |
+| **Fichas Space Dragon como padrão** | todo personagem abre na Ficha Space Dragon e todo monstro na Ficha de Ameaça. Desligue numa mesa mista com fichas do Old Dragon 2 | ligada |
+| **Botão Usar nos aparatos, poderes e ataques especiais** | o botão que rola e resolve pelo cartão do chat | ligada |
+| **Botão de aplicar dano no alvo** | com o dano automático do QdV desligado, o cartão de dano ganha o botão de aplicar | ligada |
+| **Penalidade de alcance automática** | a faixa de alcance entra sozinha no ataque à distância | ligada |
+| **Revisar ataques antes de rolar** | abre a revisão em todo ataque (sem ela, Shift + clique) | desligada |
+| **Ficha no estilo da impressa** | o tema da ficha impressa para a mesa toda | desligada |
+
+> **Sem a opção de modificadores**, a ficha usa a tabela do Old Dragon 2
+> (faixa neutra 9–12, teto 20): aí o modificador que ela mostra não é o do
+> Space Dragon, e vale o das tabelas T1-1 a T1-6, no compêndio de Regras.
+
+## O que mudou
+
+As notas de cada versão estão no [CHANGELOG](CHANGELOG.md) e nas
+[releases](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
+Resumo:
+
+| Versões | Mudança |
+|---|---|
+| **1.70** | O Health Estimate volta a mostrar o PV quando o caminho gravado tinha espaço em volta. O aviso de viagem da Ficha de Nave usa "alcance mental". README e CHANGELOG novos. |
+| **1.60 a 1.69** | O tema "ficha impressa" chega a tudo: chat (cartão de ataque e dano enxuto, rolagens, automação, poderes), livro de regras, compêndios, janelas e o Painel do Mestre, e vira opção do Mestre para a mesa toda. Níveis 16 a 20 com BA, JP e XP certos. Opções que a mesa não usava saem do menu. Fichas não estreitam além do que o layout aguenta. |
+| **1.55 a 1.59** | Retrato e token de todas as ameaças do bestiário, corrigidos também nas que já estavam no mundo. Ícone de arma de fogo. Primeira versão do tema "ficha impressa", com modo escuro e fichas de item. |
+| **1.52 a 1.56** | Interface nova para todos: Grandeza no lugar das tradições de magia, valores em CR, janela de teste mais limpa, ficha de item no tamanho certo, links na descrição. |
+| **1.48 a 1.51** | Desfazer dano, munição e recarga com o QdV, penalidade de alcance automática, atualização sem código velho no cache do navegador e o Baú da Tripulação. |
+| **até 1.47** | Os onze capítulos, a Ficha de Nave e o combate espacial, o Botão Usar, os estados de dano e a integração com o QdV. |
+
+## A ficha
+
+### O que o módulo acerta na ficha do Old Dragon 2
 
 O sistema Old Dragon 2 calcula com a escala dele, que não é a do Space Dragon.
 O módulo troca os seis modificadores de atributo no modelo de dados, e com isso
@@ -85,7 +160,32 @@ As alterações no sistema passam pelo [libWrapper](https://foundryvtt.com/packa
 recomendado. Sem ele, uma implementação reserva é usada e um aviso aparece para o
 Mestre.
 
-## Só o livro base, ou com as regras a mais nas naves
+### Onde anotar cada atributo
+
+A ficha do OD2 tem seis campos rotulados com os nomes dele. Três atributos do
+Space Dragon têm nome próprio, então o módulo adota esta colocação:
+
+| Space Dragon | campo na ficha |
+|---|---|
+| Força | Força |
+| Destreza | Destreza |
+| Constituição | Constituição |
+| **Ciência** | **Inteligência** |
+| **Intelecto** | **Sabedoria** |
+| **Comunicação** | **Carisma** |
+
+**Isto é convenção do módulo, não regra do jogo.** Nenhum número muda — a tabela
+só diz onde escrever. A colocação sai do que o próprio livro diz que cada
+atributo faz: a Ciência é aptidão tecnológica, o Intelecto é proteção mental, a
+Comunicação é reação e seguidores. Vive em `tools/data/onde-anotar.mjs`.
+
+### As porcentagens
+
+Subjugar, furtividade, clonagem, aptidão tecnológica e a chance de poder mental
+são `%`, e o OD2 não trabalha assim. Estão **como o livro as escreve** — o
+módulo não converte, e elas se resolvem rolando percentual na mesa.
+
+## Naves: só o livro, ou com as regras a mais
 
 O combate de naves do Cap. 10 vale sempre: T10-6, disparo, ativar equipamento,
 manobra evasiva, T10-5 e penalidade por avaria. Duas coisas que a Ficha de Nave
@@ -227,181 +327,6 @@ dele; o resto é opção do Qualidade de Vida que a mesa liga ou desliga.
   Cap. 7 — 1 por nível, 2 com Recuperação Acelerada, 1 a cada 2 dias com
   Recuperação Lenta, nenhum para androide. Sai um cartão só no chat.
 
-**Desfazer dano (1.48).** O cartão *Dano aplicado* do Qualidade de Vida e o
-botão *Aplicar em (alvo)* ganham, só para o Mestre, o botão *Desfazer dano*:
-devolve o dano até o PV máximo, pergunta se o PV mudou depois, tira o
-Inconsciente, o Morto e o derrotado que esse dano causou e libera o *Aplicar*
-de novo. Naves no combate cinemático ficam de fora, porque o escudo também
-muda.
-
-**Munição e recarga (1.49).** O QDV desconta o disparo da munição equipada.
-Os perfis de munição da mesma arma (Arsenal Galáctico do Star Wars SD, ou
-`flags.spacedragon.municaoDe`) equipados juntos dividem o mesmo saldo, e o QDV
-pergunta o modo na hora do tiro. Na aba de ataques, a arma de disparo com carga
-reserva desequipada mostra *Recarregar (N)*: a reserva entra, a carga usada fica
-no inventário e sai um cartão avisando que a ação do turno foi gasta. Com o QDV
-ligado, o rastreamento de munição do OD2 2.6.1 não roda e não há desconto em
-dobro.
-
-**Penalidade de alcance (1.50).** No ataque à distância pelo QDV, com um token
-de quem atira e um alvo marcado, a régua da cena dá a faixa do Cap. 7 pelo
-alcance da T5-1 (`shoot_range`): queima-roupa +2 no ataque e no dano (arma de
-fogo até 3 m), média −2 (até 2×), longa −4 (até 3×) e aviso fora de alcance.
-A cena precisa estar em metros, pés ou km; em outra unidade, ou sem token e
-alvo, nada muda. A opção de mundo *Penalidade de alcance automática* desliga.
-Vale nos dois caminhos: o ataque pelo QDV e o ataque da ficha com alvo marcado
-(automação de armas, que mostra a faixa como parcela da conta no cartão, 1.50.2).
-Na revisão do ataque (Shift + clique), cada alvo mostra a faixa que vai entrar (1.50.3).
-No ataque pelo QDV, o cartão dele ganha a linha *Alcance* com a faixa somada (1.50.4).
-Desde a 1.52, uma arma cuja descrição traz a tabela do livro dela (as do Star
-Wars SD: *queima-roupa 0–20 m (+2), curto 21–40 (−2), médio 41–60 (−5), longo
-61–80 (−10)*) usa essa tabela, inclusive no arremesso; as do Space Dragon seguem
-a do Cap. 7. A leitura é pela descrição, para valer também nas cópias que já
-estão nas fichas.
-
-**Atualização sem cache velho (1.50.1).** O servidor da mesa manda o navegador
-guardar os scripts por 4 horas. O zip agora entra por `module/sd-<versão>.js` e
-todo import leva `?v=<versão>`, então a página nova busca os arquivos novos. Só o
-zip muda (`tools/empacotar.py`); no repositório os nomes seguem os de sempre. Desde
-a 1.50.3 os estilos também: o manifesto do zip aponta para `styles/<nome>-<versão>.css`.
-
-**Baú da Tripulação (1.51).** O saque comum, de onde cada um pega o que quiser.
-O Mestre cria pelo Painel do Mestre (*Baú da Tripulação*): é uma ficha de
-personagem marcada pelo módulo, com todos os jogadores como Proprietários, e
-fica fora do grupo Tripulação. Arrastar um item do baú para a própria ficha
-**move** o item (pergunta quantos, quando há pilha) e soma na pilha igual que
-já existir; arrastar da ficha para o baú deposita. Recipientes, e o que se
-solta sobre eles, seguem o QDV, que já move sem duplicar. O botão *Créditos do
-baú* move créditos entre o baú e uma ficha de quem clica. Cada movimento sai
-num cartão no chat. No saque do Star Wars SD, o baú é o primeiro destino do
-*Entregar*.
-
-**Interface nova (1.52–1.56).** Testada da 1.52 à 1.55 atrás de uma opção do
-navegador e aprovada pelo Mestre; desde a 1.56 vale para todos e a opção saiu
-(voltar ao de antes é reinstalar a 1.55.1). Inclui: Grandeza no lugar de Arcana/Divina/Necromante/
-Ilusionista na ficha de poder (as tradições só somem quando vazias), valores em
-CR, "Veículos & Transportes", aba de Poderes sem "magias", cabeçalho da ficha
-sem texto cortado e o nome inteiro da classe. Na 1.53: janela de teste com
-largura fixa e sem a nota "(campo … da ficha)", e ficha de item que abre em
-640 × 600 (o tamanho que o jogador escolher depois fica). Na 1.54: arma de fogo com
-ícone próprio no lugar do arco do sistema (só na exibição, o item não muda),
-Flecha/Virote/Haste/Item mágico escondidos quando desmarcados, `@UUID[...]` da
-descrição convertido em link, e Ficha de Nave sem Desarmado, Escalar e Nadar. Na 1.55: o campo de relíquias da Ficha de Ameaça diz "O ofensiva · D defensiva ·
-U utilitária" e mostra um exemplo.
-
-**Ficha no estilo da impressa (1.57, em teste).** Opção do navegador, desligada
-por padrão: a ficha de personagem ganha a cara da ficha impressa do Space
-Dragon 2ª ed. (fonte Barlow Condensed, caixas de borda preta, títulos em barra
-preta com canto cortado, cabeçalho verde-azulado). Só CSS, em
-`styles/tema-pdf.css`, todo sob `body.sd-tema-pdf`; nenhum campo muda de lugar,
-e a nave, a ameaça e os itens ficam como estão. A fonte vai em `fonts/` com a
-licença (SIL OFL 1.1). Na 1.58: vale em toda ficha de ator (personagem, nave,
-ameaça e ajudante; as de item ficam de fora), tem versão escura que segue o
-esquema de cores das aplicações do Foundry (`theme-dark` no `<body>`, porque a
-ficha V1 do OD2 é sempre marcada clara), e botões e ícones seguem a paleta.
-Na 1.59: também as fichas de item, as abas das fichas de item, e as caixas que
-o OD2 pinta de branco fixo (habilidades de raça e classe, Idiomas, editores de
-Detalhes, Ação Heroica do ajudante, `<code>`, dicas do QDV), que no escuro
-deixavam o texto invisível. As cores ficam todas em variáveis `--sdp-*`: o Star Wars
-SD (1.61) troca só elas, pela paleta do livro.
-Na 1.60: o chat inteiro (balão, cabeçalho, botões e dados), com os quatro
-cartões (teste do Space Dragon, automação e nave, Star Wars e o ataque do QDV)
-num desenho só e Acerto/Erro em cores próprias; o livro de regras dos dois
-módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
-diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
-(seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
-pastas); e nenhuma letra das fichas abaixo de 12 px.
-
-**Painel do Mestre no tema (1.69).** O painel é criado com `new DialogV2`
-e ficou fora da marcação da 1.68; agora leva `sd-dialogo`, os grupos
-(Tripulação, Ameaças, Naves) viram a barra e o PV de quem caiu usa a cor de
-Erro.
-
-**Janelas dos módulos no tema (1.68).** Os diálogos do Space Dragon (teste,
-JP, baú, munição, descanso, nave, relíquias…) e os do Star Wars SD (1.65)
-levam a classe `sd-dialogo`, posta em cada chamada; com o tema ligado, eles
-ganham cabeçalho em barra, fundo papel e campos e botões da paleta, e o botão
-padrão vem destacado. Os diálogos do sistema e de outros módulos não mudam.
-
-**Cartão de poder, relíquias e dados no texto (1.67, com o tema).** O cartão
-de poder do sistema repetia Alcance, Duração e JP (no cabeçalho e de novo na
-descrição): na exibição, saem da descrição só os parágrafos cujo conteúdo já
-está no cabeçalho, e os campos ficam numa linha. O título do poder e o das
-relíquias ganham a barra dos outros cartões, e o dado no meio do texto sai do
-marrom do Foundry para a paleta.
-
-**Rolagens e automação no estilo do cartão novo (1.66, com o tema).** A
-rolagem comum do Foundry (JP, testes, iniciativa) ganha a fórmula em pílula e
-o total na barra grande, como o cartão do QDV. O cartão de automação do Space
-Dragon (vários alvos, por isso sem "um total") vira fileiras com o fio da
-paleta, e as linhas "acertou" e "errou" ganham a cor de Acerto e Erro,
-reconhecidas na exibição pelo próprio texto do idioma.
-
-**Lista dos seletores no escuro (1.65).** Com o tema no escuro, a lista
-aberta de um seletor (nível, alinhamento…) vinha em branco: o texto seguia a
-paleta (claro) e o fundo era o nativo do navegador (claro também). As
-`<option>` ganham fundo e cor da paleta.
-
-**Tema como opção do Mestre (1.64).** "Ficha no estilo da impressa" deixa
-de ser por navegador e deixa de ser "em teste": vira opção do mundo, que o
-Mestre liga uma vez e vale para todos (fichas, chat, livro e compêndios).
-Continua desligada por padrão. A escolha que cada um fez no próprio navegador
-deixa de valer.
-
-**Cartão de ataque e de dano mais limpo (1.63, com o tema).** O cartão do QDV
-repetia o resultado três vezes e empilhava cinco rótulos. Com o tema ligado, o
-topo dele é redesenhado na exibição (`module/cartao-compacto.js`), no estilo
-do cartão do Tormenta 20 que a mesa mostrou: a arma com a imagem, o alvo
-numa linha, a seção com losango e fio, a fórmula numa pílula, o total grande
-numa barra com Acerto/Erro na cor da paleta, e o resto (d20 natural,
-alcance, tipo de dano) numa linha miúda. A mensagem gravada não muda; crítico
-e botões ficam embaixo, como estavam.
-
-**Níveis 16 a 20 (1.62).** O seletor ia ao 20º desde cedo, mas do 16º em
-diante a ficha mostrava BA 0 e JP 0, e no 15º o XP do próximo nível vinha 0. O
-Old Dragon 2 define a tabela da classe com os campos 1 a 15 fixos, e o que
-passa disso é descartado ao carregar e ao arrastar a classe para a ficha. Agora
-a classe de dados do item de classe é trocada, no `init`, por uma subclasse que
-vai ao 20º (os cálculos continuam os do sistema). E no `ready` o Mestre ativo
-completa os níveis 16 a 20 das classes já gravadas no mundo (fichas, itens
-soltos, compêndios do mundo destrancados) copiando da classe de origem nos
-compêndios dos módulos. Só preenche nível vazio; classe inventada pela mesa fica
-como está; rodar de novo não muda nada (`module/niveis-altos.js`).
-
-**Opções fora do menu (1.61).** Cinco opções que a mesa mantinha desligadas
-saem das Configurações: as três da Ordem de Ação (usar, gravar no rastreador,
-perguntar ao começar o combate), o Combate Cinematográfico de naves e o Ataque
-automático nas armas (quem ataca é o QDV; o padrão desta passa a desligado,
-para não duplicar o ataque num mundo novo). O código fica: voltar é trocar
-`config: false` por `config: true` no registro da opção.
-
-**Para todos, sem a opção (1.60).** Os rótulos do cartão de ataque do QDV
-(Atacante, Alvo, D20, Total, Fórmula) perdem a sombra preta que o Foundry 13
-põe em todo `dl dt` e que os borrava no balão claro. E as fichas não estreitam
-além do ponto em que o layout do OD2 ainda cabe (personagem 820 px, ajudante
-780, nave 720, ameaça 640); antes, a 620 px, cabeçalho e CA estouravam a
-janela.
-
-**Migração 1.57.** A correção das imagens das ameaças (1.55.1) passa a entrar
-também nos compêndios do mundo que não estão trancados (os de campanha), e as
-armas que já estavam no mundo perdem o ícone de arco quando são de fogo
-(ícone novo) ou de arremesso (`throw.svg`). Só o Mestre ativo grava; rodar de
-novo não muda nada.
-
-**Retrato e token das ameaças (1.55).** Até a 1.54 as 59 ameaças do bestiário
-apontavam para imagens que o Old Dragon 2 nunca teve, e saíam com retrato e
-token quebrados. Agora cada uma usa o medalhão do seu conceito
-(`icons/ameacas/`: humanoide, besta, constructo, inseto, gosma, planta,
-dragão). Desde a 1.55.1, ao carregar o mundo o Mestre ativo também corrige as que já
-estavam nele (`migrar-ameacas.js`): ficha, token padrão e tokens das cenas.
-Troca só o caminho que nunca abriu imagem; imagem escolhida à mão fica.
-`tools/teste-imagens.mjs` confere toda imagem dos compêndios: as do módulo
-precisam existir, e as de fora precisam estar em `tools/imagens-conferidas.json`,
-abertas uma a uma no servidor da mesa. As capturas de antes estão em
-`ux-linha-de-base/2026-12-29`, fora do repositório. Na 1.56 os compêndios
-passam a trazer o ícone de arma de fogo (e o de arremesso nas granadas), então ele
-aparece também na barra lateral e no chat.
-
 **Os estados de dano (Cap. 7)**
 
 Valem com ou sem o Qualidade de Vida, e para qualquer caminho que mude o PV — o
@@ -453,49 +378,6 @@ incorrect.". Ao abrir o mundo, o Mestre tem as opções deles acertadas sozinhas
 
 Um caminho que o Mestre já tenha trocado para outra coisa é mantido.
 
-## As porcentagens
-
-Subjugar, furtividade, clonagem, aptidão tecnológica e a chance de poder mental
-são `%`, e o OD2 não trabalha assim. Estão **como o livro as escreve** — o
-módulo não converte, e elas se resolvem rolando percentual na mesa.
-
-## Estrutura
-
-```
-tools/data/     o conteúdo — é AQUI que se edita
-  onde-anotar.mjs onde cada atributo mora na ficha (convenção, não regra)
-  atributos.mjs   as tabelas nativas T1-1..T1-6
-  mutacoes.mjs    as 20 mutações e as subtabelas
-  especies.mjs    Humano, Androide, Mutante
-  regras.mjs      o journal
-packs-src/      JSON legível — saída do build, entra no git para se diffar
-spacedragon-module/   o que o Foundry carrega
-```
-
-```
-npm install
-npm run build       # tools/data → packs-src → LevelDB
-npm test            # os testes, em paralelo (node tools/roda-testes.mjs --filtro nave roda só alguns)
-npm run publicar    # build + testes + zip
-```
-
-`packs-src/` e os LevelDB **nunca na mão**: são saída do build. Os LevelDB e o
-`spacedragon.zip` **não entram no git**: quem os gera é o build, local ou na
-release.
-
-## Como sai uma versão
-
-1. Suba a versão em `spacedragon-module/module.json` e faça o commit.
-2. Crie a release no GitHub com a tag `v<versão>` (ex.: `v1.27.0`) e as notas.
-3. O workflow `.github/workflows/release.yml` confere que a tag bate com o
-   `module.json`, roda o build e os testes, e anexa `spacedragon.zip` e
-   `module.json` à release. O `download` do manifesto publicado aponta para o
-   zip daquela versão, então dá para instalar uma versão antiga pela URL dela.
-
-Se a tag não bater com a versão, a release fica sem os anexos e o workflow
-acusa o erro. Todo push também roda o build completo em
-`.github/workflows/testes.yml`.
-
 ## O livro, capítulo a capítulo
 
 | Capítulo | Págs. | Estado |
@@ -511,6 +393,46 @@ acusa o erro. Todo push também roda o build completo em
 | 9 — Poderes Mentais | 41 | ✅ journal (anulação, contra-ataque e RM automáticos) + 112 poderes, da 1ª à 10ª Grandeza |
 | 10 — Espaçonaves e Estações | 15 | ✅ journal (T10-1 a T10-7, combate espacial) |
 | 11 — Seção do Mestre | 56 | ✅ journal + 61 criaturas + gerador de relíquias |
+
+## Para quem mexe no código
+
+### Estrutura
+
+```
+tools/data/     o conteúdo — é AQUI que se edita
+  onde-anotar.mjs onde cada atributo mora na ficha (convenção, não regra)
+  atributos.mjs   as tabelas nativas T1-1..T1-6
+  mutacoes.mjs    as 20 mutações e as subtabelas
+  especies.mjs    Humano, Androide, Mutante
+  regras.mjs      o journal
+packs-src/      JSON legível — saída do build, entra no git para se diffar
+spacedragon-module/   o que o Foundry carrega
+docs/img/       os prints deste README (fora do pacote)
+```
+
+```
+npm install
+npm run build       # tools/data → packs-src → LevelDB
+npm test            # os testes, em paralelo (node tools/roda-testes.mjs --filtro nave roda só alguns)
+npm run publicar    # build + testes + zip
+```
+
+`packs-src/` e os LevelDB **nunca na mão**: são saída do build. Os LevelDB e o
+`spacedragon.zip` **não entram no git**: quem os gera é o build, local ou na
+release.
+
+### Como sai uma versão
+
+1. Suba a versão em `spacedragon-module/module.json` e faça o commit.
+2. Crie a release no GitHub com a tag `v<versão>` (ex.: `v1.27.0`) e as notas.
+3. O workflow `.github/workflows/release.yml` confere que a tag bate com o
+   `module.json`, roda o build e os testes, e anexa `spacedragon.zip` e
+   `module.json` à release. O `download` do manifesto publicado aponta para o
+   zip daquela versão, então dá para instalar uma versão antiga pela URL dela.
+
+Se a tag não bater com a versão, a release fica sem os anexos e o workflow
+acusa o erro. Todo push também roda o build completo em
+`.github/workflows/testes.yml`.
 
 ## Licença
 
