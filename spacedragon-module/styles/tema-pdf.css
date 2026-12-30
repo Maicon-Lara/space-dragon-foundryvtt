@@ -772,3 +772,45 @@ body.sd-tema-pdf .chat-message .sd-automacao > button {
   width: 100%;
   margin: 3px 0 0;
 }
+
+/* ── Cartão de poder, cartões soltos e dados no texto (1.67) ──
+ * O título do cartão de poder do sistema (div.spell) e o das mensagens com um
+ * .title solto (relíquias, tabelas) ganham a barra dos outros cartões; os
+ * campos do poder ficam em linha. O dado no meio do texto (inline-roll) e o
+ * link de conteúdo saem do marrom do Foundry para a paleta. */
+body.sd-tema-pdf .chat-message :is(.message-content > .title, .spell > .title) {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 8px 100%, 0 calc(100% - 8px));
+  margin: 0 0 4px;
+  padding: 3px 8px;
+  font-family: var(--sdp-fonte);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.sd-tema-pdf .chat-message .spell > .title a { color: inherit; }
+body.sd-tema-pdf .chat-message .spell > .italic { color: var(--sdp-rotulo); margin-bottom: 2px; }
+body.sd-tema-pdf .chat-message .spell > div:has(> label) {
+  display: inline-block;
+  margin: 0 8px 2px 0;
+}
+body.sd-tema-pdf .chat-message .spell > div > label { color: var(--sdp-rotulo); }
+body.sd-tema-pdf .chat-message .spell > .spell-description {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--sdp-azul);
+}
+body.sd-tema-pdf .chat-message :is(.inline-roll, .content-link) {
+  background: var(--sdp-campo);
+  border: 1px solid var(--sdp-azul);
+  color: var(--sdp-tinta);
+  font-weight: 700;
+  /* em linha-bloco: o fio aparece inteiro, sem ser cortado pela linha de cima */
+  display: inline-block;
+  margin: 1px 0;
+  padding: 0 5px;
+  line-height: 1.35;
+  border-radius: 3px;
+}
+body.sd-tema-pdf .chat-message :is(.inline-roll, .content-link) i { color: var(--sdp-azul); }

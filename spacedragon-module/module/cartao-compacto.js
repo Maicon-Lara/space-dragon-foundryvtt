@@ -141,6 +141,36 @@ export function marcarAutomacao(html, padroes) {
   return n;
 }
 
+/**
+ * O cartão de poder do sistema (div.spell) mostra Alcance, Duração e JP no
+ * cabeçalho, e a descrição dos poderes do cenário repete as mesmas linhas
+ * ("Grandeza: 1ª" e "Alcance: … · Duração: … · JP: …"). Na exibição, tira da
+ * descrição só os parágrafos que começam por um desses rótulos E cujo
+ * conteúdo já está no cabeçalho; a mensagem gravada não muda.
+ */
+const ROTULOS_REPETIDOS = /^(Grandeza|Alcance|Duração|JP)\s*:/i;
+export function limparPoder(html) {
+  const poder = html?.querySelector?.(".spell");
+  const desc = poder?.querySelector?.(".spell-description");
+  if (!desc) return 0;
+  const cabecalho = [...poder.children].filter((c) => c !== desc).map((c) => c.textContent).join(" ");
+  const norm = (s) => String(s).replace(/\s+/g, " ").trim().toLowerCase();
+  const cab = norm(cabecalho);
+  let n = 0;
+  for (const p of [...desc.children]) {
+    if (p.tagName !== "P") break;
+    const t = norm(p.textContent);
+    if (!ROTULOS_REPETIDOS.test(t)) break;
+    // Cada valor do parágrafo ("toque", "instantâneo", "1ª"…) tem de estar no cabeçalho.
+    const valores = t.split("·").map((x) => x.split(":").slice(1).join(":").trim()).filter(Boolean);
+    const grandeza = /^grandeza/.test(t) && /grandeza/.test(cab);
+    if (!grandeza && !valores.every((v) => cab.includes(v))) break;
+    p.remove();
+    n += 1;
+  }
+  return n;
+}
+
 let padroes = null;
 const padroesDoIdioma = () => padroes ??= {
   acerto: padraoDe(globalThis.game?.i18n?.localize?.("spacedragon.auto.acertou")),
@@ -152,6 +182,7 @@ export function ligarCartaoCompacto() {
     if (!temaPdfLigado()) return;
     try { compactar(msg, html); } catch (e) { console.error("spacedragon | cartão compacto", e); }
     try { marcarAutomacao(html, padroesDoIdioma()); } catch (e) { console.error("spacedragon | cartão de automação", e); }
+    try { limparPoder(html); } catch (e) { console.error("spacedragon | cartão de poder", e); }
   });
   // O chat é desenhado antes do `ready`, antes deste gancho: as mensagens que
   // já estavam lá são redesenhadas uma vez.
