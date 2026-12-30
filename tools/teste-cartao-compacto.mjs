@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 
 import fs from "node:fs";
-const { lerCartao, montarCartao, padraoDe, tomDaLinha } = await import("../spacedragon-module/module/cartao-compacto.js");
+const { lerCartao, montarCartao, padraoDe, tomDaLinha, limparPoder } = await import("../spacedragon-module/module/cartao-compacto.js");
 
 // O HTML como o QDV 0.10.69 grava (sendAttackResultMessage / sendDamageMessage),
 // já com a linha de alcance que o Space Dragon acrescenta.
@@ -78,5 +78,30 @@ assert.equal(tomDaLinha("Ataque: 1d20 (15) +5 (BA) = 20", padroes), null);
 assert.equal(tomDaLinha("Fulano (acertou o teto): errou (3 contra CP 9).", padroes), "erro", "nome com parênteses não engana");
 assert.equal(padraoDe(""), null);
 assert.ok(padraoDe("Custo: {n} (x+y)*?").test("Custo: 3 (x+y)*?"), "caracteres especiais do texto são escapados");
+
+// ── O cartão de poder (1.67): tira da descrição só o que o cabeçalho já mostra ──
+// DOM mínimo: o bastante para limparPoder (children, tagName, textContent, remove).
+const no = (tag, cls, texto = "", filhos = []) => {
+  const n = { tagName: tag, className: cls, filhos, pai: null, get children() { return this.filhos; },
+    get textContent() { return texto + this.filhos.map((f) => f.textContent).join(" "); },
+    remove() { this.pai.filhos = this.pai.filhos.filter((f) => f !== this); },
+    querySelector(sel) { const c = sel.slice(1); for (const f of this.filhos) { if (f.className === c) return f; const r = f.querySelector(sel); if (r) return r; } return null; } };
+  for (const f of filhos) f.pai = n;
+  return n;
+};
+const poder = (cab, paragrafos) => {
+  const desc = no("DIV", "spell-description", "", paragrafos.map((t) => no("P", "", t)));
+  return no("LI", "chat-message", "", [no("DIV", "spell", "", [...cab.map((t) => no("DIV", "", t)), desc])]);
+};
+const restantes = (msg) => msg.querySelector(".spell-description").children.map((p) => p.textContent);
+const CAB = ["Truque Mental", "Universal (1º Grandeza)", "Alcance: Visual", "Duração: instantâneo", "JP: JPS"];
+let msg = poder(CAB, ["Grandeza: 1ª", "Alcance: Visual · Duração: instantâneo · JP: JPS", "O clássico aceno de mão.", "Alcance: só vale de dia."]);
+assert.equal(limparPoder(msg), 2, "tira Grandeza e a linha de Alcance/Duração/JP");
+assert.deepEqual(restantes(msg), ["O clássico aceno de mão.", "Alcance: só vale de dia."], "para no primeiro parágrafo de texto");
+msg = poder(CAB, ["Alcance: 30 m · Duração: 1 turno", "Texto."]);
+assert.equal(limparPoder(msg), 0, "valor diferente do cabeçalho: não tira");
+msg = poder(["Cura pela Força", "Divine (1º Circle)", "Range: -"], ["Grandeza: 1ª", "Texto."]);
+assert.equal(limparPoder(msg), 0, "mensagem antiga sem Grandeza no cabeçalho: não tira");
+assert.equal(limparPoder(no("LI", "chat-message", "Olá")), 0, "mensagem sem cartão de poder");
 
 console.log("teste-cartao-compacto: ok");

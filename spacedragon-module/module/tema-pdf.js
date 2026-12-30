@@ -1,5 +1,6 @@
 /**
- * Tema "ficha impressa" (em teste, 1.57; fichas de ator e escuro na 1.58; fichas de item na 1.59): a ficha com a cara da
+ * Tema "ficha impressa" (1.57; fichas de ator e escuro na 1.58; itens na 1.59; chat, livro e
+ * compêndios na 1.60; janelas dos módulos na 1.68; fora de teste desde a 1.69): a ficha com a cara da
  * ficha impressa do Space Dragon 2ª ed. O visual todo está em
  * styles/tema-pdf.css, sob `body.sd-tema-pdf`; aqui só se registra a opção e
  * se põe ou tira a classe do <body>.

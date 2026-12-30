@@ -125,7 +125,7 @@ Hooks.once("init", () => {
   // o combate de naves das Regras Compiladas, a nave modular e as três
   // camadas: opções de mundo, e a Ficha de Nave aberta se redesenha ao trocar
   registrarOpcoesDeNave(() => redesenharFichasDeNave());
-  // o tema "ficha impressa" em teste: opção do navegador, desligada (tema-pdf.js)
+  // o tema "ficha impressa": opção do Mestre (mundo), desligada por padrão (tema-pdf.js)
   // (o chat redesenha ao trocar: o cartão compacto do QDV só existe com o tema)
   registrarTemaPdf(() => redesenharChat());
   // no `init`, e não no `ready`: os ganchos de iniciativa do sistema entram no
