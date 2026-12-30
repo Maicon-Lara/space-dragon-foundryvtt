@@ -701,3 +701,13 @@ body.sd-tema-pdf .chat-message .od2ca-card > button {
   width: 100%;
   margin: 2px 0 0;
 }
+
+/* ── A lista aberta dos <select> (1.65) ────────────────────────────────────
+ * As <option> herdavam a cor do texto da paleta, mas a lista aberta usa o
+ * fundo nativo do navegador, que é claro: no escuro, o seletor de nível
+ * abria em branco, só com a opção destacada legível. Fundo e cor juntos. */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) select option,
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) select optgroup {
+  background: var(--sdp-campo);
+  color: var(--sdp-tinta);
+}
