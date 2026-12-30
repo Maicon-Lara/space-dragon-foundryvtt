@@ -6,7 +6,7 @@ Foundry VTT, rodando no sistema **Old Dragon 2**.
 **As regras são as do livro base, sem conversão.** Os modificadores, as
 porcentagens e a escala de 1 a 29 são os do Space Dragon.
 
-> **Estado: 1.61.0 — os onze capítulos portados.** 503 documentos em onze
+> **Estado: 1.62.0 — os onze capítulos portados.** 503 documentos em onze
 > compêndios, agrupados na pasta **Space Dragon** da barra de compêndios: 42 de
 > classe, 10 de espécie, 64 de equipamento, 101 poderes mentais, 80 aparatos e
 > feitos, 59 criaturas e personagens de exemplo, 68 de naves, 4 tabelas de
@@ -311,6 +311,17 @@ módulos (só a janela que mostra `.spacedragon-doc` ou `.starwars-sd-doc`, os
 diários do Mestre não mudam); as janelas dos compêndios dos dois módulos
 (seguem o tema da interface do Foundry, que é o delas, e mantêm a cor das
 pastas); e nenhuma letra das fichas abaixo de 12 px.
+
+**Níveis 16 a 20 (1.62).** O seletor ia ao 20º desde cedo, mas do 16º em
+diante a ficha mostrava BA 0 e JP 0, e no 15º o XP do próximo nível vinha 0. O
+Old Dragon 2 define a tabela da classe com os campos 1 a 15 fixos, e o que
+passa disso é descartado ao carregar e ao arrastar a classe para a ficha. Agora
+a classe de dados do item de classe é trocada, no `init`, por uma subclasse que
+vai ao 20º (os cálculos continuam os do sistema). E no `ready` o Mestre ativo
+completa os níveis 16 a 20 das classes já gravadas no mundo (fichas, itens
+soltos, compêndios do mundo destrancados) copiando da classe de origem nos
+compêndios dos módulos. Só preenche nível vazio; classe inventada pela mesa fica
+como está; rodar de novo não muda nada (`module/niveis-altos.js`).
 
 **Opções fora do menu (1.61).** Cinco opções que a mesa mantinha desligadas
 saem das Configurações: as três da Ordem de Ação (usar, gravar no rastreador,

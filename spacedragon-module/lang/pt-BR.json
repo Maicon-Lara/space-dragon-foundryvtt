@@ -460,6 +460,7 @@
   "spacedragon.auto.modoCorpo": "Corpo a corpo",
   "spacedragon.auto.modoArremesso": "Arremesso",
   "spacedragon.aviso.armasMigradas": "Space Dragon: {n} arma(s) e munição(ões) nas fichas foram atualizadas para os dados atuais do compêndio.",
+  "spacedragon.aviso.niveisCompletados": "Space Dragon: níveis 16 a 20 completados em {fichas} classe(s) nas fichas, {itens} classe(s) soltas e {compendio} nos compêndios do mundo.",
   "spacedragon.aviso.ameacasMigradas": "Space Dragon: imagens corrigidas em {atores} ficha(s) de ameaça, {tokens} token(s) nas cenas, {armas} arma(s) com o ícone de arco e {compendio} documento(s) dos compêndios do mundo.",
   "spacedragon.auto.ataqueFurtivo": "Ataque furtivo (+2 no ataque, dano ×{mult})",
   "spacedragon.auto.critico": "Acerto crítico! Consulte a T7-4.",

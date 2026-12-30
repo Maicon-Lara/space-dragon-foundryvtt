@@ -44,6 +44,7 @@ import { ligarMunicao } from "./municao.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
+import { estenderEsquemaDaClasse, completarNiveisNoReady } from "./niveis-altos.js";
 import { ligarInterfaceNova } from "./interface-nova.js";
 import { registrarTemaPdf, aplicarTemaPdf } from "./tema-pdf.js";
 import { ligarEstadosDeDano, rolarJPF } from "./estados-de-dano.js";
@@ -114,6 +115,9 @@ Hooks.once("init", () => {
   // O que outros módulos, como o de Star Wars, usam daqui.
   const esteModulo = game.modules?.get?.("spacedragon");
   if (esteModulo) esteModulo.api = { automacao: { registrar: registrarAutomacao }, racas: { registrar: registrarRacas } };
+  // a tabela da classe até o 20º: antes de qualquer documento ser carregado,
+  // senão a classe nasce com os 15 níveis do OD2 (niveis-altos.js)
+  if (!estenderEsquemaDaClasse()) console.warn(`${ID} | classe do sistema não encontrada — níveis 16 a 20 sem BA e JP`);
   registrarOpcoesDaOrdem();
   registrarOpcaoDeVersao();
   registrarOpcaoDeCombate();
@@ -239,6 +243,7 @@ Hooks.once("ready", () => {
   passo("migração das naves", () => migrarNavesNoReady());
   passo("migração das armas", () => { migrarArmasNoReady().catch((e) => console.error(`${ID} | migração das armas`, e)); });
   passo("migração das imagens das ameaças", () => { migrarAmeacasNoReady().catch((e) => console.error(`${ID} | migração das imagens das ameaças`, e)); });
+  passo("níveis 16 a 20 das classes", () => { completarNiveisNoReady().catch((e) => console.error(`${ID} | níveis 16 a 20 das classes`, e)); });
   // o token no tamanho do tipo, uma vez por nave (nave-token.js); a promessa
   // não é esperada, e cada nave que falha avisa sozinha no console
   passo("tamanho do token das naves", () => { ajustarTokensNoReady(); });
