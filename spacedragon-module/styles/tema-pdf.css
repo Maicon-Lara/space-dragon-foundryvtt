@@ -880,3 +880,26 @@ body.sd-tema-pdf .application.sd-dialogo .form-footer button.default {
   color: var(--sdp-barra-tinta);
   border-color: var(--sdp-azul);
 }
+
+/* O Painel do Mestre (1.69): o cabeçalho de grupo (Tripulação, Ameaças,
+ * Naves) vira a barra, as linhas ganham o fio da paleta e o "caído" usa a cor
+ * de Erro, que já tem contraste medido nos dois modos. */
+body.sd-tema-pdf .application.sd-dialogo .sd-central .sd-grupo {
+  background: var(--sdp-barra);
+  color: var(--sdp-barra-tinta);
+  font-family: var(--sdp-fonte);
+  text-transform: uppercase;
+}
+body.sd-tema-pdf .application.sd-dialogo .sd-central .sd-linha {
+  border-bottom-color: color-mix(in srgb, var(--sdp-azul) 45%, transparent);
+}
+body.sd-tema-pdf .application.sd-dialogo .sd-central .sd-caido {
+  background: none;
+  color: var(--sdp-erro);
+  border: 1px solid var(--sdp-erro);
+  font-weight: 700;
+}
+body.sd-tema-pdf .application.sd-dialogo .sd-central .sd-nome {
+  border-color: transparent;
+  background: none;
+}

@@ -107,7 +107,7 @@ export async function abrirPainelMestre(){
   abrindo=true;
   try{
     const D=foundry.applications.api.DialogV2;
-    const app=new D({window:{title:"Space Dragon · Painel do Mestre"},position:{width:660},
+    const app=new D({classes:["sd-dialogo"],window:{title:"Space Dragon · Painel do Mestre"},position:{width:660},
       content:'<div class="sd-central"><div class="sd-atalhos"></div><div class="sd-filtros"><input type="search" aria-label="Buscar ficha ou condição" placeholder="Buscar ficha ou condição"><select aria-label="Filtrar fichas"><option>Todos</option><option>Cena</option><option>Tripulação</option><option>Ameaças</option><option>Naves</option></select></div><div class="sd-lista"></div><small>Clique no nome para abrir a ficha. Tripulação mostra fichas com jogador Proprietário. Ameaças aparecem na cena atual. Testes secretos e relíquias vão para os mestres.</small></div>',
       buttons:[{action:"fechar",label:"Fechar"}]});
     await app.render({force:true});
