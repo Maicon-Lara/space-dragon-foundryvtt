@@ -42,7 +42,7 @@ import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarDanoDisparo } from "./dano-disparo.js";
-import { registrarCargas, darCargasNoReady } from "./municao-energia.js";
+import { registrarCargas, darCargasNoReady, ajustarProjeteisNoReady } from "./municao-energia.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
@@ -246,7 +246,11 @@ Hooks.once("ready", () => {
   // a migração das naves criadas quando as regras moravam no Star Wars: sem
   // ela a nave abre VAZIA, que parece apagada
   passo("migração das naves", () => migrarNavesNoReady());
-  passo("migração das armas", () => { migrarArmasNoReady().catch((e) => console.error(`${ID} | migração das armas`, e)); });
+  // os projéteis só depois da migração das armas, que também mexe nos Projéteis
+  passo("migração das armas", () => {
+    migrarArmasNoReady().catch((e) => console.error(`${ID} | migração das armas`, e))
+      .then(() => ajustarProjeteisNoReady()).catch((e) => console.error(`${ID} | projéteis com o dano da arma`, e));
+  });
   // depois da migração das armas: uma vez por mundo, carga para quem tem arma de energia sem munição
   passo("cargas das armas de energia", () => { darCargasNoReady().catch((e) => console.error(`${ID} | cargas das armas de energia`, e)); });
   passo("migração das imagens das ameaças", () => { migrarAmeacasNoReady().catch((e) => console.error(`${ID} | migração das imagens das ameaças`, e)); });

@@ -23,6 +23,14 @@
  * compêndio. Só acrescenta itens. A opção oculta `cargasDeEnergia` guarda que
  * já rodou: carga gasta e apagada depois disso não volta de graça.
  *
+ * ── PROJÉTEIS E LANÇA-GRANADAS (1.73) ───────────────────────────────────────
+ *
+ * Pelo mesmo motivo (o QDV rola o dano da munição), os Projéteis do livro, que
+ * não têm dano próprio, viram uma munição por arma, com o dano dela; e o
+ * Lança-Granadas, sem dano na T5-1, dispara as granadas da T5-1 como munição.
+ * O item genérico "Projéteis (30)" que já estava numa ficha é ajustado no lugar
+ * (nome e dano) quando a ficha tem um só tipo de arma de projétil.
+ *
  * Este arquivo também é lido pelo build (tools/build.mjs), em Node: nada de
  * Foundry no nível do módulo.
  */
@@ -107,5 +115,54 @@ export async function darCargasNoReady() {
   }
   await jogo.settings.set(ID, OPCAO, true);
   if (total) globalThis.ui?.notifications?.info?.(txt("spacedragon.aviso.cargasDeEnergia", { n: total }));
+  return total;
+}
+
+/**
+ * Munições do livro desdobradas por arma. `herdaId`: a primeira de cada uma herda
+ * o id do item genérico que já existia no compêndio. `soma`: dado que a
+ * munição soma ao da arma. `propria`: a munição tem dado próprio (granada) e usa
+ * o dela; sem as duas, usa o dado da arma.
+ */
+export const MUNICOES_POR_ARMA = [
+  { municao: "Projéteis (30)", arma: "Pistola de projéteis", herdaId: true },
+  { municao: "Projéteis (30)", arma: "Rifle de projéteis" },
+  { municao: "Projéteis explosivos (10)", arma: "Pistola de projéteis", soma: "1d4", herdaId: true },
+  { municao: "Projéteis explosivos (10)", arma: "Rifle de projéteis", soma: "1d4" },
+  { municao: "Granada elétrica (1)", arma: "Lança-granadas", propria: true },
+  { municao: "Granada explosiva (1)", arma: "Lança-granadas", propria: true },
+];
+
+/** "Projéteis (30) · Pistola de Projéteis" */
+export const nomeDaMunicao = (tituloMunicao, tituloArma) => `${tituloMunicao} · ${tituloArma}`;
+
+const GENERICAS = new Set(["projeteis (30)", "projeteis explosivos (10)"]);
+const ARMAS_DE_PROJETIL = ["pistola de projeteis", "rifle de projeteis"];
+
+/** O update que dá nome e dano ao item genérico de projéteis desta ficha, ou null. */
+export function ajusteDeProjeteis(ator, item) {
+  if (item?.type !== "weapon" || item.system?.type !== "ammunition" || !GENERICAS.has(norm(item.name))) return null;
+  const armas = Array.from(ator?.items ?? []).filter((a) => a?.type === "weapon" && ARMAS_DE_PROJETIL.includes(norm(a.name)));
+  const tipos = new Set(armas.map((a) => norm(a.name)));
+  if (tipos.size !== 1) return null;
+  const arma = armas[0];
+  const dado = String(arma.system?.damage ?? "").trim();
+  if (!dado) return null;
+  const explosivo = norm(item.name).startsWith("projeteis explosivos");
+  return { _id: item.id, name: nomeDaMunicao(item.name, arma.name), "system.damage": explosivo ? `${dado}+1d4` : dado };
+}
+
+/** A cada abertura, só o Mestre ativo; não muda nada na segunda vez. */
+export async function ajustarProjeteisNoReady() {
+  const jogo = globalThis.game;
+  if (!jogo?.user?.isGM || (jogo.users?.activeGM && jogo.users.activeGM.id !== jogo.user.id)) return 0;
+  let total = 0;
+  for (const ator of jogo.actors ?? []) {
+    const lista = Array.from(ator.items ?? []).map((i) => ajusteDeProjeteis(ator, i)).filter(Boolean);
+    if (!lista.length) continue;
+    await ator.updateEmbeddedDocuments("Item", lista);
+    total += lista.length;
+  }
+  if (total) globalThis.ui?.notifications?.info?.(txt("spacedragon.aviso.projeteisAjustados", { n: total }));
   return total;
 }

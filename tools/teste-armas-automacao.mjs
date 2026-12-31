@@ -20,21 +20,25 @@ const porNome = Object.fromEntries(armas.map((a) => [a.name, a.system]));
 const problemas = [];
 const confere = (ok, msg) => { if (!ok) problemas.push(msg); };
 
-// As cargas de energia (1.72) são regra da mesa, fora da T5-1: uma por arma de energia.
-const doLivro = armas.filter((a) => !a.name.startsWith("Carga de Energia"));
-confere(doLivro.length === 32, `esperava as 32 armas da T5-1, achei ${doLivro.length}`);
-confere(armas.length - doLivro.length === 8, `esperava 8 cargas de energia, achei ${armas.length - doLivro.length}`);
+// Munições por arma (1.72 e 1.73) levam " · " no nome: 8 cargas de energia e 6
+// munições do livro desdobradas. Os dois Projéteis genéricos saíram: 32 − 2 = 30.
+const doLivro = armas.filter((a) => !a.name.includes(" · "));
+confere(doLivro.length === 30, `esperava as 30 armas da T5-1 (sem os Projéteis genéricos), achei ${doLivro.length}`);
+confere(armas.length - doLivro.length === 14, `esperava 14 munições por arma, achei ${armas.length - doLivro.length}`);
 for (const a of armas) {
   const d = a.system.damage;
-  confere(d === "" || /^\d*d\d+$/i.test(d), `[ARMA-DANO] ${a.name}: "${d}" não é fórmula que a ficha role`);
+  // A munição explosiva por arma soma o 1d4 do livro ao dado da arma (1d8+1d4):
+  // o QDV junta os termos com "+" e o Roll do Foundry rola a soma.
+  const ok = a.name.includes(" · ") ? /^\d*d\d+(\+\d*d\d+)?$/i.test(d) : /^\d*d\d+$/i.test(d);
+  confere(d === "" || ok, `[ARMA-DANO] ${a.name}: "${d}" não é fórmula que a ficha role`);
 }
 for (const [nome, dano] of Object.entries({
   "Granada Elétrica (1)": "1d8", "Granada Explosiva (1)": "1d10", "Míssil (1)": "2d8", "Pistola Autodestrutiva": "1d6",
 })) confere(porNome[nome]?.damage === dano, `[ARMA-AREA] ${nome}: dano ${porNome[nome]?.damage}`);
-for (const nome of ["Arco para Flechas", "Lança-Granadas", "Lança-Mísseis", "Projéteis (30)", "Zarabatana", "Potencializador", "Projéteis Explosivos (10)"]) {
+for (const nome of ["Arco para Flechas", "Lança-Granadas", "Lança-Mísseis", "Zarabatana", "Potencializador"]) {
   confere(porNome[nome]?.damage === "", `[ARMA-SEM] ${nome} não tem dano próprio no campo`);
 }
-for (const nome of ["Flecha (20)", "Dardo para Zarabatana (1)", "Míssil (1)", "Projéteis (30)", "Projéteis Explosivos (10)"]) {
+for (const nome of ["Flecha (20)", "Dardo para Zarabatana (1)", "Míssil (1)", "Projéteis (30) · Pistola de Projéteis", "Projéteis Explosivos (10) · Rifle de Projéteis", "Granada Elétrica (1) · Lança-Granadas"]) {
   confere(porNome[nome]?.type === "ammunition", `[ARMA-MUNICAO] ${nome}: tipo ${porNome[nome]?.type}`);
 }
 confere(porNome["Granada Elétrica (1)"]?.type === "throwing", "[ARMA-MUNICAO] granada continua de arremesso");

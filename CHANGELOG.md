@@ -4,6 +4,24 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.73 — Projéteis e Lança-Granadas atiram pela automação
+
+- **Projéteis com dano.** O Qualidade de Vida rola o dano da munição, e os
+  Projéteis do livro não têm dano próprio: a pistola e o rifle de projéteis
+  acertavam sem causar dano. O compêndio troca os dois itens genéricos por
+  uma versão por arma: **Projéteis (30) · Pistola de Projéteis** (1d8),
+  **· Rifle de Projéteis** (1d10), e os **Projéteis Explosivos (10)** com o
+  1d4 do livro somado (1d8+1d4 e 1d10+1d4). Mesmo preço do livro. A versão da
+  pistola herda o id do item antigo.
+- **Fichas que já existiam.** O item genérico de projéteis que já estava numa
+  ficha ganha o nome e o dano da arma, no lugar (saldo e "equipado" ficam).
+  Só quando a ficha tem um tipo só de arma de projétil; com as duas, o jogador
+  troca pela versão certa do compêndio.
+- **Lança-Granadas.** Sem dano na T5-1 e sem munição, não atirava pela
+  automação. Ganhou **Granada Elétrica (1) · Lança-Granadas** (1d8, área de
+  5m²) e **Granada Explosiva (1) · Lança-Granadas** (1d10, 10m²), com o preço
+  das granadas da T5-1. As granadas de arremesso continuam como estão.
+
 ## 1.72 — Cargas de energia
 
 - **Armas de energia atiram pela automação.** O Qualidade de Vida cancela o

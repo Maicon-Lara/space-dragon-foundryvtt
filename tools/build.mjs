@@ -29,7 +29,7 @@ import { TESTES } from "./data/testes.mjs";
 import { testesJournal } from "./data/testes-journal.mjs";
 import { ARMAS, VESTES, ITENS_GERAIS, TIPOS, PORTES } from "./data/equipamento.mjs";
 import { equipamentoJournal } from "./data/equipamento-journal.mjs";
-import { ARMAS_DE_ENERGIA, DISPAROS, nomeDaCarga } from "../spacedragon-module/module/municao-energia.js";
+import { ARMAS_DE_ENERGIA, DISPAROS, nomeDaCarga, MUNICOES_POR_ARMA, nomeDaMunicao } from "../spacedragon-module/module/municao-energia.js";
 import { PODERES } from "./data/poderes.mjs";
 import { APARATOS, CATEGORIAS_POR_CLASSE } from "./data/aparatos.mjs";
 import { aparatosJournal } from "./data/aparatos-journal.mjs";
@@ -414,7 +414,10 @@ function montaEquipamento() {
   const gerais = folderDoc("Itens Gerais", "Item", "sd-itens-gerais", { sort: 3 });
   docs.push(armas, vestes, gerais);
 
+  // Os Projéteis do livro saem daqui e entram desdobrados por arma, abaixo.
+  const desdobradas = new Set(MUNICOES_POR_ARMA.filter((m) => m.herdaId).map((m) => m.municao));
   ARMAS.forEach((a, i) => {
+    if (desdobradas.has(a.nome)) return;
     const corpo = ehCorpoACorpo(a);
     const arremesso = soArremesso(a);
     docs.push(weaponDoc({
@@ -460,6 +463,33 @@ function montaEquipamento() {
       weight_in_grams: 100,
       ranged: true,
     }, armas._id, "sd-carga", 1000 + i * 10));
+  });
+
+  // Munições por arma (1.73): o QDV rola o dano da munição, e os Projéteis não
+  // têm dano próprio (cada arma dá o seu); o Lança-Granadas dispara as granadas.
+  MUNICOES_POR_ARMA.forEach((m, i) => {
+    const mun = ARMAS.find((x) => x.nome === m.municao);
+    const arma = ARMAS.find((x) => x.nome === m.arma);
+    if (!mun || !arma) throw new Error(`munição por arma: "${m.municao}" ou "${m.arma}" não está na T5-1`);
+    const tMun = tituloDeItem(mun.nome), tArma = tituloDeItem(arma.nome);
+    const dano = m.propria ? danoRolavel(mun.dano) : `${danoRolavel(arma.dano)}${m.soma ? `+${m.soma}` : ""}`;
+    const linhas = [`${tMun} para ${tArma}: dano ${dano}.`];
+    if (m.soma) linhas.push(`Somam ${m.soma} ao dano da arma.`);
+    if (/m²/.test(mun.dano ?? "")) linhas.push(`Área de ${mun.dano.split(" em ")[1]}: todos na área fazem JPR. Quem falha sofre o dano inteiro, quem passa sofre metade.`);
+    linhas.push("Uma por arma porque a automação do Qualidade de Vida rola o dano da munição. Equipe a munição em uso.");
+    const pos = ARMAS.indexOf(mun);
+    docs.push(weaponDoc({
+      nome: nomeDaMunicao(tMun, tArma),
+      // a primeira herda o id do item genérico, que os mundos já importaram
+      seedNome: m.herdaId ? mun.nome : `${mun.nome} ${arma.nome}`,
+      desc: linhas.join(" "),
+      damage: dano,
+      ammunition: true,
+      quantity: 1,
+      cost: mun.preco == null ? "" : `${mun.preco.toLocaleString("pt-BR")} créditos`,
+      weight_in_grams: Math.round((mun.peso ?? 0) * 1000),
+      ranged: true,
+    }, armas._id, m.herdaId ? "sd-arma" : "sd-municao", m.herdaId ? pos * 10 : 2000 + i * 10));
   });
 
   VESTES.forEach((v, i) => {

@@ -128,6 +128,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
+| **1.73** | Projéteis por arma, com o dano da pistola ou do rifle (antes acertavam sem dano), e granadas como munição do Lança-Granadas. As fichas que já tinham Projéteis os ganham com o dano da arma. |
 | **1.72** | Carga de Energia (30) para cada arma de energia, para a Pistola Laser e as outras atirarem pela automação do Qualidade de Vida. As fichas que já tinham a arma ganham uma carga equipada. A recarga reconhece Projéteis e Míssil. |
 | **1.71** | A pistola mostra o dano na aba Ataques, e a janela de dano dela não soma mais a Força. JPR, JPF e JPM com a mesma caixa no tema. |
 | **1.70** | O Health Estimate volta a mostrar o PV quando o caminho gravado tinha espaço em volta. O aviso de viagem da Ficha de Nave usa "alcance mental". README e CHANGELOG novos. |

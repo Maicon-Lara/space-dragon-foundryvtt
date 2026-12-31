@@ -461,6 +461,7 @@ export const LANG_PADRAO = {
   "spacedragon.opcao.automacaoDeArmas.dica": "Com um alvo marcado, o BAC e o BAD da arma já rolam ataque e dano, aplicam crítico e mandam o cartão para o chat. Shift pergunta dificuldade e bônus. Desligue para usar a rolagem do sistema ou a automação do Qualidade de Vida.",
   "spacedragon.auto.modoCorpo": "Corpo a corpo",
   "spacedragon.auto.modoArremesso": "Arremesso",
+  "spacedragon.aviso.projeteisAjustados": "Space Dragon: {n} munição(ões) de projéteis nas fichas ganharam o nome e o dano da arma.",
   "spacedragon.aviso.cargasDeEnergia": "Space Dragon: {n} carga(s) de energia entraram nas fichas que tinham arma de energia sem munição.",
   "spacedragon.aviso.armasMigradas": "Space Dragon: {n} arma(s) e munição(ões) nas fichas foram atualizadas para os dados atuais do compêndio.",
   "spacedragon.aviso.niveisCompletados": "Space Dragon: níveis 16 a 20 completados em {fichas} classe(s) nas fichas, {itens} classe(s) soltas e {compendio} nos compêndios do mundo.",

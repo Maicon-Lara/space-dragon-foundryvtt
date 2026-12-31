@@ -7,7 +7,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const ganchos = {};
 globalThis.Hooks = { on: (n, f) => (ganchos[n] ??= []).push(f) };
 
-const { ARMAS_DE_ENERGIA, DISPAROS, nomeDaCarga, ehArmaDeEnergia, armasSemCarga, cargasQueFaltam, darCargasNoReady } =
+const { ARMAS_DE_ENERGIA, DISPAROS, nomeDaCarga, ehArmaDeEnergia, armasSemCarga, cargasQueFaltam, darCargasNoReady, ajusteDeProjeteis, ajustarProjeteisNoReady } =
   await import("../spacedragon-module/module/municao-energia.js");
 const { serve } = await import("../spacedragon-module/module/municao.js");
 const { ARMAS } = await import("./data/equipamento.mjs");
@@ -91,5 +91,36 @@ assert.equal(await darCargasNoReady(), 0, "jogador não grava");
 game.user.isGM = true;
 game.users.activeGM = { id: "OUTRO" };
 assert.equal(await darCargasNoReady(), 0, "só o Mestre ativo grava");
+
+// Munições por arma (1.73): o dano que o QDV rola.
+const dano = (n) => doPacote.find((d) => d.name === n)?.system;
+assert.equal(dano("Projéteis (30) · Pistola de Projéteis").damage, "1d8");
+assert.equal(dano("Projéteis (30) · Rifle de Projéteis").damage, "1d10");
+assert.equal(dano("Projéteis Explosivos (10) · Pistola de Projéteis").damage, "1d8+1d4");
+assert.equal(dano("Projéteis Explosivos (10) · Rifle de Projéteis").damage, "1d10+1d4");
+assert.equal(dano("Granada Elétrica (1) · Lança-Granadas").damage, "1d8");
+assert.equal(dano("Granada Explosiva (1) · Lança-Granadas").damage, "1d10");
+assert.equal(dano("Granada Explosiva (1) · Lança-Granadas").cost, "30.000 créditos", "preço da granada da T5-1");
+assert.equal(dano("Projéteis (30) · Pistola de Projéteis").type, "ammunition");
+assert.equal(doPacote.some((d) => d.name === "Projéteis (30)"), false, "o genérico saiu");
+assert.equal(serve(arma("Lança-Granadas"), mun("Granada Elétrica (1) · Lança-Granadas")), true);
+assert.equal(serve(arma("Lança-Granadas"), { name: "Granada Elétrica (1)", type: "weapon", system: { type: "throwing" } }), false);
+
+// O genérico que já estava na ficha ganha nome e dano no lugar.
+const item = (id, name, sistema) => ({ id, name, type: "weapon", system: sistema });
+const comPistola = { items: [item("p", "Pistola de Projéteis", { type: "ranged", damage: "1d8" }), item("m", "Projéteis (30)", { type: "ammunition", damage: "", quantity: 12 }), item("x", "Projéteis Explosivos (10)", { type: "ammunition", damage: "", quantity: 3 })] };
+assert.deepEqual(ajusteDeProjeteis(comPistola, comPistola.items[1]), { _id: "m", name: "Projéteis (30) · Pistola de Projéteis", "system.damage": "1d8" });
+assert.deepEqual(ajusteDeProjeteis(comPistola, comPistola.items[2]), { _id: "x", name: "Projéteis Explosivos (10) · Pistola de Projéteis", "system.damage": "1d8+1d4" });
+const comAsDuas = { items: [...comPistola.items, item("r", "Rifle de Projéteis", { type: "ranged", damage: "1d10" })] };
+assert.equal(ajusteDeProjeteis(comAsDuas, comAsDuas.items[1]), null, "com as duas armas, o jogador escolhe");
+const semArma = { items: [comPistola.items[1]] };
+assert.equal(ajusteDeProjeteis(semArma, semArma.items[0]), null);
+assert.equal(ajusteDeProjeteis(comPistola, item("j", "Projéteis (30) · Pistola de Projéteis", { type: "ammunition", damage: "1d8" })), null, "já ajustado fica");
+
+const mudados = [];
+game.users.activeGM = { id: "M" };
+game.actors = [{ ...comPistola, async updateEmbeddedDocuments(_, l) { mudados.push(...l); } }];
+assert.equal(await ajustarProjeteisNoReady(), 2);
+assert.equal(mudados.length, 2);
 
 console.log("municao-energia: ok");
