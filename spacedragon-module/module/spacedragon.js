@@ -42,6 +42,7 @@ import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarDanoDisparo } from "./dano-disparo.js";
+import { registrarCargas, darCargasNoReady } from "./municao-energia.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
 import { migrarAmeacasNoReady } from "./migrar-ameacas.js";
@@ -122,6 +123,7 @@ Hooks.once("init", () => {
   if (!estenderEsquemaDaClasse()) console.warn(`${ID} | classe do sistema não encontrada — níveis 16 a 20 sem BA e JP`);
   registrarOpcoesDaOrdem();
   registrarOpcaoDeVersao();
+  registrarCargas();
   registrarOpcaoDeCombate();
   // o combate de naves das Regras Compiladas, a nave modular e as três
   // camadas: opções de mundo, e a Ficha de Nave aberta se redesenha ao trocar
@@ -245,6 +247,8 @@ Hooks.once("ready", () => {
   // ela a nave abre VAZIA, que parece apagada
   passo("migração das naves", () => migrarNavesNoReady());
   passo("migração das armas", () => { migrarArmasNoReady().catch((e) => console.error(`${ID} | migração das armas`, e)); });
+  // depois da migração das armas: uma vez por mundo, carga para quem tem arma de energia sem munição
+  passo("cargas das armas de energia", () => { darCargasNoReady().catch((e) => console.error(`${ID} | cargas das armas de energia`, e)); });
   passo("migração das imagens das ameaças", () => { migrarAmeacasNoReady().catch((e) => console.error(`${ID} | migração das imagens das ameaças`, e)); });
   passo("níveis 16 a 20 das classes", () => { completarNiveisNoReady().catch((e) => console.error(`${ID} | níveis 16 a 20 das classes`, e)); });
   // o token no tamanho do tipo, uma vez por nave (nave-token.js); a promessa

@@ -20,7 +20,10 @@ const porNome = Object.fromEntries(armas.map((a) => [a.name, a.system]));
 const problemas = [];
 const confere = (ok, msg) => { if (!ok) problemas.push(msg); };
 
-confere(armas.length === 32, `esperava as 32 armas da T5-1, achei ${armas.length}`);
+// As cargas de energia (1.72) são regra da mesa, fora da T5-1: uma por arma de energia.
+const doLivro = armas.filter((a) => !a.name.startsWith("Carga de Energia"));
+confere(doLivro.length === 32, `esperava as 32 armas da T5-1, achei ${doLivro.length}`);
+confere(armas.length - doLivro.length === 8, `esperava 8 cargas de energia, achei ${armas.length - doLivro.length}`);
 for (const a of armas) {
   const d = a.system.damage;
   confere(d === "" || /^\d*d\d+$/i.test(d), `[ARMA-DANO] ${a.name}: "${d}" não é fórmula que a ficha role`);

@@ -4,6 +4,22 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.72 — Cargas de energia
+
+- **Armas de energia atiram pela automação.** O Qualidade de Vida cancela o
+  tiro de arma de disparo sem munição equipada, e o livro só traz munição para
+  projétil, flecha, dardo e míssil. O compêndio de Equipamento ganhou uma
+  **Carga de Energia (30)** para cada arma de energia (Anel de Laser, Arma de
+  Raios, Disparador Protônico, Fuzil de Laser, Pistola Autodestrutiva,
+  Pistola Laser, Rifle Laser, Rifle de Plasma). Regra da mesa, já que o livro
+  não dá carga nem preço: 30 disparos, sem preço, com o dano da arma (é o
+  dano da munição que o QDV rola).
+- **Fichas que já existiam.** Uma vez por mundo, quando o Mestre abre a mesa,
+  toda ficha com arma de energia e sem carga dela ganha uma carga equipada.
+  Só acrescenta itens.
+- **Recarga pela ficha.** O botão de recarregar passa a reconhecer os
+  Projéteis nas armas de projétil e o Míssil no Lança-Mísseis.
+
 ## 1.71 — Dano das armas de disparo e JP no tema
 
 - **Armas de disparo.** Na aba Ataques, a pistola (e todo blaster do Star Wars

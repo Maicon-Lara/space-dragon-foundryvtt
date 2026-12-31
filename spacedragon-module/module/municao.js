@@ -48,6 +48,10 @@ export function serve(arma, mun) {
   if (/\bbesta\s+de\s+mao\b/.test(n)) return m.includes("virote pequeno");
   if (n.includes("besta")) return m.includes("virote") && !m.includes("pequeno");
   if (n.includes("arco")) return m.includes("flecha");
+  // Space Dragon (T5-1): as armas de projétil usam os Projéteis, e o
+  // lança-mísseis, o Míssil. O nome da munição não traz o da arma.
+  if (n.includes("projeteis")) return m.includes("projeteis");
+  if (/lanca.?misseis/.test(n)) return m.includes("missil");
   return false;
 }
 

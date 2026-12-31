@@ -128,6 +128,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
+| **1.72** | Carga de Energia (30) para cada arma de energia, para a Pistola Laser e as outras atirarem pela automação do Qualidade de Vida. As fichas que já tinham a arma ganham uma carga equipada. A recarga reconhece Projéteis e Míssil. |
 | **1.71** | A pistola mostra o dano na aba Ataques, e a janela de dano dela não soma mais a Força. JPR, JPF e JPM com a mesma caixa no tema. |
 | **1.70** | O Health Estimate volta a mostrar o PV quando o caminho gravado tinha espaço em volta. O aviso de viagem da Ficha de Nave usa "alcance mental". README e CHANGELOG novos. |
 | **1.60 a 1.69** | O tema "ficha impressa" chega a tudo: chat (cartão de ataque e dano enxuto, rolagens, automação, poderes), livro de regras, compêndios, janelas e o Painel do Mestre, e vira opção do Mestre para a mesa toda. Níveis 16 a 20 com BA, JP e XP certos. Opções que a mesa não usava saem do menu. Fichas não estreitam além do que o layout aguenta. |

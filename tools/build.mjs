@@ -29,6 +29,7 @@ import { TESTES } from "./data/testes.mjs";
 import { testesJournal } from "./data/testes-journal.mjs";
 import { ARMAS, VESTES, ITENS_GERAIS, TIPOS, PORTES } from "./data/equipamento.mjs";
 import { equipamentoJournal } from "./data/equipamento-journal.mjs";
+import { ARMAS_DE_ENERGIA, DISPAROS, nomeDaCarga } from "../spacedragon-module/module/municao-energia.js";
 import { PODERES } from "./data/poderes.mjs";
 import { APARATOS, CATEGORIAS_POR_CLASSE } from "./data/aparatos.mjs";
 import { aparatosJournal } from "./data/aparatos-journal.mjs";
@@ -435,6 +436,30 @@ function montaEquipamento() {
       two_handed: a.porte === "G",
       versatile: a.porte === "P" || a.porte === "M",
     }, armas._id, "sd-arma", i * 10));
+  });
+
+  // Cargas das armas de energia (municao-energia.js): o livro não as tem, e o
+  // QDV não atira arma `ranged` sem munição. Regra da mesa: 30 disparos, sem
+  // preço, o dano da arma (é o da munição que o QDV rola).
+  ARMAS_DE_ENERGIA.forEach((nome, i) => {
+    const a = ARMAS.find((x) => x.nome === nome);
+    if (!a) throw new Error(`carga de energia: arma "${nome}" não está na T5-1`);
+    const titulo = tituloDeItem(a.nome);
+    docs.push(weaponDoc({
+      nome: nomeDaCarga(titulo),
+      seedNome: `carga de energia ${a.nome}`,
+      desc:
+        `Carga para ${titulo}: ${DISPAROS} disparos, com o dano da arma (${danoRolavel(a.dano)}). ` +
+        "O livro não traz carga nem preço para as armas de energia: esta é a regra da mesa, " +
+        "para a automação do Qualidade de Vida descontar os tiros. Equipe a carga em uso; " +
+        "a reserva fica desequipada, e a ficha oferece recarregar quando houver uma.",
+      damage: danoRolavel(a.dano),
+      ammunition: true,
+      quantity: DISPAROS,
+      cost: "",
+      weight_in_grams: 100,
+      ranged: true,
+    }, armas._id, "sd-carga", 1000 + i * 10));
   });
 
   VESTES.forEach((v, i) => {
