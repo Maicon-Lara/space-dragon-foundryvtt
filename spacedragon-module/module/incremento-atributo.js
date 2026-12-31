@@ -35,11 +35,17 @@ const DIZ_QUE_NAO = /(não recebe|nem o incremento)/i;
 
 /** A habilidade da espécie que dá o +1 a cada 4 níveis, ou null. */
 export function habilidadeDoIncremento(ator) {
-  for (const item of Array.from(ator?.items ?? [])) {
+  const itens = Array.from(ator?.items ?? []);
+  for (const item of itens) {
     if (item.type !== "race_ability" || ladoDa(item)) continue;
     const t = texto(item.system?.description);
     if (DIZ_QUE_TEM.test(t) && !DIZ_QUE_NAO.test(t)) return item;
   }
+  // O Androide do livro: "Demais características idênticas às do Homo
+  // sapiens". A habilidade Base Humana diz isso desde a 1.78; as fichas de
+  // antes têm a espécie sem ela, e são reconhecidas pela espécie.
+  const raca = itens.find((i) => i.type === "race");
+  if (raca && (raca.name === "Androide" || /Homo machina/i.test(texto(raca.system?.flavor)))) return { name: "Androide (Homo machina)" };
   return null;
 }
 

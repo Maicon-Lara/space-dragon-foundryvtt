@@ -25,7 +25,10 @@ const ficha = ({ nivel = 1, marca, itens = [HUMANO], tipo = "character", flags =
 
 assert.equal(habilidadeDoIncremento(ficha())?.name, "Diversidade e Adaptabilidade");
 assert.equal(habilidadeDoIncremento(ficha({ itens: [MUTANTE] })), null, "o Mutante não tem");
-assert.equal(habilidadeDoIncremento(ficha({ itens: [ANDROIDE] })), null, "o Androide do livro não tem");
+assert.equal(habilidadeDoIncremento(ficha({ itens: [ANDROIDE] })), null, "só a habilidade de Força não dá o incremento");
+// O Androide do livro tem ("Demais características idênticas às do Homo sapiens"):
+// pela Base Humana (1.78) ou, em ficha antiga, pela espécie.
+assert.equal(habilidadeDoIncremento(ficha({ itens: [ANDROIDE, { type: "race", name: "Androide", system: { flavor: "<p><em>Homo machina</em></p>" } }] }))?.name, "Androide (Homo machina)");
 assert.equal(habilidadeDoIncremento(ficha({ itens: [SW_ANDROIDE] }))?.name, "Chassi Reforçado", "o Androide do Star Wars mantém");
 
 // Sem marca: pago até o nível atual. Com marca: múltiplos de 4.
@@ -94,6 +97,7 @@ const SD = new URL("../packs-src/spacedragon-especies", import.meta.url).pathnam
 assert.equal(habilidadeDoIncremento({ items: [doPack(SD, "diversidade-e-adaptabilidade")] })?.name, "Diversidade e Adaptabilidade");
 assert.equal(habilidadeDoIncremento({ items: [doPack(SD, "heranca-humana"), doPack(SD, "aprimoramento"), doPack(SD, "degeneracao")] }), null);
 assert.equal(habilidadeDoIncremento({ items: [doPack(SD, "resistencia-fisica"), doPack(SD, "cerebro-positronico")] }), null);
+assert.equal(habilidadeDoIncremento({ items: [doPack(SD, "base-humana")] })?.name, "Base Humana");
 const SW = new URL("../../starwars-astro/packs-src/starwars-sd-especies", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 if (existsSync(SW)) {
   assert.ok(habilidadeDoIncremento({ items: [doPack(SW, "chassi-reforcado")] }));

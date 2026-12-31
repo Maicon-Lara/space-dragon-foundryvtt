@@ -37,7 +37,7 @@
   "spacedragon.pv.dica1": "1º nível: o máximo do dado de vida da classe mais o ajuste de Constituição (T1-3), sem rolar.",
   "spacedragon.pv.dica": "{n}º nível: rola o dado de vida da classe (ou o número fixo da tabela) e soma o ajuste de Constituição (T1-3), com mínimo de 1.",
   "spacedragon.opcao.botaoPV.nome": "Botões de subir de nível na ficha",
-  "spacedragon.opcao.botaoPV.dica": "No quadro de Pontos de Vida, um botão dá o PV do nível que falta pela regra do livro: o máximo do dado no 1º, o dado da classe (ou o número fixo da tabela) com a Constituição dali em diante. Cada nível é pago uma vez só. Na espécie que dá +1 em um atributo a cada 4 níveis (o Humano), outro botão pergunta qual atributo sobe.",
+  "spacedragon.opcao.botaoPV.dica": "No quadro de Pontos de Vida, um botão dá o PV do nível que falta pela regra do livro: o máximo do dado no 1º, o dado da classe (ou o número fixo da tabela) com a Constituição dali em diante. Cada nível é pago uma vez só. Na espécie que dá +1 em um atributo a cada 4 níveis (Humano e Androide), outro botão pergunta qual atributo sobe.",
   "spacedragon.janela.rolarAtributos": "Rolar atributos — Space Dragon",
   "spacedragon.aviso.atributosSemFicha": "Space Dragon: rolagem no chat. Para gravar na ficha, selecione o token do personagem (ou tenha um personagem seu) e rode a macro de novo.",
   "spacedragon.aviso.especieMesmoAtributo": "O +2 e o −2 da espécie têm de ir para atributos diferentes.",

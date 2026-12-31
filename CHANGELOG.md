@@ -8,11 +8,16 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 
 - Botão **+1 atributo do Nº nível** no quadro de Pontos de Vida, junto do
   botão de PV, para a espécie que ganha +1 em um atributo à escolha a cada 4
-  níveis: o Humano do livro e, no Star Wars SD, todas as espécies com "Em
+  níveis: o Humano e o Androide do livro e, no Star Wars SD, todas as espécies com "Em
   ascensão" e os droides ("Chassi Reforçado"). O Mutante não tem. O botão
   aparece no 4º, 8º, 12º, 16º e 20º nível, pergunta o atributo, soma 1 e manda
   um cartão ao chat. Cada incremento é dado uma vez; fichas que já existem só
   ganham o botão ao subir de nível, como o de PV.
+- **Androide ganha o +1 a cada 4 níveis.** O livro diz "Demais características
+  idênticas às do Homo sapiens": o +2 em Força e −2 em Comunicação tomam o
+  lugar do +2/−2 livre, e o incremento fica. Nova habilidade **Base Humana** no
+  compêndio de espécies; fichas de Androide de antes são reconhecidas pela
+  espécie.
 - A opção do Mestre passa a se chamar *Botões de subir de nível na ficha* e
   vale para os dois botões.
 - **Rolar atributos** entende a escrita do Star Wars SD: o +2/−2 do Humano

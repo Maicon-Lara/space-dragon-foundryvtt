@@ -11,7 +11,8 @@ import { opcoesDe } from "./mutacoes.mjs";
 /** Nota de rodapé comum: o que a ficha do OD2 não consegue aplicar sozinha. */
 const AJUSTE_MANUAL =
   "<p class='nota-casa'><em>A ficha do Old Dragon 2 não aplica ajuste de espécie " +
-  "sozinha: some o valor no atributo à mão.</em></p>";
+  "sozinha: a macro <strong>Rolar atributos</strong> já soma; fora dela, some o valor " +
+  "no atributo à mão.</em></p>";
 
 export const especies = [
   {
@@ -79,6 +80,18 @@ export const especies = [
           "a poderes mentais</strong>.</p>" +
           `<p>A falha justamente na emulação social cobra o preço: <strong>−2</strong> em ${ondeAnotar("comunicacao")}.</p>` +
           AJUSTE_MANUAL,
+      },
+      {
+        // Livro: "Demais características idênticas às do Homo sapiens." O +2/−2
+        // fixo toma o lugar do livre; o incremento a cada 4 níveis fica.
+        nome: "Base Humana",
+        desc:
+          "<p>Fora o que está acima, as <strong>demais características são idênticas às do " +
+          "<em>Homo sapiens</em></strong>. O +2 e o −2 fixos tomam o lugar dos livres do Humano, " +
+          "mas o resto fica: a cada <strong>4 níveis</strong>, escolha um atributo e aumente-o em " +
+          "<strong>1 ponto</strong>.</p>" +
+          "<p class='nota-casa'><em>Na ficha, o botão <strong>+1 atributo</strong> aparece no " +
+          "quadro de Pontos de Vida no 4º, 8º, 12º, 16º e 20º nível.</em></p>",
       },
     ],
   },
