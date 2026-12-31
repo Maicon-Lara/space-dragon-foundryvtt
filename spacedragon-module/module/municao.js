@@ -133,6 +133,30 @@ function desenhar(app, el) {
   }
 }
 
+/**
+ * A janela "Disparar <arma>" do QDV lista TODA munição equipada (o filtro dele
+ * só separa arco e besta): com uma granada equipada, ela aparecia no tiro da
+ * pistola, e a primeira da lista nem sempre era a da arma. Aqui ficam só as que
+ * servem nela, pela mesma regra da recarga. Se nenhuma servir, a lista fica
+ * como está: o filtro nunca impede um tiro.
+ */
+export function filtrarJanelaDeDisparo(app, el) {
+  const raiz = el?.querySelector ? el : el?.[0] ?? app?.element?.[0] ?? app?.element;
+  const sel = raiz?.querySelector?.('select[name="ammunition"]');
+  if (!sel) return 0;
+  const titulo = String(app?.title ?? app?.options?.window?.title ?? app?.data?.title ?? "");
+  const m = titulo.match(/^Disparar\s+(.+)$/);
+  if (!m) return 0;
+  const arma = { type: "weapon", name: m[1].trim(), system: { type: "ranged" } };
+  const opcoes = [...sel.options];
+  const nomeDe = (o) => String(o.textContent ?? "").split(" — ")[0].trim();
+  const servem = opcoes.filter((o) => serve(arma, { type: "weapon", name: nomeDe(o), system: { type: "ammunition" } }));
+  if (!servem.length || servem.length === opcoes.length) return 0;
+  for (const o of opcoes) if (!servem.includes(o)) o.remove();
+  sel.value = servem[0].value;
+  return opcoes.length - servem.length;
+}
+
 export function ligarMunicao() {
   const H = globalThis.Hooks;
   H?.on?.("updateItem", (item, mud, opcoes, usuario) => {
@@ -155,5 +179,7 @@ export function ligarMunicao() {
   });
   ligarNaFicha(desenhar);
   H?.on?.("renderOD2RetainerSheet", desenhar);
+  H?.on?.("renderDialog", filtrarJanelaDeDisparo);
+  H?.on?.("renderDialogV2", filtrarJanelaDeDisparo);
   return true;
 }

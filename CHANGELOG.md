@@ -4,6 +4,15 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.74 — Só a munição da arma na janela de disparo
+
+- A janela "Disparar…" do Qualidade de Vida listava toda munição equipada,
+  porque o filtro dele só separa arco e besta: a granada aparecia no tiro da
+  pistola, e a primeira da lista nem sempre era a da arma. Agora a lista fica
+  só com as munições que servem naquela arma (mesma regra da recarga), com a
+  certa já escolhida. Se nenhuma servir, a lista fica inteira: o filtro nunca
+  impede um tiro. Vale também para os perfis do Arsenal do Star Wars SD.
+
 ## 1.73 — Projéteis e Lança-Granadas atiram pela automação
 
 - **Projéteis com dano.** O Qualidade de Vida rola o dano da munição, e os

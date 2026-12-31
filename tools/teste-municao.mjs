@@ -10,7 +10,7 @@ globalThis.foundry = { utils: { hasProperty }, applications: { api: { DialogV2: 
 const cartoes = [];
 globalThis.ChatMessage = { getSpeaker: ({ actor }) => ({ alias: actor.name }), create: async (d) => cartoes.push(d) };
 
-const { serve, irmaos, planoRecarga, reservas, recarregar, ligarMunicao, grupoDe } = await import("../spacedragon-module/module/municao.js");
+const { serve, irmaos, planoRecarga, reservas, recarregar, ligarMunicao, grupoDe, filtrarJanelaDeDisparo } = await import("../spacedragon-module/module/municao.js");
 ligarMunicao();
 
 const SW = "Compendium.starwars-sd.starwars-sd-equipamentos.Item.";
@@ -104,3 +104,33 @@ await recarregar(pirata, pirata.items[0]);
 assert.ok(!cartoes[1].content.includes("<i>Zé") && cartoes[1].content.includes("&lt;i&gt;"));
 
 console.log("Munição · perfis com saldo compartilhado e recarga com troca de carga e cartão.");
+
+// A janela "Disparar <arma>" do QDV fica só com as munições da arma.
+{
+  function janela(titulo, nomes) {
+    const opcoes = nomes.map((n, i) => ({ value: `i${i}`, textContent: `${n} — 3 unidade(s) — dano 1d6`, remove() { opcoes.splice(opcoes.indexOf(this), 1); } }));
+    const sel = { value: "i0", get options() { return [...opcoes]; } };
+    return { app: { title: titulo }, el: { querySelector: (s) => (s === 'select[name="ammunition"]' ? sel : null) }, sel, opcoes };
+  }
+  const todas = ["Carga de Energia (30) · Pistola Laser", "Granada Explosiva (1) · Lança-Granadas", "Projéteis (30) · Pistola de Projéteis"];
+  let j = janela("Disparar Lança-Granadas", todas);
+  assert.equal(filtrarJanelaDeDisparo(j.app, j.el), 2);
+  assert.deepEqual(j.opcoes.map((o) => o.value), ["i1"]);
+  assert.equal(j.sel.value, "i1", "a da arma fica escolhida");
+  j = janela("Disparar Pistola Laser", todas);
+  filtrarJanelaDeDisparo(j.app, j.el);
+  assert.deepEqual(j.opcoes.map((o) => o.value), ["i0"]);
+  j = janela("Disparar Pistola de Projéteis", [...todas, "Projéteis (30)"]);
+  filtrarJanelaDeDisparo(j.app, j.el);
+  assert.deepEqual(j.opcoes.map((o) => o.value), ["i2", "i3"], "o genérico de projéteis também serve");
+  j = janela("Disparar Blaster Estranho", todas);
+  assert.equal(filtrarJanelaDeDisparo(j.app, j.el), 0, "nenhuma serve: a lista fica inteira");
+  assert.equal(j.opcoes.length, 3);
+  j = janela("Rolar ataque: Pistola Laser", todas);
+  assert.equal(filtrarJanelaDeDisparo(j.app, j.el), 0, "outra janela não é mexida");
+  j = janela("Disparar Banshee Y5", ["Munição · Banshee Y5 · Atordoar", "Munição · Banshee Y5 · Letal", "Carga de Energia (30) · Pistola Laser"]);
+  filtrarJanelaDeDisparo(j.app, j.el);
+  assert.deepEqual(j.opcoes.map((o) => o.value), ["i0", "i1"], "perfis do Arsenal do Star Wars SD");
+  assert.ok(ganchos.renderDialog?.includes(filtrarJanelaDeDisparo));
+  assert.ok(ganchos.renderDialogV2?.includes(filtrarJanelaDeDisparo));
+}
