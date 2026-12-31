@@ -35,7 +35,7 @@ que usa este módulo como livro básico.
 
 ## O que vem no módulo
 
-**O livro inteiro**, dos onze capítulos: 503 documentos em onze compêndios,
+**O livro inteiro**, dos onze capítulos: 516 documentos em onze compêndios,
 agrupados na pasta **Space Dragon** da barra de compêndios. Sem a arte, a
 diagramação e os logos, que os créditos excluem da permissão de reprodução.
 
@@ -43,14 +43,14 @@ diagramação e os logos, que os créditos excluem da permissão de reprodução
 |---|---|
 | **Espécies** | Humano, Androide, Mutante; o Mutante escolhe as duas mutações na própria ficha |
 | **Classes** | as 4 do Cap. 3 e as especializações, cada uma como classe própria que herda a base, do 1º ao 20º nível |
-| **Equipamento** | 32 armas, 8 vestes e 24 itens gerais, do Cap. 5 |
+| **Equipamento** | as armas, as 8 vestes e os 24 itens gerais do Cap. 5, mais uma munição por arma de disparo (cargas de energia, projéteis e granadas do Lança-Granadas) |
 | **Poderes Mentais** | os 101 do Cap. 9, uma pasta por Grandeza |
 | **Aparatos** | 54 aparatos e 26 feitos científicos, do Cap. 8 |
 | **Naves e Veículos** | os tipos de nave, as câmaras e os equipamentos do Cap. 10 |
 | **Bestiário** | 49 criaturas e 8 personagens de exemplo, do Cap. 11 |
 | **Tabelas** | T2-1 rolável, clichês e interesses de exploração |
 | **Regras** | onze journals, um por capítulo |
-| **Macros** | um botão por teste de porcentagem, mais PV, dano crítico e ordem de ação |
+| **Macros** | um botão por teste de porcentagem, mais rolar atributos, PV, dano crítico, ordem de ação e as tabelas de crítico e relíquia |
 | **Efeitos (QdV)** | 40 efeitos prontos para o gerenciador do QdV |
 
 ### Na mesa
@@ -59,6 +59,10 @@ diagramação e os logos, que os créditos excluem da permissão de reprodução
   saem pela escala do livro, o nível vai ao 20º, os poderes à 10ª Grandeza, e
   os rótulos são os do livro (Ciência, Intelecto, Comunicação, CP, JPR/JPF/JPM).
   As mutações do Mutante entram sozinhas.
+- **Rolar atributos.** A macro rola 3d6 seis vezes num cartão do chat, com o
+  modificador de cada valor, e grava na ficha do token selecionado depois que
+  o jogador distribui. O estilo do livro vem marcado; o Clássico e o Heroico do
+  Old Dragon 2 e uma regra da casa de rerrolar são opções.
 - **Testes de porcentagem e JP pela regra.** A janela de teste lê a ficha, rola
   1d100 contra a faixa do nível e manda um cartão para o chat. A JP é rolada
   como o livro manda.
@@ -77,8 +81,8 @@ diagramação e os logos, que os créditos excluem da permissão de reprodução
   (PV, CP, condições, teste secreto, saque) e um baú comum de onde cada um
   pega o que quiser.
 - **Com o QdV:** alcance da arma medido no mapa (queima-roupa, média, longa),
-  munição e recarga com saldo por arma, e o cartão de ataque e de dano mais
-  enxuto.
+  cada arma de disparo com a sua munição (a janela de disparo só mostra as dela),
+  recarga pela ficha, e o cartão de ataque e de dano mais enxuto.
 - **Ficha no estilo da impressa.** Opção do Mestre, desligada por padrão. Com
   ela, fichas, chat, livro de regras, compêndios e janelas ganham a cara da
   ficha impressa do Space Dragon 2ª ed., no claro e no escuro.
@@ -326,6 +330,16 @@ dele; o resto é opção do Qualidade de Vida que a mesa liga ou desliga.
   campo guarda as relíquias O, D, U.
 - O XP do bestiário vai sem ponto de milhar, para o fim de combate do
   Qualidade de Vida ler 7250, e não 7.
+- **Munição.** A automação de combate dele não atira arma de disparo sem
+  munição equipada, rola o dano **da munição** e lista toda munição equipada na
+  janela de disparo. Por isso o compêndio tem uma munição por arma, com o dano
+  dela: **Carga de Energia (30)** para cada arma de energia (regra da mesa: o
+  livro não dá carga nem preço), **Projéteis** e **Projéteis Explosivos** por
+  arma de projétil e as granadas como munição do Lança-Granadas. A janela de
+  disparo fica só com as munições da arma, a carga reserva aparece com o botão
+  **recarregar** na aba Ataques, e a ficha mostra o dano da arma de disparo e
+  rola sem somar Força, como manda o Cap. 7. Ao atualizar, as fichas com arma
+  de energia ganharam uma carga equipada, e os Projéteis antigos, o dano da arma.
 - O **Realizar descanso** dele (no diretório de Journals) também faz o
   descanso do Space Dragon: o alcance mental volta inteiro e, se o Mestre
   responder que foi um dia de repouso total, os personagens recuperam PV pelo
@@ -387,11 +401,11 @@ Um caminho que o Mestre já tenha trocado para outra coisa é mantido.
 
 | Capítulo | Págs. | Estado |
 |---|--:|---|
-| 1 — Atributos | 9 | ✅ as seis tabelas T1-1 a T1-6 |
+| 1 — Atributos | 9 | ✅ as seis tabelas T1-1 a T1-6 + macro de rolar atributos |
 | 2 — Espécies | 15 | ✅ as três, com as 20 mutações |
 | 3 — Classes | 24 | ✅ as quatro, com as 12 especializações |
 | 4 — Subatributos | 6 | ✅ PV, CP, BA, JP, idiomas, Afiliação |
-| 5 — Créditos e Equipamento | 10 | ✅ journal (T5-1 a T5-5) + 64 itens |
+| 5 — Créditos e Equipamento | 10 | ✅ journal (T5-1 a T5-5) + 76 itens, com uma munição por arma de disparo |
 | 6 — Aventuras Espaciais | 10 | ✅ journal (gravidade, vácuo, transporte) |
 | 7 — Combate e Danos | 16 | ✅ journal (Ordem de Ação, críticos, cura e morte) |
 | 8 — Aparatos e Feitos Científicos | 34 | ✅ journal + 82 aparatos e feitos, por NT |
