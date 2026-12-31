@@ -695,6 +695,7 @@ function montaMacros() {
     }, pTestes._id, (i + 1) * 100));
   });
 
+  macro(pMesa, 5, "Rolar atributos", "game.spacedragon.atributos();", "icons/svg/d20-highlight.svg");
   macro(pMesa, 10, "Pontos de Vida do nível", "game.spacedragon.pv();", "icons/svg/heal.svg");
   macro(pMesa, 20, "Dano Crítico (Cosmonauta)", "game.spacedragon.critico();", "icons/svg/explosion.svg");
   macro(pMesa, 30, "Dia novo (alcance mental)", "game.spacedragon.descansar();", "icons/svg/sun.svg");

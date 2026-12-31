@@ -42,6 +42,7 @@ import { ligarDanoNoAlvo } from "./dano-no-alvo.js";
 import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarDanoDisparo } from "./dano-disparo.js";
+import { rolarAtributos } from "./rolar-atributos.js";
 import { registrarCargas, darCargasNoReady, ajustarProjeteisNoReady } from "./municao-energia.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
@@ -320,7 +321,7 @@ Hooks.once("ready", () => {
   // a barra continua valendo, porque ela só chama isto.
   game.spacedragon = {
     teste: abrirTeste, rolar, preparar, TESTES,
-    pv: rolarPV, critico: rolarCritico, multiplicadorCritico,
+    pv: rolarPV, critico: rolarCritico, multiplicadorCritico, atributos: rolarAtributos,
     compararEscalas, diagnostico, danosMortais, bonusDeCP, jp: rolarJP,
     jpAmeaca: rolarJPAmeaca, moral: rolarMoral, xpDeVilao: xpDeVilaoDoAtor,
     desativarRobos: abrirDesativar, rolarDesativar,

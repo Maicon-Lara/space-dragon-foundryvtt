@@ -4,6 +4,24 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.75 — Macro de rolar atributos
+
+- **Rolar atributos**, na pasta *Ferramentas da mesa* do compêndio de macros
+  (`game.spacedragon.atributos()`). Serve também no Star Wars SD, que usa
+  este módulo. Três estilos:
+  - **Aventureiro**, o do livro do Space Dragon (cap. 1) e o que vem marcado:
+    3d6 seis vezes, distribuídos como quiser;
+  - **Clássico**, do Old Dragon 2: 3d6 na ordem FOR, DES, CON, INT, CIE, COM;
+  - **Heroico**, do Old Dragon 2: 4d6 descartando o menor, distribuídos.
+- Os dados vão a um cartão no chat, com o modificador da escala do Space
+  Dragon e o dado descartado riscado. Com o token do personagem selecionado,
+  a janela de distribuir grava na ficha (cada valor em um atributo só) e manda
+  ao chat como ficou. O modificador da espécie fica para depois, como manda o
+  livro.
+- **Regra da casa**, desligada por padrão: rerrolar o conjunto inteiro se a
+  soma dos modificadores ficar abaixo de +1. Os conjuntos recusados também vão
+  ao chat.
+
 ## 1.74 — Só a munição da arma na janela de disparo
 
 - A janela "Disparar…" do Qualidade de Vida listava toda munição equipada,
