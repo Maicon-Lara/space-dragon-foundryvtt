@@ -4,6 +4,12 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.79 — Tema ligado de fábrica no Star Wars SD
+
+- A opção **Ficha no estilo da impressa** vem **ligada** quando o Star Wars SD
+  está ativo no mundo, com a paleta Star Wars. Numa mesa só de Space Dragon
+  continua desligada. Se o Mestre já tinha mexido na opção, vale a escolha dele.
+
 ## 1.78 — +1 de atributo a cada 4 níveis
 
 - Botão **+1 atributo do Nº nível** no quadro de Pontos de Vida, junto do

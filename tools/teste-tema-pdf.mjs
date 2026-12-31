@@ -86,6 +86,18 @@ test("tema: opção do navegador, desligada, e a classe entra e sai do <body>", 
   delete globalThis.document;
 });
 
+test("tema: vem ligado de fábrica só com o Star Wars SD ativo", async () => {
+  const { temaPadrao } = await import("../spacedragon-module/module/tema-pdf.js");
+  const com = (ativo) => ({ modules: { get: (id) => (id === "starwars-sd" ? { active: ativo } : undefined) } });
+  globalThis.game = com(true);
+  assert.equal(temaPadrao(), true);
+  globalThis.game = com(false);
+  assert.equal(temaPadrao(), false);
+  globalThis.game = { modules: { get: () => undefined } };
+  assert.equal(temaPadrao(), false, "sem o Star Wars SD instalado, desligado como sempre");
+  delete globalThis.game;
+});
+
 // Uma cor fixa fora da paleta escaparia de quem troca a paleta (o Star Wars SD)
 // e do cálculo de contraste abaixo.
 /** Os blocos de paleta: regras que só declaram variáveis --sdp-*. */

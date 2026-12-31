@@ -125,7 +125,7 @@ Em *Configurações › Configurar Módulos › Space Dragon*. As de nave estão
 | **Botão de aplicar dano no alvo** | com o dano automático do QdV desligado, o cartão de dano ganha o botão de aplicar | ligada |
 | **Penalidade de alcance automática** | a faixa de alcance entra sozinha no ataque à distância | ligada |
 | **Revisar ataques antes de rolar** | abre a revisão em todo ataque (sem ela, Shift + clique) | desligada |
-| **Ficha no estilo da impressa** | o tema da ficha impressa para a mesa toda | desligada |
+| **Ficha no estilo da impressa** | o tema da ficha impressa para a mesa toda | desligada (ligada com o Star Wars SD ativo) |
 
 > **Sem a opção de modificadores**, a ficha usa a tabela do Old Dragon 2
 > (faixa neutra 9–12, teto 20): aí o modificador que ela mostra não é o do
@@ -139,6 +139,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
+| **1.79** | Tema "ficha impressa" ligado de fábrica quando o Star Wars SD está ativo. |
 | **1.78** | Botão **+1 atributo do Nº nível** (a cada 4 níveis) para Humano, Androide e as espécies do Star Wars SD que têm o incremento. Rolar atributos entende a escrita das espécies do Star Wars SD. |
 | **1.77** | Letras das listas da ficha de 11,7 px para 13 px com o tema, nada abaixo de 11 px. Cabeçalho das fichas de ameaça, personagem e nave quebra de linha em vez de embolar quando a janela é estreita. Rolar atributos aplica o ajuste da espécie. Botão de PV fora da ficha de nave. |
 | **1.76** | Botão **PV do Nº nível** na ficha: o máximo do dado mais a Constituição no 1º nível, o dado da classe (ou o número fixo da tabela) dali em diante, um nível por vez. Fichas que já existem só ganham o botão ao subir de nível. |

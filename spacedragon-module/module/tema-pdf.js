@@ -5,8 +5,9 @@
  * styles/tema-pdf.css, sob `body.sd-tema-pdf`; aqui só se registra a opção e
  * se põe ou tira a classe do <body>.
  *
- * Opção do Mestre (scope world) desde a 1.64, desligada por padrão: ligada,
- * vale para todos; desligar volta à ficha de sempre na hora, sem F5 (o
+ * Opção do Mestre (scope world) desde a 1.64, desligada por padrão; desde a
+ * 1.79 vem ligada de fábrica quando o Star Wars SD está ativo (a paleta dele
+ * é a cara do módulo). Ligada, vale para todos; desligar volta à ficha de sempre na hora, sem F5 (o
  * onChange roda em todos os clientes).
  */
 
@@ -29,6 +30,11 @@ export function aplicarTemaPdf(ligado = temaPdfLigado()) {
   else corpo.classList.remove(CLASSE_TEMA);
 }
 
+/** Ligado de fábrica só com o Star Wars SD ativo; o Mestre que já mexeu na opção não é afetado. */
+export function temaPadrao() {
+  return globalThis.game?.modules?.get?.("starwars-sd")?.active === true;
+}
+
 export function registrarTemaPdf(aoMudar = () => {}) {
   globalThis.game.settings.register(ID, "temaPdf", {
     name: "spacedragon.opcao.temaPdf.nome",
@@ -38,7 +44,7 @@ export function registrarTemaPdf(aoMudar = () => {}) {
     scope: "world",
     config: true,
     type: Boolean,
-    default: false,
+    default: temaPadrao(),
     onChange: (valor) => { aplicarTemaPdf(valor === true); aoMudar(valor === true); },
   });
 }
