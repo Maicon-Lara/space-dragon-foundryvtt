@@ -23,6 +23,9 @@ assert.equal(marcarFichaNova({ type: "character", system: { level: 5 } }), false
 assert.equal(marcarFichaNova({ type: "character", _stats: { compendiumSource: "Compendium.x.y.Actor.z" } }), false, "veio de compêndio");
 assert.equal(marcarFichaNova({ type: "character", flags: { spacedragon: { pvAte: 3 } } }), false, "cópia de ficha já marcada");
 assert.equal(marcarFichaNova({ type: "monster" }), false);
+assert.equal(marcarFichaNova({ type: "character", flags: { spacedragon: { nave: { tipo: "Cargueiro" } } } }), false, "nave não tem PV de nível");
+const nave = ficha({ nivel: 2, max: 10, marca: 0 }); nave.flags.core = { sheetClass: "spacedragon.NaveSheet" };
+assert.equal(proximoNivel(nave), null, "nave não ganha botão");
 assert.equal(proximoNivel(ficha({ nivel: 4, max: 23 })), null, "ficha antiga não ganha botão");
 
 // Com marca: um nível por vez.

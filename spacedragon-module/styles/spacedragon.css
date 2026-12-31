@@ -817,6 +817,42 @@ body.sd-ui-nova .olddragon2e.sheet.monster { min-width: min(640px, 100%); }
   cursor: help;
 }
 
+/* Ficha de Ameaça estreita (1.77). Na largura mínima, o cabeçalho espremia
+ * Tamanho, Afiliação, Eixo moral (do QdV) e Habitat em ~86 px cada: o seletor
+ * do eixo invadia o Habitat. E o nome ficava com 53 px, ao lado do conceito e
+ * do nome científico. Agora os campos quebram de linha quando não cabem, e só
+ * quando não cabem: na ficha larga, nada muda. */
+.spacedragon-ameaca .header .additional-info {
+  flex-wrap: wrap;
+}
+.spacedragon-ameaca .header .additional-info > * {
+  flex: 1 1 7.5rem;
+  min-width: 0;
+}
+.spacedragon-ameaca .header .basic-info {
+  flex-wrap: wrap;
+}
+.spacedragon-ameaca .header .basic-info > .name {
+  flex: 1 1 9rem;
+  min-width: 9rem;
+}
+
+/* Fichas de personagem e de nave: "ALINHAMENTO" e "EIXO MORAL" eram mais
+ * largos que os seletores e encostavam um no outro, e na nave, com raça e
+ * classe de nome comprido, o nome ficava com três letras. Cada campo ocupa
+ * pelo menos a largura do próprio rótulo, o nome não fica abaixo de 9rem, e o
+ * que não couber desce para uma segunda linha. */
+.spacedragon-ficha .header .basic-info {
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+.spacedragon-ficha .header .basic-info > .name {
+  min-width: 9rem;
+}
+.spacedragon-ficha .header .basic-info > :is(.alignment-select, .od2qdv-alignment-axis, .level-select) {
+  min-width: max-content;
+}
+
 /* Botão de PV do nível (botao-pv.js): embaixo da linha Atual / Total / Mortais. */
 .olddragon2e.sheet button.sd-botao-pv {
   display: block;

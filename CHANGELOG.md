@@ -4,6 +4,21 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.77 — Letras maiores nas listas e ficha estreita
+
+- **Letras.** Com o tema "ficha impressa", as listas de armas, poderes,
+  equipamento e ataques da ameaça passam de 11,7 px a 13 px, e os cabeçalhos
+  delas a 12 px (o ALCANCE, que caía para 9,9 px, fica em 11 px). A fonte do
+  Poder Mental, o "descansar", as explicações, o botão de PV e a nota das
+  câmaras vão de 11 px a 12 px. Só os rótulos em caixa-alta ficam em 11 px.
+- **Ficha de ameaça estreita.** Na largura mínima, o Eixo moral invadia o
+  Habitat e o nome ficava com 53 px. Os campos do cabeçalho agora descem para
+  uma segunda linha quando não cabem.
+- **Cabeçalho de personagem e de nave.** Alinhamento e Eixo moral não
+  encostam mais um no outro, e na nave o nome não fica com três letras: o que
+  não cabe desce de linha.
+- **Botão de PV** não aparece mais na ficha de nave.
+
 ## 1.76 — Botão de PV na ficha
 
 - No quadro de **Pontos de Vida** da ficha de personagem, o botão **PV do Nº

@@ -23,6 +23,7 @@
  * Desligável pelo Mestre (opção botaoPV). Nada aqui roda sem dono da ficha.
  */
 import { t as txt } from "./i18n.js";
+import { ehNave } from "./nave-marca.js";
 
 const ID = "spacedragon";
 const MARCA = "sd-botao-pv";
@@ -42,7 +43,7 @@ export function pagoAte(ator) {
  * PV do 1º nível. Devolve true se marcou.
  */
 export function marcarFichaNova(dados) {
-  if (dados?.type !== "character") return false;
+  if (dados?.type !== "character" || ehNave(dados)) return false;
   if (dados.flags?.[ID]?.pvAte !== undefined) return false;
   if (dados._stats?.compendiumSource || dados.flags?.core?.sourceId) return false;
   if ((Number(dados.system?.level) || 1) > 1) return false;
@@ -51,7 +52,8 @@ export function marcarFichaNova(dados) {
 
 /** O próximo nível a pagar, ou null. */
 export function proximoNivel(ator) {
-  if (ator?.type !== "character" || !temClasse(ator)) return null;
+  // A nave é um personagem por baixo (nave-marca.js), mas não tem PV de nível.
+  if (ator?.type !== "character" || ehNave(ator) || !temClasse(ator)) return null;
   const pago = pagoAte(ator);
   return pago < nivelDe(ator) ? pago + 1 : null;
 }

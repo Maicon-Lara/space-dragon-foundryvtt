@@ -373,6 +373,26 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .
   font-size: 11px;
 }
 
+/* 1.77: o que ainda ficava pequeno com o tema.
+ * As listas do OD2 (armas, poderes, equipamento, ataques da ameaça) usam
+ * `font-size: smaller` e saíam em 11,7 px; o cabeçalho delas, com o ALCANCE
+ * reduzido para caber, em 9,9 px. As linhas vão a 13 px e os cabeçalhos a
+ * 12 px (o ALCANCE a 11 px, o mínimo dos rótulos em caixa-alta). */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.character-tab-attacks .attack, .character-tab-spells .spell, .character-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle), .monster-tab-attacks .attacks, .retainer-tab-attacks .attack, .retainer-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle)) ol li {
+  font-size: 13px;
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.character-tab-attacks .attack, .character-tab-spells .spell, .character-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle), .monster-tab-attacks .attacks, .retainer-tab-attacks .attack, .retainer-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle)) :is(.list, .circle) {
+  font-size: 12px;
+}
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .list:not(li .list) > .range {
+  font-size: 11px;
+}
+/* Os textos corridos do módulo que tinham ficado em 11 px: a fonte do Poder
+ * Mental, o "descansar", as explicações, o botão de PV e a nota das câmaras. */
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.sd-mental-fonte, .sd-descansar, .sd-explica, .sd-mental-rodape, .sd-mutacao-resumo, .sd-botao-pv, .sd-painel-camaras small) {
+  font-size: 12px;
+}
+
 /* ── Os quatro cartões do chat num estilo só (pendência 6, 1.60) ────────────
  * A mesa via quatro desenhos: o teste do Space Dragon (.sd-teste), os
  * cartões de automação e de nave (.spacedragon-cartao), os do Star Wars SD
