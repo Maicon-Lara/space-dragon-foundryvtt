@@ -64,8 +64,10 @@ diagramação e os logos, que os créditos excluem da permissão de reprodução
   número fixo da tabela) dali em diante. Cada nível é pago uma vez.
 - **Rolar atributos.** A macro rola 3d6 seis vezes num cartão do chat, com o
   modificador de cada valor, e grava na ficha do token selecionado depois que
-  o jogador distribui. O estilo do livro vem marcado; o Clássico e o Heroico do
-  Old Dragon 2 e uma regra da casa de rerrolar são opções.
+  o jogador distribui, já com o ajuste da espécie (o +2/−2 do Androide entra
+  sozinho, o do Humano o jogador escolhe). O estilo do livro vem marcado; o
+  Clássico e o Heroico do Old Dragon 2 e uma regra da casa de rerrolar são
+  opções.
 - **Testes de porcentagem e JP pela regra.** A janela de teste lê a ficha, rola
   1d100 contra a faixa do nível e manda um cartão para o chat. A JP é rolada
   como o livro manda.
@@ -135,7 +137,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
-| **1.77** | Letras das listas da ficha de 11,7 px para 13 px com o tema, nada abaixo de 11 px. Cabeçalho das fichas de ameaça, personagem e nave quebra de linha em vez de embolar quando a janela é estreita. Botão de PV fora da ficha de nave. |
+| **1.77** | Letras das listas da ficha de 11,7 px para 13 px com o tema, nada abaixo de 11 px. Cabeçalho das fichas de ameaça, personagem e nave quebra de linha em vez de embolar quando a janela é estreita. Rolar atributos aplica o ajuste da espécie. Botão de PV fora da ficha de nave. |
 | **1.76** | Botão **PV do Nº nível** na ficha: o máximo do dado mais a Constituição no 1º nível, o dado da classe (ou o número fixo da tabela) dali em diante, um nível por vez. Fichas que já existem só ganham o botão ao subir de nível. |
 | **1.75** | Macro "Rolar atributos" (Ferramentas da mesa): estilos Aventureiro (o do livro), Clássico e Heroico, cartão no chat e gravação na ficha; regra da casa opcional. Vale também no Star Wars SD. |
 | **1.74** | A janela de disparo do Qualidade de Vida mostra só as munições daquela arma, com a certa já escolhida. |

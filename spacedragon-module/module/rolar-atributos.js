@@ -22,10 +22,26 @@
  *
  * Os campos são os do OD2, na colocação deste módulo, que o Star Wars SD também
  * usa: Ciência em `inteligencia`, Intelecto em `sabedoria`, Comunicação em
- * `carisma`. O modificador da espécie não entra: o livro manda aplicar depois.
+ * `carisma`.
+ *
+ * ── O MODIFICADOR DA ESPÉCIE (1.77) ─────────────────────────────────────────
+ *
+ * "Depois aplique os modificadores da espécie": a macro aplica, lendo as
+ * habilidades da espécie que estão na ficha.
+ *
+ *   · Fixos: o texto da habilidade diz "+2 em Força", "−2 em Comunicação"
+ *     (o Androide do livro, e as espécies do Star Wars SD, que usam a mesma
+ *     escrita). Entram sozinhos. "por uma hora" é efeito passageiro e fica fora.
+ *   · À escolha: o Humano ("+2 em um atributo à escolha do jogador e −2 em
+ *     outro"). A janela de distribuir pergunta onde.
+ *   · Mutante: as mutações já entram sozinhas no atributo efetivo
+ *     (mutacoes.js), sem mexer no campo. Somar aqui seria contar duas vezes.
+ *
+ * O que foi aplicado vai ao cartão do chat, atributo por atributo.
  */
 import { t as txt } from "./i18n.js";
 import { FAIXAS } from "./dados.js";
+import { ladoDa } from "./mutacoes.js";
 
 /** Na ordem do livro do Space Dragon (cap. 1). */
 export const ATRIBUTOS = [
@@ -69,9 +85,48 @@ export function distribuicaoValida(escolha, n = ATRIBUTOS.length) {
   return new Set(idx).size === idx.length;
 }
 
-/** O update da ficha: { "system.forca": 14, … }. */
-export function atualizacao(valores, escolha) {
-  return Object.fromEntries(ATRIBUTOS.map((a, k) => [`system.${a.campo}`, valores[escolha[k]]]));
+const PELO_NOME = Object.fromEntries(ATRIBUTOS.map((a) => [a.nome.toLowerCase(), a.campo]));
+const texto = (html) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+
+/**
+ * Os ajustes da espécie que está na ficha:
+ * { fixos: { forca: 2, carisma: -2 }, origem: { forca: ["Resistência Física"] },
+ *   livre: { mais: 2, menos: 2, nome } | null, mutante: bool }.
+ */
+export function ajustesDaEspecie(ator) {
+  const r = { fixos: {}, origem: {}, livre: null, mutante: false };
+  const itens = Array.from(ator?.items ?? []).filter((i) => i.type === "race_ability");
+  for (const item of itens) {
+    if (ladoDa(item)) { r.mutante = true; continue; }
+    const t = texto(item.system?.description);
+    const livre = t.match(/\+\s?(\d+) em um atributo à escolha[^.]*?[−-]\s?(\d+) em outro/i);
+    if (livre) { r.livre = { mais: Number(livre[1]), menos: Number(livre[2]), nome: item.name }; continue; }
+    for (const m of t.matchAll(/([+−-])\s?(\d+) em (Força|Destreza|Constituição|Intelecto|Ciência|Comunicação)(?! por )/gi)) {
+      const campo = PELO_NOME[m[3].toLowerCase()];
+      const n = (m[1] === "+" ? 1 : -1) * Number(m[2]);
+      r.fixos[campo] = (r.fixos[campo] ?? 0) + n;
+      (r.origem[campo] ??= []).push(`${n > 0 ? "+" : "−"}${Math.abs(n)} ${item.name}`);
+    }
+  }
+  return r;
+}
+
+/** Quanto a espécie soma em cada campo, com a escolha do Humano ({ mais, menos } = campos). */
+export function ajusteFinal(ajustes, escolhaLivre = null) {
+  const soma = { ...(ajustes?.fixos ?? {}) };
+  const notas = Object.fromEntries(Object.entries(ajustes?.origem ?? {}).map(([c, l]) => [c, [...l]]));
+  const L = ajustes?.livre;
+  if (L && escolhaLivre?.mais) { soma[escolhaLivre.mais] = (soma[escolhaLivre.mais] ?? 0) + L.mais; (notas[escolhaLivre.mais] ??= []).push(`+${L.mais} ${L.nome}`); }
+  if (L && escolhaLivre?.menos) { soma[escolhaLivre.menos] = (soma[escolhaLivre.menos] ?? 0) - L.menos; (notas[escolhaLivre.menos] ??= []).push(`−${L.menos} ${L.nome}`); }
+  return { soma, notas };
+}
+
+/** A escolha do Humano é válida? Os dois em atributos diferentes, ou nenhum. */
+export const livreValido = (e) => !e || !e.mais || !e.menos || e.mais !== e.menos;
+
+/** O update da ficha: { "system.forca": 14, … }, com o ajuste da espécie (mínimo 1). */
+export function atualizacao(valores, escolha, soma = {}) {
+  return Object.fromEntries(ATRIBUTOS.map((a, k) => [`system.${a.campo}`, Math.max(1, valores[escolha[k]] + (soma[a.campo] ?? 0))]));
 }
 
 /** Os dados como saíram, riscando o que o `dl1` descartou. */
@@ -81,18 +136,30 @@ export function dadosDe(roll) {
     .join(" ");
 }
 
-/** A janela de distribuir. */
-export function formulario(valores, ator) {
+/** A janela de distribuir (no Clássico, só mostra a ordem e pergunta a escolha do Humano). */
+export function formulario(valores, ator, ajustes = null, ordenado = false) {
   const opcoes = (k) => valores.map((v, i) => `<option value="${i}"${i === k ? " selected" : ""}>${v} (${sinal(modificador(v))}) — ${i + 1}º</option>`).join("");
+  const fixo = (campo) => ajustes?.fixos?.[campo] ? ` <strong>${sinal(ajustes.fixos[campo])}</strong> <em>da espécie</em>` : "";
   const linhas = ATRIBUTOS.map((a, k) => {
     const atual = ator?.system?.[a.campo];
     return `<div class="form-group"><label>${a.nome} (${a.sigla})${atual != null ? ` <em>— hoje ${esc(atual)}</em>` : ""}</label>` +
-      `<select name="a${k}">${opcoes(k)}</select></div>`;
+      `<select name="a${k}"${ordenado ? " disabled" : ""}>${opcoes(k)}</select>${fixo(a.campo)}</div>`;
   }).join("");
+  const L = ajustes?.livre;
+  const lista = (nome) => `<select name="${nome}"><option value="">—</option>${ATRIBUTOS.map((a) => `<option value="${a.campo}">${a.nome}</option>`).join("")}</select>`;
+  const livre = L ? `<hr><p class="sd-explica"><strong>${esc(L.nome)}:</strong> +${L.mais} em um atributo e −${L.menos} em outro, à escolha.</p>` +
+    `<div class="form-group"><label>+${L.mais} em</label>${lista("mais")}</div>` +
+    `<div class="form-group"><label>−${L.menos} em</label>${lista("menos")}</div>` : "";
+  const especie = ajustes?.mutante
+    ? " As mutações do Mutante entram sozinhas na ficha, à parte."
+    : Object.keys(ajustes?.fixos ?? {}).length || L ? " O ajuste da espécie entra junto." : "";
+  const topo = ordenado
+    ? `Saíram <strong>${valores.join(", ")}</strong>, na ordem do Clássico.${especie}`
+    : `Saíram <strong>${valores.join(", ")}</strong>. Cada valor entra em <strong>um</strong>
+  atributo; começa na ordem em que saíram.${especie}`;
   return `<form class="sd-dialogo">
-  <p class="sd-explica">Saíram <strong>${valores.join(", ")}</strong>. Cada valor entra em <strong>um</strong>
-  atributo; começa na ordem em que saíram. Depois aplique na ficha os modificadores da espécie.</p>
-  ${linhas}
+  <p class="sd-explica">${topo}</p>
+  ${linhas}${livre}
 </form>`;
 }
 
@@ -132,16 +199,19 @@ async function perguntarEstilo(ator, podeGravar) {
   });
 }
 
-async function distribuir(valores, ator) {
+async function distribuir(valores, ator, ajustes, ordenado) {
   const V2 = foundry.applications.api.DialogV2;
   return V2.wait({
     classes: ["sd-dialogo"],
     window: { title: txt("spacedragon.janela.atributos", { nome: ator.name }) },
-    content: formulario(valores, ator),
+    content: formulario(valores, ator, ajustes, ordenado),
     buttons: [
       {
         action: "ok", label: txt("spacedragon.botao.aplicar"), default: true,
-        callback: (_e, b) => ATRIBUTOS.map((_a, k) => Number(b.form.elements[`a${k}`].value)),
+        callback: (_e, b) => ({
+          ordem: ATRIBUTOS.map((_a, k) => (ordenado ? k : Number(b.form.elements[`a${k}`].value))),
+          livre: ajustes?.livre ? { mais: b.form.elements.mais?.value || null, menos: b.form.elements.menos?.value || null } : null,
+        }),
       },
       { action: "nao", label: txt("spacedragon.botao.cancelar"), callback: () => null },
     ],
@@ -203,21 +273,40 @@ export async function rolarAtributos(opcoes = null, ator = null) {
     return { valores, tentativas, aplicado: false };
   }
 
-  let ordem = estilo.ordenado ? ATRIBUTOS.map((_a, k) => k) : await distribuir(valores, ator);
-  while (ordem && !distribuicaoValida(ordem, valores.length)) {
-    ui.notifications.warn(txt("spacedragon.aviso.atributosRepetidos"));
-    ordem = await distribuir(valores, ator);
+  const ajustes = ajustesDaEspecie(ator);
+  // O Clássico só abre a janela se houver o que escolher (o +2/−2 do Humano).
+  const pergunta = () => (estilo.ordenado && !ajustes.livre
+    ? { ordem: ATRIBUTOS.map((_a, k) => k), livre: null }
+    : distribuir(valores, ator, ajustes, estilo.ordenado));
+  let resp = await pergunta();
+  while (resp && (!distribuicaoValida(resp.ordem, valores.length) || !livreValido(resp.livre))) {
+    ui.notifications.warn(!livreValido(resp.livre) ? txt("spacedragon.aviso.especieMesmoAtributo") : txt("spacedragon.aviso.atributosRepetidos"));
+    resp = await pergunta();
   }
-  if (!ordem) return { valores, tentativas, aplicado: false };
+  if (!resp) return { valores, tentativas, aplicado: false };
+  const ordem = resp.ordem;
+  const { soma, notas } = ajusteFinal(ajustes, resp.livre);
+  const upd = atualizacao(valores, ordem, soma);
 
-  await ator.update(atualizacao(valores, ordem));
+  // Cópia: o Foundry reescreve o objeto que recebe no update.
+  const finais = { ...upd };
+  await ator.update({ ...upd });
+  const linha = (a, k) => {
+    const rolado = valores[ordem[k]];
+    const final = finais[`system.${a.campo}`];
+    const especie = notas[a.campo]?.length ? ` <em>${rolado} ${notas[a.campo].map(esc).join(" ")}</em>` : "";
+    return `<li>${a.nome} (${a.sigla}): <strong>${final}</strong> (${sinal(modificador(final))})${especie}</li>`;
+  };
+  const rodape = ajustes.mutante
+    ? "Gravado na ficha. As mutações do Mutante entram à parte, no atributo efetivo."
+    : Object.keys(notas).length ? "Gravado na ficha, com o ajuste da espécie." : "Gravado na ficha.";
   await ChatMessage.create({
     content:
       `<div class="title">Atributos de ${esc(ator.name)}</div>` +
       `<div class="sd-teste"><ul class="sd-parcelas">` +
-      ATRIBUTOS.map((a, k) => `<li>${a.nome} (${a.sigla}): <strong>${valores[ordem[k]]}</strong> (${sinal(modificador(valores[ordem[k]]))})</li>`).join("") +
-      `</ul><p class="sd-nota"><em>Gravado na ficha, antes dos modificadores da espécie.</em></p></div>`,
+      ATRIBUTOS.map(linha).join("") +
+      `</ul><p class="sd-nota"><em>${rodape}</em></p></div>`,
     speaker: ChatMessage.getSpeaker({ actor: ator }),
   });
-  return { valores, tentativas, aplicado: true, escolha: ordem };
+  return { valores, tentativas, aplicado: true, escolha: ordem, especie: soma };
 }

@@ -853,6 +853,17 @@ body.sd-ui-nova .olddragon2e.sheet.monster { min-width: min(640px, 100%); }
   min-width: max-content;
 }
 
+/* O "Eixo moral" vem do QdV com rótulo de 12 px e uma margem a mais: ficava
+ * menor e mais baixo que NOME, CLASSE e NÍVEL ao lado. Fica igual aos vizinhos. */
+:is(.spacedragon-ficha, .spacedragon-ameaca) .header .od2qdv-alignment-axis {
+  margin-top: 0;
+}
+:is(.spacedragon-ficha, .spacedragon-ameaca) .header .od2qdv-alignment-axis > label {
+  margin-top: 0;
+  font-size: 1em;
+  line-height: normal;
+}
+
 /* Botão de PV do nível (botao-pv.js): embaixo da linha Atual / Total / Mortais. */
 .olddragon2e.sheet button.sd-botao-pv {
   display: block;

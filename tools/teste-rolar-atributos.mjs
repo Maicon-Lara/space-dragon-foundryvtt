@@ -25,7 +25,7 @@ globalThis.game = { user: { character: null } };
 globalThis.canvas = { tokens: { controlled: [] } };
 
 const M = await import("../spacedragon-module/module/rolar-atributos.js");
-const { ATRIBUTOS, ESTILOS, modificador, distribuicaoValida, atualizacao, formulario, rolarAtributos, dadosDe } = M;
+const { ATRIBUTOS, ESTILOS, modificador, distribuicaoValida, atualizacao, formulario, rolarAtributos, dadosDe, ajustesDaEspecie, ajusteFinal, livreValido } = M;
 
 // Campos: colocação do módulo (Ciência em inteligencia, Intelecto em sabedoria).
 assert.deepEqual(ATRIBUTOS.map((a) => a.campo), ["forca", "destreza", "constituicao", "sabedoria", "inteligencia", "carisma"]);
@@ -55,7 +55,7 @@ assert.match(formulario([17, 6, 12, 12, 7, 15], { system: { forca: 10 } }), /For
 assert.equal(dadosDe({ dice: [{ results: [{ result: 1, discarded: true }, { result: 5 }] }] }), "<s>1</s> 5");
 
 const seisDe = (...t) => t.map((v) => [v, 0, 0].map((x, i) => (i === 0 ? v : 0))); // 3d6 "falso": o total é o primeiro dado
-const lyra = () => { const g = []; return { name: "Lyra", type: "character", isOwner: true, system: { forca: 10 }, gravado: g, update: async (m) => g.push(m) }; };
+const lyra = () => { const g = []; return { name: "Lyra", type: "character", isOwner: true, system: { forca: 10 }, gravado: g, update: async (m) => { g.push({ ...m }); for (const k of Object.keys(m)) delete m[k]; } }; }; // o Foundry reescreve o objeto do update
 
 // Aventureiro (o do livro), sem ficha: rola no chat e avisa.
 fila = seisDe(17, 6, 12, 12, 7, 15);
@@ -78,7 +78,7 @@ assert.match(chat[0].content, /<strong>FOR<\/strong> <strong>8<\/strong>/, "no C
 // Heroico: 4d6 descartando o menor; distribuição repetida avisa e reabre.
 a = lyra();
 fila = [[6, 6, 6, 1], [1, 1, 1, 1], [3, 3, 3, 3], [4, 4, 4, 4], [5, 5, 5, 2], [2, 2, 2, 2]];
-respostas = [() => [0, 0, 2, 3, 4, 5], () => [0, 5, 2, 3, 4, 1]];
+respostas = [() => ({ ordem: [0, 0, 2, 3, 4, 5] }), () => ({ ordem: [0, 5, 2, 3, 4, 1] })];
 chat.length = 0;
 r = await rolarAtributos({ estilo: "heroico", gravar: true }, a);
 assert.deepEqual(r.valores, [18, 3, 9, 12, 15, 6]);
@@ -117,6 +117,64 @@ r = await rolarAtributos(null, a);
 assert.equal(r.aplicado, false);
 assert.equal(a.gravado.length, 0);
 assert.equal(chat.length, 1, "a rolagem fica no chat");
+
+// ── Modificador da espécie ──
+const hab = (name, description, flags = {}) => ({ type: "race_ability", name, system: { description }, flags });
+const androide = [hab("Resistência Física", "<p>Mais fortes que humanos comuns: <strong>+2 em Força</strong>.</p>"),
+  hab("Cérebro Positrônico", "<p>... cobra o preço: <strong>−2 em Comunicação</strong> (o campo Carisma da ficha).</p>"),
+  hab("Corpo Robótico", "<p>Vence qualquer JP física.</p>")];
+let aj = ajustesDaEspecie({ items: androide });
+assert.deepEqual(aj.fixos, { forca: 2, carisma: -2 });
+assert.equal(aj.livre, null);
+assert.equal(aj.mutante, false);
+const humano = [hab("Diversidade e Adaptabilidade", "A diversidade de genes e culturas concede <strong>+2 em um atributo à escolha do jogador e −2 em outro</strong>. A cada 4 níveis, escolha um atributo e aumente-o em 1 ponto.")];
+aj = ajustesDaEspecie({ items: humano });
+assert.deepEqual(aj.fixos, {});
+assert.deepEqual(aj.livre, { mais: 2, menos: 2, nome: "Diversidade e Adaptabilidade" });
+assert.deepEqual(ajusteFinal(aj, { mais: "destreza", menos: "forca" }).soma, { destreza: 2, forca: -2 });
+assert.equal(livreValido({ mais: "forca", menos: "forca" }), false);
+assert.equal(livreValido({ mais: "forca", menos: null }), true);
+// Mutante: as mutações (com +3 em Força nas opções) não entram, porque já valem no atributo efetivo.
+const mutante = [hab("Aprimoramento", "Atributo Ampliado: +3 em Força, +3 em Destreza…"), hab("Degeneração", "−3 em Força…"),
+  hab("Herança Humana", "Mas não recebe o bônus de +2 num atributo, a penalidade de −2 em outro, nem o incremento.")];
+aj = ajustesDaEspecie({ items: mutante });
+assert.deepEqual(aj.fixos, {});
+assert.equal(aj.livre, null);
+assert.equal(aj.mutante, true);
+// Efeito passageiro ("por uma hora") não é da espécie; Star Wars: "+2 em X, −2 em Y (fixos…)".
+aj = ajustesDaEspecie({ items: [hab("Estimulante", "+2 em Força por uma hora."), hab("Colosso Peludo", "+2 em Força, −2 em Comunicação (fixos — substituem o +2/−2 livre do Humano).")] });
+assert.deepEqual(aj.fixos, { forca: 2, carisma: -2 });
+assert.deepEqual(atualizacao([1, 6, 12, 12, 7, 15], [0, 1, 2, 3, 4, 5], { forca: -2 })["system.forca"], 1, "nunca abaixo de 1");
+
+// Androide no Clássico: grava com o ajuste, sem janela, e o cartão diz de onde veio.
+a = { ...lyra(), items: androide };
+fila = seisDe(8, 9, 10, 11, 12, 13);
+chat.length = 0;
+r = await rolarAtributos({ estilo: "classico", gravar: true }, a);
+assert.equal(a.gravado[0]["system.forca"], 10);
+assert.equal(a.gravado[0]["system.carisma"], 11);
+assert.match(chat.at(-1).content, /Força \(FOR\): <strong>10<\/strong> \(0\) <em>8 \+2 Resistência Física<\/em>/);
+assert.match(chat.at(-1).content, /com o ajuste da espécie/);
+
+// Humano no Clássico: abre a janela só para o +2/−2; escolha no mesmo atributo avisa e reabre.
+a = { ...lyra(), items: humano };
+fila = seisDe(8, 9, 10, 11, 12, 13);
+let janelas = [];
+respostas = [(o) => { janelas.push(o.content); return { ordem: [0, 1, 2, 3, 4, 5], livre: { mais: "forca", menos: "forca" } }; },
+  () => ({ ordem: [0, 1, 2, 3, 4, 5], livre: { mais: "inteligencia", menos: "carisma" } })];
+r = await rolarAtributos({ estilo: "classico", gravar: true }, a);
+assert.match(avisos.at(-1)[1], /especieMesmoAtributo|diferentes/);
+assert.match(janelas[0], /name="mais"/);
+assert.match(janelas[0], /select name="a0" disabled/, "no Clássico a ordem não se mexe");
+assert.equal(a.gravado[0]["system.inteligencia"], 14);
+assert.equal(a.gravado[0]["system.carisma"], 11);
+
+// Mutante: grava o rolado e avisa que as mutações vão à parte.
+a = { ...lyra(), items: mutante };
+fila = seisDe(8, 9, 10, 11, 12, 13);
+r = await rolarAtributos({ estilo: "classico", gravar: true }, a);
+assert.equal(a.gravado[0]["system.forca"], 8);
+assert.match(chat.at(-1).content, /mutações do Mutante entram à parte/);
 
 assert.ok(ESTILOS.aventureiro.resumo.includes("Space Dragon"));
 console.log("rolar-atributos: ok");

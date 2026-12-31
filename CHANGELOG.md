@@ -4,7 +4,7 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
-## 1.77 — Letras maiores nas listas e ficha estreita
+## 1.77 — Letras maiores, ficha estreita e espécie nos atributos
 
 - **Letras.** Com o tema "ficha impressa", as listas de armas, poderes,
   equipamento e ataques da ameaça passam de 11,7 px a 13 px, e os cabeçalhos
@@ -17,6 +17,17 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 - **Cabeçalho de personagem e de nave.** Alinhamento e Eixo moral não
   encostam mais um no outro, e na nave o nome não fica com três letras: o que
   não cabe desce de linha.
+- O rótulo **Eixo moral** (do QdV) fica do tamanho de NOME, CLASSE e NÍVEL.
+- **Rolar atributos aplica o ajuste da espécie**, lendo as habilidades da
+  espécie que estão na ficha:
+  - fixos, como o +2 em Força e −2 em Comunicação do Androide, entram
+    sozinhos (e os das espécies do Star Wars SD, escritas do mesmo jeito);
+  - o +2/−2 à escolha do Humano é perguntado na janela de distribuir (no
+    Clássico, a janela abre só para isso);
+  - no Mutante nada é somado: as mutações já entram sozinhas no atributo
+    efetivo.
+  O cartão do chat mostra o valor rolado e cada ajuste, com o nome da
+  habilidade de onde veio.
 - **Botão de PV** não aparece mais na ficha de nave.
 
 ## 1.76 — Botão de PV na ficha

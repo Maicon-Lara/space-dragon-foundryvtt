@@ -39,6 +39,7 @@ export const LANG_PADRAO = {
   "spacedragon.opcao.botaoPV.dica": "No quadro de Pontos de Vida, um botão dá o PV do nível que falta pela regra do livro: o máximo do dado no 1º, o dado da classe (ou o número fixo da tabela) com a Constituição dali em diante. Cada nível é pago uma vez só.",
   "spacedragon.janela.rolarAtributos": "Rolar atributos — Space Dragon",
   "spacedragon.aviso.atributosSemFicha": "Space Dragon: rolagem no chat. Para gravar na ficha, selecione o token do personagem (ou tenha um personagem seu) e rode a macro de novo.",
+  "spacedragon.aviso.especieMesmoAtributo": "O +2 e o −2 da espécie têm de ir para atributos diferentes.",
   "spacedragon.aviso.atributosRepetidos": "Space Dragon: cada resultado vai para um atributo só. Ajuste a distribuição.",
   "spacedragon.botao.aplicar": "Aplicar na ficha",
   "spacedragon.botao.realizar": "Realizar",
