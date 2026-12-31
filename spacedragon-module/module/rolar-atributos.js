@@ -99,15 +99,23 @@ export function ajustesDaEspecie(ator) {
   for (const item of itens) {
     if (ladoDa(item)) { r.mutante = true; continue; }
     const t = texto(item.system?.description);
-    const livre = t.match(/\+\s?(\d+) em um atributo à escolha[^.]*?[−-]\s?(\d+) em outro/i);
+    // "+2 em um atributo à escolha do jogador e −2 em outro" (livro) ou
+    // "+2 em um atributo e −2 em outro, à sua escolha" (Star Wars SD).
+    const livre = /não recebe|nem o /i.test(t) ? null : t.match(/\+\s?(\d+) em um atributo[^.]*?[−-]\s?(\d+) em outro/i);
     if (livre) { r.livre = { mais: Number(livre[1]), menos: Number(livre[2]), nome: item.name }; continue; }
     for (const m of t.matchAll(/([+−-])\s?(\d+) em (Força|Destreza|Constituição|Intelecto|Ciência|Comunicação)(?! por )/gi)) {
       const campo = PELO_NOME[m[3].toLowerCase()];
       const n = (m[1] === "+" ? 1 : -1) * Number(m[2]);
+      // O mesmo ajuste dito em duas habilidades é UM ajuste: no Droide do
+      // Star Wars SD, o Cérebro Positrônico lembra o "−2 em Comunicação" que o
+      // Chassi Reforçado dá. O primeiro que aparece fica como origem.
+      if ((r.vistos ??= new Set()).has(`${campo}${n}`)) continue;
+      r.vistos.add(`${campo}${n}`);
       r.fixos[campo] = (r.fixos[campo] ?? 0) + n;
       (r.origem[campo] ??= []).push(`${n > 0 ? "+" : "−"}${Math.abs(n)} ${item.name}`);
     }
   }
+  delete r.vistos;
   return r;
 }
 

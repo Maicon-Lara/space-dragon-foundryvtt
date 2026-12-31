@@ -44,6 +44,7 @@ import { ligarMunicao } from "./municao.js";
 import { ligarDanoDisparo } from "./dano-disparo.js";
 import { rolarAtributos } from "./rolar-atributos.js";
 import { ligarBotaoPV } from "./botao-pv.js";
+import { ligarIncremento } from "./incremento-atributo.js";
 import { registrarCargas, darCargasNoReady, ajustarProjeteisNoReady } from "./municao-energia.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
@@ -310,6 +311,7 @@ Hooks.once("ready", () => {
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
   passo("dano das armas de disparo na ficha", () => ligarDanoDisparo(ligarNaFicha));
   passo("botão de PV na ficha", () => ligarBotaoPV({ ligarNaFicha, rolar: rolarPV, ligado: botaoPVLigado }));
+  passo("botão de +1 atributo a cada 4 níveis", () => ligarIncremento({ ligarNaFicha, ligado: botaoPVLigado }));
   passo("baú da tripulação", () => ligarBau());
   passo("interface nova", () => ligarInterfaceNova());
   passo("tema ficha impressa", () => aplicarTemaPdf());

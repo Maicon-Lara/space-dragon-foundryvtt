@@ -865,7 +865,7 @@ body.sd-ui-nova .olddragon2e.sheet.monster { min-width: min(640px, 100%); }
 }
 
 /* Botão de PV do nível (botao-pv.js): embaixo da linha Atual / Total / Mortais. */
-.olddragon2e.sheet button.sd-botao-pv {
+.olddragon2e.sheet :is(button.sd-botao-pv, button.sd-botao-atributo) {
   display: block;
   width: 100%;
   margin: 4px 0 0;

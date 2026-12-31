@@ -145,6 +145,21 @@ assert.equal(aj.mutante, true);
 aj = ajustesDaEspecie({ items: [hab("Estimulante", "+2 em Força por uma hora."), hab("Colosso Peludo", "+2 em Força, −2 em Comunicação (fixos — substituem o +2/−2 livre do Humano).")] });
 assert.deepEqual(aj.fixos, { forca: 2, carisma: -2 });
 assert.deepEqual(atualizacao([1, 6, 12, 12, 7, 15], [0, 1, 2, 3, 4, 5], { forca: -2 })["system.forca"], 1, "nunca abaixo de 1");
+// Os textos reais do Star Wars SD, quando o repositório está ao lado.
+{
+  const { readFileSync, readdirSync, existsSync } = await import("node:fs");
+  const SW = new URL("../../starwars-astro/packs-src/starwars-sd-especies", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+  if (existsSync(SW)) {
+    const doPack = (nome) => { const f = readdirSync(SW).find((x) => x.startsWith(nome + "__")); const d = JSON.parse(readFileSync(`${SW}/${f}`, "utf8")); return { type: d.type, name: d.name, system: d.system, flags: d.flags ?? {} }; };
+    let sw = ajustesDaEspecie({ items: [doPack("adaptavel"), doPack("em-ascensao")] });
+    assert.deepEqual(sw.livre && [sw.livre.mais, sw.livre.menos], [2, 2], "Humano do Star Wars: +2/−2 à escolha");
+    assert.deepEqual(sw.fixos, {});
+    sw = ajustesDaEspecie({ items: [doPack("cerebro-positronico"), doPack("chassi-reforcado"), doPack("frieza-de-maquina")] });
+    assert.deepEqual(sw.fixos, { carisma: -2, forca: 2 }, "Droide: o −2 em Comunicação lembrado no Cérebro não conta duas vezes");
+    sw = ajustesDaEspecie({ items: [doPack("colosso-peludo"), doPack("em-ascensao"), doPack("forca-bruta")] });
+    assert.deepEqual(sw.fixos, { forca: 2, carisma: -2 }, "Wookiee");
+  }
+}
 
 // Androide no Clássico: grava com o ajuste, sem janela, e o cartão diz de onde veio.
 a = { ...lyra(), items: androide };

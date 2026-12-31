@@ -4,6 +4,22 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.78 — +1 de atributo a cada 4 níveis
+
+- Botão **+1 atributo do Nº nível** no quadro de Pontos de Vida, junto do
+  botão de PV, para a espécie que ganha +1 em um atributo à escolha a cada 4
+  níveis: o Humano do livro e, no Star Wars SD, todas as espécies com "Em
+  ascensão" e os droides ("Chassi Reforçado"). O Mutante não tem. O botão
+  aparece no 4º, 8º, 12º, 16º e 20º nível, pergunta o atributo, soma 1 e manda
+  um cartão ao chat. Cada incremento é dado uma vez; fichas que já existem só
+  ganham o botão ao subir de nível, como o de PV.
+- A opção do Mestre passa a se chamar *Botões de subir de nível na ficha* e
+  vale para os dois botões.
+- **Rolar atributos** entende a escrita do Star Wars SD: o +2/−2 do Humano
+  ("+2 em um atributo e −2 em outro, à sua escolha") é perguntado, e o −2 em
+  Comunicação do Droide, que o Cérebro Positrônico só lembra, não conta duas
+  vezes. Conferido nas 15 espécies do Star Wars SD e nas 3 do livro.
+
 ## 1.77 — Letras maiores, ficha estreita e espécie nos atributos
 
 - **Letras.** Com o tema "ficha impressa", as listas de armas, poderes,

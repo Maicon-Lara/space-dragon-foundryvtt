@@ -389,7 +389,7 @@ body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) .
 }
 /* Os textos corridos do módulo que tinham ficado em 11 px: a fonte do Poder
  * Mental, o "descansar", as explicações, o botão de PV e a nota das câmaras. */
-body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.sd-mental-fonte, .sd-descansar, .sd-explica, .sd-mental-rodape, .sd-mutacao-resumo, .sd-botao-pv, .sd-painel-camaras small) {
+body.sd-tema-pdf .olddragon2e.sheet:is(.character, .retainer, .monster, .item) :is(.sd-mental-fonte, .sd-descansar, .sd-explica, .sd-mental-rodape, .sd-mutacao-resumo, .sd-botao-pv, .sd-botao-atributo, .sd-painel-camaras small) {
   font-size: 12px;
 }
 
