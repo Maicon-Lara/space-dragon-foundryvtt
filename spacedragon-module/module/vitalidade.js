@@ -133,9 +133,18 @@ export async function rolarPV(ator = null, { nivel = null } = {}) {
   }
 
   const antes = Number(ator.system?.hp?.max) || 0;
-  // a perda não leva ninguém abaixo de 1 PV máximo
-  const depois = Math.max(perda ? 1 : 0, antes + ganho);
-  await ator.update({ "system.hp.max": depois, "system.hp.value": depois });
+  // O 1º nível É o PV inicial: substitui o que estiver lá (o OD2 cria todo
+  // personagem com 10/10), em vez de somar. Dali em diante, soma.
+  // A perda não leva ninguém abaixo de 1 PV máximo.
+  const depois = n === 1 ? Math.max(1, ganho) : Math.max(perda ? 1 : 0, antes + ganho);
+  // O ganho entra no PV atual, sem curar o que já estava perdido (até a 1.75 o
+  // atual ia ao máximo). No 1º nível a ficha começa cheia.
+  const atual = Number(ator.system?.hp?.value) || 0;
+  const valor = n === 1 ? depois : Math.min(depois, atual + ganho);
+  // E a ficha anota até que nível o PV foi pago (botao-pv.js): o botão some.
+  const pago = Number(ator.flags?.[ID]?.pvAte);
+  const marca = Number.isFinite(pago) ? Math.max(pago, n) : n;
+  await ator.update({ "system.hp.max": depois, "system.hp.value": valor, [`flags.${ID}.pvAte`]: marca });
 
   const sinal = con > 0 ? `+${con}` : `${con}`;
   const rotulo = ganho < 0

@@ -100,6 +100,7 @@ export const golpesComoEfeitosLigado = () => regraDeNave("naveGolpesComoEfeitos"
 export const automacaoDeItensLigada = () => regraDeNave("automacaoDeItens");
 export const automacaoDeArmasLigada = () => regraDeNave("automacaoDeArmas");
 export const alcanceAutomaticoLigado = () => regraDeNave("alcanceAutomatico");
+export const botaoPVLigado = () => regraDeNave("botaoPV");
 
 /**
  * A interface nova (interface-nova.js). Testada atrás de uma opção do navegador
@@ -182,6 +183,10 @@ export function registrarOpcoesDeNave(aoMudar = () => {}) {
   reg("alcanceAutomatico", true, {
     name: "spacedragon.opcao.alcanceAutomatico.nome",
     hint: "spacedragon.opcao.alcanceAutomatico.dica",
+  });
+  reg("botaoPV", true, {
+    name: "spacedragon.opcao.botaoPV.nome",
+    hint: "spacedragon.opcao.botaoPV.dica",
   });
   reg("automacaoDeItens", true, {
     name: "spacedragon.opcao.automacaoDeItens.nome",

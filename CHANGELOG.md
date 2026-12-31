@@ -4,6 +4,27 @@ As notas de cada versão, da mais nova para a mais antiga. O resumo está no
 [README](README.md#o-que-mudou); as notas das versões até a 1.47 estão nas
 [releases do GitHub](https://github.com/Maicon-Lara/space-dragon-foundryvtt/releases).
 
+## 1.76 — Botão de PV na ficha
+
+- No quadro de **Pontos de Vida** da ficha de personagem, o botão **PV do Nº
+  nível** dá o PV pela regra do livro, a mesma conta da macro *Pontos de Vida
+  do nível*:
+  - **1º nível:** o máximo do dado de vida da classe mais o ajuste de
+    Constituição (T1-3), sem rolar. Substitui os 10/10 com que o Old Dragon 2
+    cria todo personagem;
+  - **dali em diante:** rola o dado da classe, ou o número fixo da tabela
+    ("+2 PV"), soma a Constituição, com mínimo de 1 por nível.
+- Cada nível é pago **uma vez**: a ficha anota até que nível já recebeu PV, e o
+  botão só aparece quando o nível passa dele. Subiu dois níveis, o botão
+  aparece duas vezes.
+- **Fichas que já existem** não ganham o botão até subirem de nível: o PV
+  delas conta como pago. Personagem novo, criado na mesa, já nasce pedindo o
+  1º nível.
+- O ganho entra no PV atual **sem curar** o que estava perdido (antes, a macro
+  enchia o PV atual até o máximo).
+- Só o dono da ficha e o Mestre veem o botão. Opção do Mestre para desligar:
+  *Botão de PV na ficha*.
+
 ## 1.75 — Macro de rolar atributos
 
 - **Rolar atributos**, na pasta *Ferramentas da mesa* do compêndio de macros

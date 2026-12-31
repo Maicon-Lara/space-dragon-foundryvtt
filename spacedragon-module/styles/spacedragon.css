@@ -817,6 +817,16 @@ body.sd-ui-nova .olddragon2e.sheet.monster { min-width: min(640px, 100%); }
   cursor: help;
 }
 
+/* Botão de PV do nível (botao-pv.js): embaixo da linha Atual / Total / Mortais. */
+.olddragon2e.sheet button.sd-botao-pv {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 2px 6px;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
 /* ── OS PAINÉIS ENCOLHENDO ─────────────────────────────────────────────────
  *
  * Por CONTÊINER, não por tela: a ficha do Foundry é uma janela que se arrasta,

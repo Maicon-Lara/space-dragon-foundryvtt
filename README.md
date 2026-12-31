@@ -59,6 +59,9 @@ diagramação e os logos, que os créditos excluem da permissão de reprodução
   saem pela escala do livro, o nível vai ao 20º, os poderes à 10ª Grandeza, e
   os rótulos são os do livro (Ciência, Intelecto, Comunicação, CP, JPR/JPF/JPM).
   As mutações do Mutante entram sozinhas.
+- **PV do nível.** Um botão no quadro de Pontos de Vida dá o PV do nível que
+  falta: o máximo do dado mais a Constituição no 1º, o dado da classe (ou o
+  número fixo da tabela) dali em diante. Cada nível é pago uma vez.
 - **Rolar atributos.** A macro rola 3d6 seis vezes num cartão do chat, com o
   modificador de cada valor, e grava na ficha do token selecionado depois que
   o jogador distribui. O estilo do livro vem marcado; o Clássico e o Heroico do
@@ -132,6 +135,7 @@ Resumo:
 
 | Versões | Mudança |
 |---|---|
+| **1.76** | Botão **PV do Nº nível** na ficha: o máximo do dado mais a Constituição no 1º nível, o dado da classe (ou o número fixo da tabela) dali em diante, um nível por vez. Fichas que já existem só ganham o botão ao subir de nível. |
 | **1.75** | Macro "Rolar atributos" (Ferramentas da mesa): estilos Aventureiro (o do livro), Clássico e Heroico, cartão no chat e gravação na ficha; regra da casa opcional. Vale também no Star Wars SD. |
 | **1.74** | A janela de disparo do Qualidade de Vida mostra só as munições daquela arma, com a certa já escolhida. |
 | **1.73** | Projéteis por arma, com o dano da pistola ou do rifle (antes acertavam sem dano), e granadas como munição do Lança-Granadas. As fichas que já tinham Projéteis os ganham com o dano da arma. |

@@ -43,6 +43,7 @@ import { ligarDesfazer } from "./desfazer.js";
 import { ligarMunicao } from "./municao.js";
 import { ligarDanoDisparo } from "./dano-disparo.js";
 import { rolarAtributos } from "./rolar-atributos.js";
+import { ligarBotaoPV } from "./botao-pv.js";
 import { registrarCargas, darCargasNoReady, ajustarProjeteisNoReady } from "./municao-energia.js";
 import { ligarAlcance } from "./alcance.js";
 import { ligarBau } from "./bau.js";
@@ -91,7 +92,7 @@ import { migrarNavesNoReady, migrarNaves, navesPorMigrar, porMigrar } from "./na
 import { registrarCombate, conferirCombate, avisarSeOrdemPerdida, ligarResumoDaRodada } from "./ordem-inversao.js";
 
 import { t as txt } from "./i18n.js";
-import { registrarOpcoesDeNave, combateCinematico } from "./opcoes.js";
+import { registrarOpcoesDeNave, combateCinematico, botaoPVLigado } from "./opcoes.js";
 import { fecharRodadaPeloRastreador, guardarRodadaAntes, ligarJprDaTripulacao } from "./nave-cine-acoes.js";
 import { ligarIniciativaDasNaves } from "./nave-iniciativa.js";
 import { ajustarTokensNoReady } from "./nave-token.js";
@@ -308,6 +309,7 @@ Hooks.once("ready", () => {
   // Depois das outras fichas: tools/fumaca.mjs usa o primeiro renderOD2CharacterSheet.
   passo("munição: saldo dos perfis e recarga", () => ligarMunicao());
   passo("dano das armas de disparo na ficha", () => ligarDanoDisparo(ligarNaFicha));
+  passo("botão de PV na ficha", () => ligarBotaoPV({ ligarNaFicha, rolar: rolarPV, ligado: botaoPVLigado }));
   passo("baú da tripulação", () => ligarBau());
   passo("interface nova", () => ligarInterfaceNova());
   passo("tema ficha impressa", () => aplicarTemaPdf());
